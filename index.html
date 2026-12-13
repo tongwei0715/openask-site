@@ -265,6 +265,27 @@ details summary{cursor:pointer}
   .final .cta-row{max-width:420px;margin-left:auto;margin-right:auto}
   footer{padding-bottom:96px}
 }
+
+/* day timeline + compare + open */
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:48px}
+.moment{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
+.moment .time{font-weight:900;color:var(--red-ink);font-size:15px;letter-spacing:.04em}
+.moment h3{font-size:19px;margin:8px 0 8px}
+.moment p{color:var(--ink2);font-size:15.5px}
+.moment .said{margin-top:14px;background:var(--ink);color:var(--paper);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:15px;color:var(--ink2)}
+.cmp td:first-child{font-weight:800;white-space:nowrap}
+.cmp .yes{color:var(--red-ink);font-weight:800}
+.cmp .no{color:var(--ink2)}
+.open-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
+@media(max-width:640px){
+  .day,.open-grid{grid-template-columns:1fr}
+  .cmp{font-size:14.5px}
+  .cmp th,.cmp td{padding:12px 10px}
+  .cmp td:first-child{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -432,6 +453,29 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- DAY -->
+<section id="day" style="padding-top:0">
+  <div class="wrap">
+    <h2>一天里的 Open Ask</h2>
+    <p class="lede">不是演示视频里的酷炫功能，是每天重复的小事：签到、比价、整理、提醒。交代一句，它在后台办完，你只收结果。</p>
+    <div class="day">
+      <div class="moment"><p class="time">07:30 · 出门前</p><h3>闹钟响之前，它先忙完</h3>
+        <p>定时任务自动跑：几个 App 逐个签到领积分，今天的天气和日程整理成一句发给你。</p>
+        <p class="said">「签好了。今天有雨，10 点有个会，记得带伞。」</p></div>
+      <div class="moment"><p class="time">12:10 · 午饭</p><h3>比价这件事，不用你刷</h3>
+        <p>附近几家店的菜单、满减、配送费逐家看完，做成表格。你只看结论，点确认。</p>
+        <p class="said">「比比附近三家，好吃不贵的排前面」</p></div>
+      <div class="moment"><p class="time">18:40 · 下班路上</p><h3>群消息不用爬楼</h3>
+        <p>工作群一整天的消息读完按话题归类，@你的单独标出来，待办顺手列好。</p>
+        <p class="said">「总结一下群里今天聊了啥，我要回哪几条」</p></div>
+      <div class="moment"><p class="time">22:15 · 睡前</p><h3>账单自己变图表</h3>
+        <p>把账单发给它，沙箱里跑完计算，花销图和三条结论一起回来。降价盯梢也挂好了。</p>
+        <p class="said">「我这个月钱都花哪了？画个图」</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- START -->
 <section id="start">
   <div class="wrap">
@@ -479,6 +523,40 @@ details summary{cursor:pointer}
 </section>
 
 <!-- FAQ -->
+
+<!-- COMPARE -->
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <h2>和别的助手比，差在哪</h2>
+    <p class="lede">传统语音助手只能调起功能，抢屏型 Agent 办一件事你就得停下手里的事。Open Ask 的区别就三点：不抢屏、不挑 App、数据不经过中间商。</p>
+    <table class="cmp">
+      <tr><th></th><th>Open Ask</th><th>传统语音助手</th><th>抢屏型 Agent</th></tr>
+      <tr><td>干活时你的屏幕</td><td class="yes">照常用，后台屏上办</td><td class="no">只能问答和调起</td><td class="no">被占用，看着它点</td></tr>
+      <tr><td>能用的 App</td><td class="yes">任何 App、任何网站</td><td class="no">只支持接入的服务</td><td class="no">多为适配过的应用</td></tr>
+      <tr><td>模型与费用</td><td class="yes">自带 Key，原价结算</td><td class="no">绑定厂商模型</td><td class="no">订阅制，另行收费</td></tr>
+      <tr><td>数据去向</td><td class="yes">只发给你选的服务商</td><td class="no">厂商云端</td><td class="no">平台服务器中转</td></tr>
+      <tr><td>花钱之前</td><td class="yes">先问模式，等你点头</td><td class="no">不支持下单付款</td><td class="no">视产品而定</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- OPEN -->
+<section id="open" style="padding-top:0">
+  <div class="wrap">
+    <h2>开源，所以能查、能改、能带走</h2>
+    <p class="lede">Open Ask 基于开源项目 Mika 二次开发，全部源码公开在 GitHub，Apache-2.0 协议。信不过任何一句宣传，就自己去看代码；想要自己的版本，fork 一份就是你的。</p>
+    <div class="open-grid">
+      <div class="entry"><h3>源码全公开</h3><p>应用、官网、构建脚本都在 GitHub 上，每一次更新都看得见改了什么。</p></div>
+      <div class="entry"><h3>没有账号墙</h3><p>不用注册、不用订阅。下载 APK，填自己的模型 Key，就能开始用。</p></div>
+      <div class="entry"><h3>跟着上游走</h3><p>上游 Mika 的新功能会持续合并进来，换壳层与核心分离，升级不丢品牌。</p></div>
+    </div>
+    <div class="cta-row" style="margin-top:36px">
+      <a class="btn ghost" href="https://github.com/tongwei0715/OpenAsk">在 GitHub 上看源码</a>
+      <a class="btn ghost" href="https://github.com/tongwei0715/openask-site">官网源码</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <h2>常见问题</h2>

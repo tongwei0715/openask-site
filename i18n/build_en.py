@@ -217,6 +217,70 @@ M = {
  '办完发你一句「都签好了」': 'Sends you one line when done: “All checked in”',
 }
 
+M.update({
+ '一天里的 Open Ask': 'A day with Open Ask',
+ '不是演示视频里的酷炫功能，是每天重复的小事：签到、比价、整理、提醒。交代一句，它在后台办完，你只收结果。':
+ 'Not demo-video tricks, just the small things that repeat every day: check-ins, price comparisons, summaries, reminders. Say one sentence, it finishes in the background, you just get the result.',
+ '07:30 · 出门前': '07:30 · Before heading out',
+ '闹钟响之前，它先忙完': 'Done before your alarm',
+ '定时任务自动跑：几个 App 逐个签到领积分，今天的天气和日程整理成一句发给你。':
+ 'Scheduled tasks run themselves: check-ins across your apps, today’s weather and calendar condensed into one line.',
+ '「签好了。今天有雨，10 点有个会，记得带伞。」': '“All checked in. Rain today, meeting at 10, take an umbrella.”',
+ '12:10 · 午饭': '12:10 · Lunch',
+ '比价这件事，不用你刷': 'Price-checking without the scrolling',
+ '附近几家店的菜单、满减、配送费逐家看完，做成表格。你只看结论，点确认。':
+ 'Menus, discounts and delivery fees from nearby shops, compared into one table. You read the conclusion and tap confirm.',
+ '「比比附近三家，好吃不贵的排前面」': '“Compare three places nearby, good and cheap first”',
+ '18:40 · 下班路上': '18:40 · On the way home',
+ '群消息不用爬楼': 'No more scrolling the group chat',
+ '工作群一整天的消息读完按话题归类，@你的单独标出来，待办顺手列好。':
+ 'A full day of work-chat messages, read and grouped by topic, mentions of you flagged, to-dos listed.',
+ '「总结一下群里今天聊了啥，我要回哪几条」': '“Sum up today’s group chat, and which ones need my reply”',
+ '22:15 · 睡前': '22:15 · Before bed',
+ '账单自己变图表': 'Bills turn into charts',
+ '把账单发给它，沙箱里跑完计算，花销图和三条结论一起回来。降价盯梢也挂好了。':
+ 'Send it your bill; the sandbox crunches it and returns a spending chart with three takeaways. Price-drop watching is set too.',
+ '「我这个月钱都花哪了？画个图」': '“Where did my money go this month? Chart it”',
+ '和别的助手比，差在哪': 'How it compares',
+ '传统语音助手只能调起功能，抢屏型 Agent 办一件事你就得停下手里的事。Open Ask 的区别就三点：不抢屏、不挑 App、数据不经过中间商。':
+ 'Classic voice assistants only launch features, and screen-hijacking agents make you stop what you are doing. Open Ask differs in three ways: it never takes your screen, it works with any app, and your data skips the middleman.',
+ '干活时你的屏幕': 'Your screen while it works',
+ '照常用，后台屏上办': 'Yours, work happens behind',
+ '只能问答和调起': 'Q&A and launching only',
+ '被占用，看着它点': 'Taken over, you watch it tap',
+ '能用的 App': 'Apps it can use',
+ '任何 App、任何网站': 'Any app, any website',
+ '只支持接入的服务': 'Integrated services only',
+ '多为适配过的应用': 'Mostly adapted apps',
+ '模型与费用': 'Model and cost',
+ '自带 Key，原价结算': 'Your key, provider prices',
+ '绑定厂商模型': 'Locked to the vendor model',
+ '订阅制，另行收费': 'Subscription on top',
+ '数据去向': 'Where data goes',
+ '只发给你选的服务商': 'Only to your chosen provider',
+ '厂商云端': 'Vendor cloud',
+ '平台服务器中转': 'Relayed via platform servers',
+ '花钱之前': 'Before spending',
+ '先问模式，等你点头': 'Ask mode, waits for your OK',
+ '不支持下单付款': 'Cannot order or pay',
+ '视产品而定': 'Depends on the product',
+ '传统语音助手': 'Voice assistants',
+ '抢屏型 Agent': 'Screen-hijacking agents',
+ '开源，所以能查、能改、能带走': 'Open source: inspect it, change it, take it with you',
+ 'Open Ask 基于开源项目 Mika 二次开发，全部源码公开在 GitHub，Apache-2.0 协议。信不过任何一句宣传，就自己去看代码；想要自己的版本，fork 一份就是你的。':
+ 'Open Ask is built on the open-source Mika project, with all source public on GitHub under Apache-2.0. Don’t trust a word of this page? Read the code. Want your own version? Fork it and it is yours.',
+ '源码全公开': 'All source public',
+ '应用、官网、构建脚本都在 GitHub 上，每一次更新都看得见改了什么。':
+ 'The app, this website and the build scripts are all on GitHub. Every update shows exactly what changed.',
+ '没有账号墙': 'No account wall',
+ '不用注册、不用订阅。下载 APK，填自己的模型 Key，就能开始用。':
+ 'No sign-up, no subscription. Download the APK, enter your model key, and start.',
+ '跟着上游走': 'Tracks upstream',
+ '上游 Mika 的新功能会持续合并进来，换壳层与核心分离，升级不丢品牌。':
+ 'New Mika features keep merging in. The branding layer stays separate from the core, so upgrades keep the identity.',
+ '官网源码': 'Website source',
+})
+
 def main():
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     out = src

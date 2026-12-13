@@ -265,6 +265,27 @@ details summary{cursor:pointer}
   .final .cta-row{max-width:420px;margin-left:auto;margin-right:auto}
   footer{padding-bottom:96px}
 }
+
+/* day timeline + compare + open */
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:48px}
+.moment{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
+.moment .time{font-weight:900;color:var(--red-ink);font-size:15px;letter-spacing:.04em}
+.moment h3{font-size:19px;margin:8px 0 8px}
+.moment p{color:var(--ink2);font-size:15.5px}
+.moment .said{margin-top:14px;background:var(--ink);color:var(--paper);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:15px;color:var(--ink2)}
+.cmp td:first-child{font-weight:800;white-space:nowrap}
+.cmp .yes{color:var(--red-ink);font-weight:800}
+.cmp .no{color:var(--ink2)}
+.open-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
+@media(max-width:640px){
+  .day,.open-grid{grid-template-columns:1fr}
+  .cmp{font-size:14.5px}
+  .cmp th,.cmp td{padding:12px 10px}
+  .cmp td:first-child{white-space:normal}
+}
 </style>
 </head>
 <body>
@@ -432,6 +453,29 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- DAY -->
+<section id="day" style="padding-top:0">
+  <div class="wrap">
+    <h2>A day with Open Ask</h2>
+    <p class="lede">Not demo-video tricks, just the small things that repeat every day: check-ins, price comparisons, summaries, reminders. Say one sentence, it finishes in the background, you just get the result.</p>
+    <div class="day">
+      <div class="moment"><p class="time">07:30 · Before heading out</p><h3>Done before your alarm</h3>
+        <p>Scheduled tasks run themselves: check-ins across your apps, today’s weather and calendar condensed into one line.</p>
+        <p class="said">“All checked in. Rain today, meeting at 10, take an umbrella.”</p></div>
+      <div class="moment"><p class="time">12:10 · Lunch</p><h3>Price-checking without the scrolling</h3>
+        <p>Menus, discounts and delivery fees from nearby shops, compared into one table. You read the conclusion and tap confirm.</p>
+        <p class="said">“Compare three places nearby, good and cheap first”</p></div>
+      <div class="moment"><p class="time">18:40 · On the way home</p><h3>No more scrolling the group chat</h3>
+        <p>A full day of work-chat messages, read and grouped by topic, mentions of you flagged, to-dos listed.</p>
+        <p class="said">“Sum up today’s group chat, and which ones need my reply”</p></div>
+      <div class="moment"><p class="time">22:15 · Before bed</p><h3>Bills turn into charts</h3>
+        <p>Send it your bill; the sandbox crunches it and returns a spending chart with three takeaways. Price-drop watching is set too.</p>
+        <p class="said">“Where did my money go this month? Chart it”</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- START -->
 <section id="start">
   <div class="wrap">
@@ -479,6 +523,40 @@ details summary{cursor:pointer}
 </section>
 
 <!-- FAQ -->
+
+<!-- COMPARE -->
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <h2>How it compares</h2>
+    <p class="lede">Classic voice assistants only launch features, and screen-hijacking agents make you stop what you are doing. Open Ask differs in three ways: it never takes your screen, it works with any app, and your data skips the middleman.</p>
+    <table class="cmp">
+      <tr><th></th><th>Open Ask</th><th>Voice assistants</th><th>Screen-hijacking agents</th></tr>
+      <tr><td>Your screen while it works</td><td class="yes">Yours, work happens behind</td><td class="no">Q&A and launching only</td><td class="no">Taken over, you watch it tap</td></tr>
+      <tr><td>Apps it can use</td><td class="yes">Any app, any website</td><td class="no">Integrated services only</td><td class="no">Mostly adapted apps</td></tr>
+      <tr><td>Model and cost</td><td class="yes">Your key, provider prices</td><td class="no">Locked to the vendor model</td><td class="no">Subscription on top</td></tr>
+      <tr><td>Where data goes</td><td class="yes">Only to your chosen provider</td><td class="no">Vendor cloud</td><td class="no">Relayed via platform servers</td></tr>
+      <tr><td>Before spending</td><td class="yes">Ask mode, waits for your OK</td><td class="no">Cannot order or pay</td><td class="no">Depends on the product</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- OPEN -->
+<section id="open" style="padding-top:0">
+  <div class="wrap">
+    <h2>Open source: inspect it, change it, take it with you</h2>
+    <p class="lede">Open Ask is built on the open-source Mika project, with all source public on GitHub under Apache-2.0. Don’t trust a word of this page? Read the code. Want your own version? Fork it and it is yours.</p>
+    <div class="open-grid">
+      <div class="entry"><h3>All source public</h3><p>The app, this website and the build scripts are all on GitHub. Every update shows exactly what changed.</p></div>
+      <div class="entry"><h3>No account wall</h3><p>No sign-up, no subscription. Download the APK, enter your model key, and start.</p></div>
+      <div class="entry"><h3>Tracks upstream</h3><p>New Mika features keep merging in. The branding layer stays separate from the core, so upgrades keep the identity.</p></div>
+    </div>
+    <div class="cta-row" style="margin-top:36px">
+      <a class="btn ghost" href="https://github.com/tongwei0715/OpenAsk">View source on GitHub</a>
+      <a class="btn ghost" href="https://github.com/tongwei0715/openask-site">Website source</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <h2>FAQ</h2>

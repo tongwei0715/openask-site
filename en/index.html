@@ -286,6 +286,85 @@ details summary{cursor:pointer}
   .cmp th,.cmp td{padding:12px 10px}
   .cmp td:first-child{white-space:normal}
 }
+
+/* ---- enrich: visual thread ---- */
+.hero{position:relative}
+.hero-mark{position:absolute;right:-150px;top:-70px;width:560px;height:560px;opacity:.07;pointer-events:none;z-index:0}
+.hero-grid{position:relative;z-index:1}
+section h2::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--red);margin-bottom:20px}
+.demo h2::before,.privacy h2::before,.scenes h2::before{background:var(--red)}
+.final h2::before{margin-inline:auto}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+
+/* deep dives */
+.deep{background:var(--paper2);border-block:1px solid var(--line)}
+.dive{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.dive:last-child{border-bottom:none;padding-bottom:8px}
+.dive.flip>.dive-txt{order:2}
+.dive .kicker{font-weight:900;color:var(--red-ink);letter-spacing:.08em;font-size:14px}
+.dive h3{font-size:clamp(25px,3.2vw,34px);font-weight:900;margin:10px 0 14px;line-height:1.25}
+.dive p{color:var(--ink2);font-size:16.5px}
+.dive ul{list-style:none;margin-top:18px}
+.dive li{padding:7px 0 7px 28px;position:relative;color:var(--ink2);font-size:15.5px}
+.dive li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.dive li b{color:var(--ink)}
+.mini-stage{display:flex;justify-content:center}
+.mini-phone{width:min(280px,78vw);background:var(--dark);border-radius:40px;padding:11px;box-shadow:0 28px 56px -20px rgba(20,20,20,.45);transform:rotate(1.2deg)}
+.dive.flip .mini-phone{transform:rotate(-1.2deg)}
+.mini-screen{background:var(--paper2);border-radius:31px;padding:20px 17px;min-height:372px;display:flex;flex-direction:column}
+.mini-screen .status{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);font-weight:700;margin-bottom:16px}
+.ui-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13.5px;margin-top:9px}
+.ui-row b{font-size:14px}
+.ui-row .ok{color:var(--red-ink);font-weight:800;white-space:nowrap}
+.ui-row .mut{color:var(--ink2);white-space:nowrap}
+.ui-note{margin-top:auto;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.ui-note b{color:var(--red-ink)}
+.ui-bar{height:8px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}
+.ui-bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+
+/* scene wall */
+.scenes{background:var(--dark);color:var(--paper)}
+.scenes h2{color:var(--paper)}
+.scenes .lede{color:#CFC9BB}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:50px}
+.scene-grid h3{font-size:16px;color:#FF8A66;letter-spacing:.06em;margin-bottom:16px}
+.scene-grid ul{list-style:none}
+.scene-grid li{border:1.5px solid #35322B;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:15px;color:#E8E2D4;background:var(--dark2)}
+.scene-grid li::before{content:"「";color:var(--red);font-weight:900}
+.scene-grid li::after{content:"」";color:var(--red);font-weight:900}
+
+/* models */
+.models{background:var(--paper2);border-block:1px solid var(--line)}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
+.model-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px 24px}
+.model-card .kicker{font-weight:900;color:var(--red-ink);font-size:13.5px;letter-spacing:.06em}
+.model-card h3{font-size:19px;margin:8px 0}
+.model-card p{color:var(--ink2);font-size:15px}
+.model-card .big{font-size:32px;font-weight:900;line-height:1.15}
+.model-card .big em{color:var(--red);font-style:normal}
+
+/* safety */
+.safe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
+.safe-card{border:1.5px solid var(--line);border-radius:20px;padding:26px 24px;background:var(--paper2)}
+.safe-card h3{font-size:18px;margin-bottom:8px}
+.safe-card p{color:var(--ink2);font-size:15px}
+.safe-card .yes{color:var(--red-ink);font-weight:800}
+@media(max-width:860px){
+  .dive{grid-template-columns:1fr;gap:30px;padding:44px 0}
+  .dive.flip>.dive-txt{order:0}
+  .mini-phone{transform:none}
+  .dive.flip .mini-phone{transform:none}
+}
+@media(max-width:640px){
+  .hero-mark{width:340px;height:340px;right:-140px;top:-40px}
+  section h2::before{width:36px;height:4px;margin-bottom:16px}
+  .scene-grid,.model-grid,.safe-grid{grid-template-columns:1fr;gap:26px}
+  .model-card,.safe-card{padding:22px 20px}
+  .mini-screen{min-height:0}
+  .dive p{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -308,6 +387,7 @@ details summary{cursor:pointer}
 <main>
 <!-- HERO -->
 <div class="wrap hero">
+  <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#141414" stroke-linecap="round"><circle cx="50" cy="50" r="30" stroke-width="7" stroke-dasharray="163.36 25.13" transform="rotate(-36 50 50)"/><path d="M41.5 40a8.5 8.5 0 1 1 8.5 8.5V54" stroke-width="4.5"/><circle cx="50" cy="63.5" r="4" fill="#FF4A1F" stroke="none"/></g></svg>
   <div class="hero-grid">
     <div>
       <h1>Ask once.<br>Leave the rest <span class="red">to it</span>.</h1>
@@ -410,6 +490,99 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- DEEP DIVES -->
+<section class="deep" id="deep">
+  <div class="wrap">
+    <h2>The four jobs people hand it most, up close</h2>
+    <p class="lede">Not a feature list, but the process laid bare: where it works, what each step does, and where it stops to wait for you. Read these four and you will know if it fits you.</p>
+
+    <div class="dive rv">
+      <div class="dive-txt">
+        <p class="kicker">Operate any app</p>
+        <h3>You keep scrolling, it works through them in the back</h3>
+        <p>It does not rely on per-app APIs. It reads text and buttons like a person and taps, swipes and types on the background screen. Apps it has never seen still work, and your main screen is never disturbed.</p>
+        <ul>
+          <li><b>Saving, check-ins, coupons</b>: repetitive chores, said once, done in a batch</li>
+          <li>When it hits <b>logins, verification codes or payment</b>, it stops at once and hands the app back to you</li>
+          <li>Every step is recorded, and afterwards you can <b>replay</b> exactly where it tapped</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>Background screen</span><span>Open Ask</span></div>
+        <div class="bubble">Save these three places to Dianping</div>
+        <div class="ui-row"><span><b>First place</b> · saved</span><span class="ok">Done</span></div>
+        <div class="ui-row"><span><b>Second place</b> · saved</span><span class="ok">Done</span></div>
+        <div class="ui-row"><span><b>Third place</b> · searching</span><span class="mut">Working</span></div>
+        <p class="ui-note">Your main screen stays yours. <b>If a login is needed, it stops and calls you.</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive flip rv">
+      <div class="dive-txt">
+        <p class="kicker">Browse, compare, download</p>
+        <h3>Research with sources, prices in a table</h3>
+        <p>A built-in desktop-class browser opens official sites, reviews and forums, downloads, uploads and stays signed in. It never returns just a conclusion; the evidence and sources come with it, so you can check.</p>
+        <ul>
+          <li><b>Comparing and choosing</b>：: platform by platform, prices and terms in one table</li>
+          <li><b>Policies and specs</b>：: official text first, with source links attached</li>
+          <li>Downloaded files and filled forms <b>come straight back to the chat</b></li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>Browser</span><span>Open Ask</span></div>
+        <div class="bubble">Compare these two phones in a table</div>
+        <div class="ui-row"><span>Official spec pages</span><span class="ok">Read</span></div>
+        <div class="ui-row"><span>Two in-depth reviews</span><span class="ok">Read</span></div>
+        <div class="ui-row"><span>Prices on three platforms</span><span class="mut">Compiling</span></div>
+        <p class="ui-note">The table carries its sources. <b>Which claim came from which page is crystal clear.</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive rv">
+      <div class="dive-txt">
+        <p class="kicker">Answer and place calls</p>
+        <h3>It makes the call, you get the summary</h3>
+        <p>Bookings, progress checks, confirming times: say one sentence and it dials for you. Calls you cannot take, it can answer first and find out what they want. Afterwards you get more than “done”: a summary and to-dos, tidied up.</p>
+        <ul>
+          <li>Before dialling it confirms <b>who to call and what to ask</b></li>
+          <li>If they change the time or add conditions mid-call, <b>it notes them on the spot</b></li>
+          <li>After hanging up: <b>summary and to-dos</b>, plus a drafted follow-up message</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>Call ended</span><span>Open Ask</span></div>
+        <div class="bubble">Call the repairman, ask what time tomorrow</div>
+        <div class="ui-row"><span>Tomorrow  <b>10  o’clock</b> visit</span><span class="ok">Confirmed</span></div>
+        <div class="ui-row"><span>Bringing a new filter, price quoted on site</span><span class="ok">Noted</span></div>
+        <div class="ui-row"><span>To-do: clear space around the AC</span><span class="mut">Added</span></div>
+        <p class="ui-note">Follow-up drafted, <b>sent only when you say so.</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive flip rv">
+      <div class="dive-txt">
+        <p class="kicker">Scheduled and watching</p>
+        <h3>Say it once, it runs on time by itself</h3>
+        <p>Daily check-ins, weekly tidying, price-drop and ticket alerts: the hard part is remembering, not doing. Set the time and conditions, and it executes on the background screen and sends you the result.</p>
+        <ul>
+          <li><b>Scheduled tasks</b>：: check-ins, clock-ins, daily reports, on your rhythm</li>
+          <li><b>Watch conditions</b>：: price drops, ticket releases, new messages, it only calls you when triggered</li>
+          <li>Every run is recorded; <b>if it fails, it says why</b> instead of pretending nothing happened</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>Scheduled tasks</span><span>Open Ask</span></div>
+        <div class="bubble">Check me in every morning at 8</div>
+        <div class="ui-row"><span>Today 08:00</span><span class="ok">All checked in</span></div>
+        <div class="ui-row"><span>Price watch</span><span class="mut">Watching</span></div>
+        <div class="ui-bar"><i style="width:72%"></i></div>
+        <p class="ui-note">Close to your target price; <b>it will tell you the moment it hits.</b></p>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- HOW -->
 <section class="how" id="how">
   <div class="wrap">
@@ -476,6 +649,45 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- SCENES -->
+<section class="scenes" id="scenes">
+  <div class="wrap">
+    <h2>One sentence is all it takes</h2>
+    <p class="lede">No commands to memorise. Take the small things you would ask someone else to do, or cannot be bothered to do yourself, and say them as-is. Everything below is a job it can really take.</p>
+    <div class="scene-grid">
+      <div class="rv"><h3>Life</h3><ul>
+        <li>Same takeout as last time, please</li>
+        <li>Save these three places for the weekend</li>
+        <li>Set alarms for 9:40 and 10:00 tomorrow</li>
+        <li>Call property management about parcel pickup hours</li>
+        <li>Swap this photo background for a beach</li>
+      </ul></div>
+      <div class="rv"><h3>Work</h3><ul>
+        <li>Sum up today’s group chat</li>
+        <li>Turn this recording into meeting notes</li>
+        <li>Find the original policy text and send the source</li>
+        <li>Merge these screenshots into one Excel file</li>
+        <li>Summarise today’s to-dos before I leave work, daily</li>
+      </ul></div>
+      <div class="rv"><h3>Saving money</h3><ul>
+        <li>Compare three places nearby, good and cheap first</li>
+        <li>Tell me if this drops by more than 50</li>
+        <li>Claim my check-in points across those apps</li>
+        <li>Where did my money go last month? Chart it</li>
+        <li>Compare these two phones, where is it cheapest</li>
+      </ul></div>
+      <div class="rv"><h3>Learning</h3><ul>
+        <li>Summarise this long article into five points</li>
+        <li>Give me one spoken-English drill every morning</li>
+        <li>Make me a little water-intake tracker</li>
+        <li>Find three beginner reads on this topic, with links</li>
+        <li>Turn this PDF’s key points into a mind-map outline</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- START -->
 <section id="start">
   <div class="wrap">
@@ -497,6 +709,25 @@ details summary{cursor:pointer}
         <code id="installPrompt">Follow docs/install-with-agent.md in the Open Ask repository to install Open Ask on the Android phone connected to this computer.</code>
       </div>
       <button class="copy" id="copyBtn" type="button">Copy this line</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- MODELS -->
+<section class="models" id="models">
+  <div class="wrap">
+    <h2>Your model, your bill, nothing hidden</h2>
+    <p class="lede">Open Ask itself is open source and free, with no subscription wall. You just connect one model: over twenty providers are preset, enter a key or sign in with an existing account, and usage is billed at the provider’s own prices with no markup.</p>
+    <div class="model-grid">
+      <div class="model-card rv"><p class="kicker">How to choose</p><h3>Start with what is handy, upgrade later</h3>
+        <p>DeepSeek, Qwen, Kimi, Zhipu, Volcano Ark, MiniMax and other Chinese providers work out of the box; OpenAI, Anthropic, Gemini and xAI are preset too. Pick fast and cheap for daily jobs, switch to a stronger model for hard ones, any time in Settings.</p></div>
+      <div class="model-card rv"><p class="kicker">What it costs</p><p class="big">Provider <em>prices</em></p>
+        <p>Model fees go straight to the provider; Open Ask takes no cut and adds no markup. Token usage is itemised step by step, so if it gets pricey you notice at once and switch models.</p></div>
+      <div class="model-card rv"><p class="kicker">Start free</p><p class="big">Free<em> to try</em></p>
+        <p>Many providers offer free tiers or new-user credit, enough to run daily jobs like check-ins, comparisons and summaries. Run Ollama or LM Studio locally and there is no cloud bill at all.</p></div>
+      <div class="model-card rv"><p class="kicker">How to connect</p><h3>Paste a key, or just sign in</h3>
+        <p>Paste an API key in Settings and you are set; ChatGPT, xAI and OpenRouter accounts can sign in directly. Keys are stored encrypted on the phone and never pass through a middleman server.</p></div>
     </div>
   </div>
 </section>
@@ -523,6 +754,29 @@ details summary{cursor:pointer}
 </section>
 
 <!-- FAQ -->
+
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="wrap">
+    <h2>The rules, before it touches anything</h2>
+    <p class="lede">The scariest part of letting an AI operate your phone is not knowing what it will touch. Open Ask draws the line in plain sight: what it may touch, what it must not, and when it has to stop and ask you.</p>
+    <div class="safe-grid">
+      <div class="safe-card rv"><h3>What wireless-debugging pairing is</h3>
+        <p>A built-in Android capability: follow the in-app wizard and pair once, and Open Ask can open apps and tap and type on the background screen. No root, no computer, and pairing can be revoked any time.</p></div>
+      <div class="safe-card rv"><h3>What it may touch</h3>
+        <p>Apps and web pages on the background screen, the calendar, texts and contacts you authorise, and each chat’s own Linux sandbox. Preferences mentioned once are remembered, finished jobs become skills.</p></div>
+      <div class="safe-card rv"><h3>What it must not touch</h3>
+        <p><span class="yes">Logins, verification codes, payment passwords</span> are never handled by it; at those gates it stops and hands the app back to you. Your keys stay encrypted on the device, and chats and memories never leave it.</p></div>
+      <div class="safe-card rv"><h3>How Ask mode works</h3>
+        <p>On by default: irreversible actions like ordering, paying and sending always stop and wait for your OK; everything else just gets done. Prefer hands-off? Switch to Autonomous mode. You set the rules.</p></div>
+      <div class="safe-card rv"><h3>Stop it any time, replay any time</h3>
+        <p>One word stops a running task; say “continue” and it resumes where it left off. Every step is recorded, and token usage is itemised down to the last call.</p></div>
+      <div class="safe-card rv"><h3>Public code, verify it yourself</h3>
+        <p>All source is on GitHub under Apache-2.0. The rules above are not marketing copy; they are written into the code. Don’t believe it? Go read it.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- COMPARE -->
 <section id="compare" style="padding-top:0">
@@ -649,6 +903,10 @@ document.getElementById('copyBtn').addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(document.getElementById('installPrompt').textContent.trim());
   e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy this line',1800);}catch(_){}
 });
+
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

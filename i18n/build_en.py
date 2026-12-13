@@ -281,6 +281,143 @@ M.update({
  '官网源码': 'Website source',
 })
 
+M.update({
+ # deep dives
+ '四件最常被交代的事，拆开看': 'The four jobs people hand it most, up close',
+ '不是把功能列出来给你看，是把过程摊开：它在哪动手、每一步做什么、什么关口停下来等你。看完这四段，你就知道它适不适合你。':
+ 'Not a feature list, but the process laid bare: where it works, what each step does, and where it stops to wait for you. Read these four and you will know if it fits you.',
+ '你刷你的，它在后台一家一家办': 'You keep scrolling, it works through them in the back',
+ '它不靠各家 App 开放接口，而是像人一样读屏幕上的文字和按钮，在后台屏上点、划、输入。没适配过的 App、第一次见的界面，照样能上手；你的主屏从头到尾不受打扰。':
+ 'It does not rely on per-app APIs. It reads text and buttons like a person and taps, swipes and types on the background screen. Apps it has never seen still work, and your main screen is never disturbed.',
+ '收藏、签到、领券': 'Saving, check-ins, coupons',
+ '这类重复动作，交代一次批量办完': ': repetitive chores, said once, done in a batch',
+ '遇到': 'When it hits ',
+ '登录、验证码、支付': 'logins, verification codes or payment',
+ '，立刻停下把 App 交还给你': ', it stops at once and hands the app back to you',
+ '每一步都留记录，办完能': 'Every step is recorded, and afterwards you can ',
+ '回放': 'replay',
+ '看它点过哪里': ' exactly where it tapped',
+ '把这三家店收藏到大众点评': 'Save these three places to Dianping',
+ '第一家': 'First place', '第二家': 'Second place', '第三家': 'Third place',
+ '已收藏': 'saved', '正在找': 'searching', '完成': 'Done', '进行中': 'Working',
+ '你的主屏照常刷。': 'Your main screen stays yours. ',
+ '需要登录时它会停下来叫你。': 'If a login is needed, it stops and calls you.',
+ '查资料带出处，比价做成表': 'Research with sources, prices in a table',
+ '内置桌面级浏览器，能打开官网、评测和论坛，能下载上传、保持登录。它读完不会只给你一句结论，而是把依据和出处一起交回来，你能自己核对。':
+ 'A built-in desktop-class browser opens official sites, reviews and forums, downloads, uploads and stays signed in. It never returns just a conclusion; the evidence and sources come with it, so you can check.',
+ '比价、选品': 'Comparing and choosing',
+ '几家平台逐个看，价格和条件做成表格': ': platform by platform, prices and terms in one table',
+ '查政策、查参数': 'Policies and specs',
+ '优先读官网原文，附上来源链接': ': official text first, with source links attached',
+ '下载的文件、填好的表单，': 'Downloaded files and filled forms ',
+ '结果直接回到对话': 'come straight back to the chat',
+ '浏览器': 'Browser',
+ '对比这两款手机，做成表格': 'Compare these two phones in a table',
+ '官网参数页': 'Official spec pages', '两篇深度评测': 'Two in-depth reviews',
+ '三家平台售价': 'Prices on three platforms', '已读': 'Read', '整理中': 'Compiling',
+ '表格附出处。': 'The table carries its sources. ',
+ '哪句结论来自哪一页，一清二楚。': 'Which claim came from which page is crystal clear.',
+ '电话它来打，摘要你来收': 'It makes the call, you get the summary',
+ '预约、问进度、确认时间这类电话，交代一句它替你拨出；不方便接的来电，它也能先接听问清来意。挂断后不是一句「打完了」，而是摘要和待办一起整理好。':
+ 'Bookings, progress checks, confirming times: say one sentence and it dials for you. Calls you cannot take, it can answer first and find out what they want. Afterwards you get more than “done”: a summary and to-dos, tidied up.',
+ '拨出前先和你确认': 'Before dialling it confirms ',
+ '打给谁、问什么': 'who to call and what to ask',
+ '通话中对方改时间、提条件，': 'If they change the time or add conditions mid-call, ',
+ '当场记下来': 'it notes them on the spot',
+ '挂断后给': 'After hanging up: ',
+ '摘要、待办': 'summary and to-dos',
+ '，还能拟好跟进消息': ', plus a drafted follow-up message',
+ '通话结束': 'Call ended',
+ '打给维修师傅，问明天几点能来': 'Call the repairman, ask what time tomorrow',
+ '明天上午': 'Tomorrow ', '点': ' o’clock', '上门': ' visit',
+ '已确认': 'Confirmed', '带新滤网，费用当面报': 'Bringing a new filter, price quoted on site',
+ '已记录': 'Noted', '待办：提前清出空调位置': 'To-do: clear space around the AC',
+ '已加入': 'Added',
+ '跟进消息已拟好，': 'Follow-up drafted, ',
+ '你点头才发。': 'sent only when you say so.',
+ '交代一次，它按时自己办': 'Say it once, it runs on time by itself',
+ '每天签到、每周整理、降价提醒、开票提醒——这类事难的不是做，是记着做。定好时间和条件，它到点在后台屏上自己执行，办完发你一句结果。':
+ 'Daily check-ins, weekly tidying, price-drop and ticket alerts: the hard part is remembering, not doing. Set the time and conditions, and it executes on the background screen and sends you the result.',
+ '定时任务': 'Scheduled tasks',
+ '签到、打卡、发日报，按你的节奏跑': ': check-ins, clock-ins, daily reports, on your rhythm',
+ '条件盯梢': 'Watch conditions',
+ '降价、放票、有新消息，触发了才叫你': ': price drops, ticket releases, new messages, it only calls you when triggered',
+ '每次执行都有记录，': 'Every run is recorded; ',
+ '没办成会说明原因': 'if it fails, it says why',
+ '，不装没事': ' instead of pretending nothing happened',
+ '今天 08:00': 'Today 08:00', '都签好了': 'All checked in',
+ '降价盯梢': 'Price watch', '盯梢中': 'Watching',
+ '离目标价还差一点，': 'Close to your target price; ',
+ '到了立刻告诉你。': 'it will tell you the moment it hits.',
+ # scenes
+ '一句话能办的事': 'One sentence is all it takes',
+ '不用背指令。把你平时会麻烦别人、或者自己懒得动手的小事，照原样说给它听。下面这些，都是它真能接的活。':
+ 'No commands to memorise. Take the small things you would ask someone else to do, or cannot be bothered to do yourself, and say them as-is. Everything below is a job it can really take.',
+ '生活': 'Life', '工作': 'Work', '省钱': 'Saving money', '学习': 'Learning',
+ '上次那家外卖，再来一份': 'Same takeout as last time, please',
+ '把这三家店收藏了，周末去': 'Save these three places for the weekend',
+ '明天早上 9 点 40 和 10 点各设一个闹钟': 'Set alarms for 9:40 and 10:00 tomorrow',
+ '打给物业，问快递柜几点能取': 'Call property management about parcel pickup hours',
+ '把这张照片的背景换成海边': 'Swap this photo background for a beach',
+ '把这段录音整理成会议纪要': 'Turn this recording into meeting notes',
+ '查一下这个政策的原文，出处发我': 'Find the original policy text and send the source',
+ '把这几张截图拼成一个 Excel': 'Merge these screenshots into one Excel file',
+ '每天下班前把今天的待办汇总给我': 'Summarise today’s to-dos before I leave work, daily',
+ '比比附近三家，好吃不贵的排前面': 'Compare three places nearby, good and cheap first',
+ '这件东西降价超过 50 就告诉我': 'Tell me if this drops by more than 50',
+ '几个 App 的签到积分都帮我领了': 'Claim my check-in points across those apps',
+ '我上个月钱都花哪了？画个图': 'Where did my money go last month? Chart it',
+ '对比这两款手机，哪里买最划算': 'Compare these two phones, where is it cheapest',
+ '把这篇长文总结成五条要点': 'Summarise this long article into five points',
+ '每天早上给我一条英语口语练习': 'Give me one spoken-English drill every morning',
+ '给我做个喝水记录的小工具': 'Make me a little water-intake tracker',
+ '查三篇这个主题的入门资料，附链接': 'Find three beginner reads on this topic, with links',
+ '把这份 PDF 的重点做成思维导图大纲': 'Turn this PDF’s key points into a mind-map outline',
+ # models
+ '模型用你自己的，费用明明白白': 'Your model, your bill, nothing hidden',
+ 'Open Ask 本身开源免费，没有订阅墙。你只需要接一个模型：二十多家服务商预设好，填 Key 或登录已有账号都行，费用按服务商原价走，没有中间加价。':
+ 'Open Ask itself is open source and free, with no subscription wall. You just connect one model: over twenty providers are preset, enter a key or sign in with an existing account, and usage is billed at the provider’s own prices with no markup.',
+ '怎么选': 'How to choose',
+ '先用顺手的，再谈最强': 'Start with what is handy, upgrade later',
+ 'DeepSeek、通义千问、Kimi、智谱、火山方舟、MiniMax 等国产服务商开箱可用；OpenAI、Anthropic、Gemini、xAI 也都预设好。日常任务选快而便宜的，复杂活再切强的，设置里随时换。':
+ 'DeepSeek, Qwen, Kimi, Zhipu, Volcano Ark, MiniMax and other Chinese providers work out of the box; OpenAI, Anthropic, Gemini and xAI are preset too. Pick fast and cheap for daily jobs, switch to a stronger model for hard ones, any time in Settings.',
+ '花多少钱': 'What it costs',
+ '按原价': 'Provider ', '结算': 'prices',
+ '模型费用直接付给服务商，Open Ask 不抽成、不加价。每一步花了多少 token 都列得清，贵了立刻能发现，换个模型继续。':
+ 'Model fees go straight to the provider; Open Ask takes no cut and adds no markup. Token usage is itemised step by step, so if it gets pricey you notice at once and switch models.',
+ '免费起步': 'Start free',
+ '0 元': 'Free', '先试': ' to try',
+ '多家服务商有免费额度或新用户赠额，够把签到、比价、总结这类日常任务先跑起来。本地跑 Ollama、LM Studio 的，连云端费用都没有。':
+ 'Many providers offer free tiers or new-user credit, enough to run daily jobs like check-ins, comparisons and summaries. Run Ollama or LM Studio locally and there is no cloud bill at all.',
+ '怎么接': 'How to connect',
+ '填 Key，或直接登录': 'Paste a key, or just sign in',
+ '在设置里粘贴 API Key 就能用；已有 ChatGPT、xAI、OpenRouter 账号的可以直接登录。Key 加密存在手机本机，不经过任何中间服务器。':
+ 'Paste an API key in Settings and you are set; ChatGPT, xAI and OpenRouter accounts can sign in directly. Keys are stored encrypted on the phone and never pass through a middleman server.',
+ # safety
+ '它动手之前，规矩先讲清': 'The rules, before it touches anything',
+ '让 AI 操作手机，最怕的是不知道它会碰什么。Open Ask 的边界写在明处：能碰的、不能碰的、什么时候必须停下来问你。':
+ 'The scariest part of letting an AI operate your phone is not knowing what it will touch. Open Ask draws the line in plain sight: what it may touch, what it must not, and when it has to stop and ask you.',
+ '无线调试配对是什么': 'What wireless-debugging pairing is',
+ '安卓系统自带的能力：你在设置里跟着向导配对一次，Open Ask 就能在后台屏上打开 App、点击输入。不用 Root，不用连电脑，配对随时可以撤销。':
+ 'A built-in Android capability: follow the in-app wizard and pair once, and Open Ask can open apps and tap and type on the background screen. No root, no computer, and pairing can be revoked any time.',
+ '它能碰什么': 'What it may touch',
+ '后台屏上的 App 和网页、你授权的日程短信联系人、每个对话自带的 Linux 沙箱。说过一次的偏好它记得住，办完的事能沉淀成技能。':
+ 'Apps and web pages on the background screen, the calendar, texts and contacts you authorise, and each chat’s own Linux sandbox. Preferences mentioned once are remembered, finished jobs become skills.',
+ '它不能碰什么': 'What it must not touch',
+ '登录、验证码、支付密码': 'Logins, verification codes, payment passwords',
+ '这些关口它不经手，遇到就停下来把 App 交还给你。你的 Key 加密存在本机，对话和记忆不离开设备。':
+ ' are never handled by it; at those gates it stops and hands the app back to you. Your keys stay encrypted on the device, and chats and memories never leave it.',
+ '先问模式怎么运作': 'How Ask mode works',
+ '默认开启：下单、付款、发送这类不可逆的动作，一定停下来等你点头，其余直接办。想要更放手可以切自主模式，规矩你定。':
+ 'On by default: irreversible actions like ordering, paying and sending always stop and wait for your OK; everything else just gets done. Prefer hands-off? Switch to Autonomous mode. You set the rules.',
+ '随时叫停，随时回放': 'Stop it any time, replay any time',
+ '任务进行中说一句就能停，之后说「继续」接着上次进度。每一步操作都有记录，花了多少 token 一笔一笔列得清。':
+ 'One word stops a running task; say “continue” and it resumes where it left off. Every step is recorded, and token usage is itemised down to the last call.',
+ '代码公开，自己验': 'Public code, verify it yourself',
+ '全部源码在 GitHub，Apache-2.0 协议。上面这些规矩不是宣传话术，是代码里写死的，不信可以自己去看。':
+ 'All source is on GitHub under Apache-2.0. The rules above are not marketing copy; they are written into the code. Don’t believe it? Go read it.',
+})
+
 def main():
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     out = src

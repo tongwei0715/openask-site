@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Ask — Ask once. Leave the rest to it.</title>
+<meta name="description" content="Open Ask is the AI assistant that lives in your phone. Say one sentence and it operates apps, browses the web, runs code and handles calls on a hidden background screen. Open source, free, no server, no root.">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="en" href="./">
+<style>
+:root{
+  --paper:#F7F3EA; --paper2:#FFFDF7; --ink:#141414; --ink2:#4A463E;
+  --red:#FF4A1F; --red-ink:#C2330D; --line:#DDD5C4; --dark:#141414; --dark2:#1E1D1A;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-bottom:14px}
+.lede{color:var(--ink2);font-size:18px;max-width:42em}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);
+  padding:15px 30px;border-radius:999px;font-weight:700;font-size:16.5px;text-decoration:none;
+  transition:transform .18s ease,background .18s ease;border:2px solid var(--ink)}
+.btn:hover{background:var(--red-ink);border-color:var(--red-ink);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:21px;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand .ask{font-weight:800}.brand .dot{color:var(--red);font-weight:800}
+.nav nav{display:flex;gap:28px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:15.5px;color:var(--ink2);font-weight:600}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:9px 20px;font-size:15px}
+.lang{font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px}
+.lang:hover{border-color:var(--ink)}
+@media(max-width:820px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding-top:84px;padding-bottom:90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(42px,6.4vw,72px);font-weight:900;letter-spacing:-.02em}
+.hero h1 .red{color:var(--red)}
+.hero .sub{margin:26px 0 34px;font-size:19.5px;color:var(--ink2);max-width:30em}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-meta{margin-top:26px;font-size:14.5px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap}
+.hero-meta span+span::before{content:"·";margin-right:10px;color:var(--red-ink);font-weight:800}
+
+/* phone mock */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone{width:min(330px,84vw);aspect-ratio:330/660;background:var(--dark);border-radius:46px;
+  padding:13px;box-shadow:0 34px 70px -22px rgba(20,20,20,.45);position:relative;z-index:2}
+.screen{background:var(--paper2);border-radius:35px;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;padding:24px 20px 20px}
+.screen .status{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);
+  font-weight:700;margin-bottom:20px}
+.bubble{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:19px 19px 5px 19px;
+  padding:12px 16px;font-size:15.5px;line-height:1.55;max-width:88%}
+.task{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff}
+.task .t-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;
+}
+.task ul{list-style:none;margin-top:11px;font-size:14px;color:var(--ink2)}
+.task li{padding:4.5px 0 4.5px 26px;position:relative;line-height:1.5}
+.task li::before{content:"";position:absolute;left:3px;top:12px;width:9px;height:9px;
+  border-radius:50%;border:2px solid var(--line);background:#fff}
+.task li.done{color:var(--ink)}
+.task li.done::before{background:var(--ink);border-color:var(--ink)}
+.task li.doing::before{border-color:var(--red);background:var(--red)}
+.result{margin-top:16px;background:var(--paper);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.result b{color:var(--red-ink)}
+.capsule{margin-top:auto;align-self:center;display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 19px;
+  font-size:14px;font-weight:700;box-shadow:0 12px 26px -10px rgba(20,20,20,.5)}
+.capsule img{width:22px;height:22px;border-radius:6px}
+.bg-note{position:absolute;z-index:3;left:-66px;top:104px;background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:13px 17px;font-size:13.5px;line-height:1.55;max-width:190px;
+  box-shadow:0 18px 36px -18px rgba(20,20,20,.35);transform:rotate(-3deg)}
+.bg-note b{display:block;font-size:14px}
+@media(max-width:560px){.bg-note{display:none}}
+
+/* try-it demo */
+.demo{background:var(--dark);color:var(--paper);border-radius:34px;padding:56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:52px}
+@media(max-width:920px){.demo{grid-template-columns:1fr;padding:38px 26px}}
+.demo h2{color:var(--paper)}
+.demo .lede{color:#CFC9BB}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{background:transparent;color:var(--paper);border:1.5px solid #4A463E;border-radius:999px;
+  padding:10px 18px;font-size:15px;cursor:pointer;font-family:inherit;transition:all .16s ease}
+.chip:hover{border-color:var(--paper)}
+.chip.on{background:var(--red-ink);border-color:var(--red-ink);font-weight:700}
+.demo-screen{background:var(--dark2);border:1px solid #35322B;border-radius:22px;padding:26px;min-height:320px}
+.demo-screen .you{font-size:15px;color:#CFC9BB}
+.demo-screen .you b{color:var(--paper);display:block;font-size:18px;margin-top:3px;line-height:1.5}
+.steps{list-style:none;margin-top:22px}
+.steps li{padding:9px 0 9px 34px;position:relative;color:#8F897B;font-size:15.5px;
+  opacity:.35;transition:opacity .3s ease,color .3s ease}
+.steps li::before{content:"";position:absolute;left:4px;top:17px;width:11px;height:11px;
+  border-radius:50%;border:2px solid #4A463E}
+.steps li.show{opacity:1;color:#E8E2D4}
+.steps li.show::before{background:var(--red);border-color:var(--red)}
+.steps li:last-child.show{color:var(--paper);font-weight:700}
+
+/* capability rows */
+.rows{margin-top:52px;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:64px 1fr 1.35fr;gap:26px;align-items:baseline;
+  padding:27px 4px;border-bottom:1px solid var(--line);transition:background .16s ease}
+.row:hover{background:var(--paper2)}
+.row svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;align-self:center}
+.row h3{font-size:21px;font-weight:800}
+.row p{color:var(--ink2);font-size:16px}
+.row p .say{color:var(--ink);font-weight:600}
+@media(max-width:760px){.row{grid-template-columns:44px 1fr}.row p{grid-column:2}}
+
+/* how */
+.how{background:var(--paper2);border-block:1px solid var(--line)}
+.screens{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin-top:54px}
+@media(max-width:860px){.screens{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.scr{border:2px solid var(--ink);border-radius:26px;padding:30px;background:#fff}
+.scr.back{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.scr h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.scr p{color:var(--ink2);font-size:15.5px}
+.scr.back p{color:#CFC9BB}
+.scr.back .tag{color:#FF8A66}
+.scr .tag{font-size:12.5px;font-weight:800;color:var(--red-ink);letter-spacing:.06em}
+.arrow{font-size:34px;color:var(--red);font-weight:800}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px;margin-top:58px}
+.points h3{font-size:17.5px;margin-bottom:7px}
+.points p{color:var(--ink2);font-size:15.5px}
+
+/* steps */
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:52px}
+.step{border-top:3px solid var(--ink);padding-top:22px}
+.step .n{font-size:15px;font-weight:900;color:var(--red-ink);letter-spacing:.08em}
+.step h3{font-size:21px;margin:9px 0 8px}
+.step p{color:var(--ink2);font-size:15.5px}
+
+/* privacy */
+.privacy{background:var(--dark);color:var(--paper)}
+.privacy h2{color:var(--paper)}
+.privacy .lede{color:#CFC9BB}
+.priv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:52px}
+.priv-grid h3{font-size:17.5px;margin-bottom:8px}
+.priv-grid p{color:#CFC9BB;font-size:15.5px}
+.priv-grid .big{font-size:40px;font-weight:900;color:var(--paper);line-height:1.1}
+.priv-grid .big em{color:var(--red);font-style:normal}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:17.5px;padding:17px 2px;list-style:none;
+  display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red-ink);font-size:24px;line-height:1;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);padding:0 2px 20px;max-width:46em;font-size:16px}
+
+/* final cta + footer */
+.final{text-align:center;padding-top:110px;padding-bottom:110px}
+.final img{width:104px;height:104px;border-radius:26px;margin-bottom:30px}
+.final h2{font-size:clamp(34px,5.4vw,56px)}
+.final .lede{margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;font-size:14.5px;color:var(--ink2)}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .sp{margin-left:auto}
+footer a{color:var(--ink2)}
+
+/* call it from anywhere */
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:48px}
+.entry{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px}
+.entry h3{font-size:17.5px;margin-bottom:7px}
+.entry p{color:var(--ink2);font-size:15px}
+/* provider tags */
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
+.tag-chip{border:1.5px solid #4A463E;color:#E8E2D4;border-radius:999px;padding:7px 16px;font-size:14px}
+/* computer prompt */
+.prompt{margin-top:46px;background:var(--dark);color:var(--paper);border-radius:22px;
+  padding:28px 30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.prompt h3{font-size:19px}
+.prompt p{color:#CFC9BB;font-size:15px;margin-top:5px;max-width:34em}
+.prompt code{display:block;margin-top:14px;background:var(--dark2);border:1px solid #35322B;
+  border-radius:13px;padding:14px 17px;font-size:13.5px;line-height:1.65;color:#E8E2D4;
+  font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.prompt .copy{margin-left:auto;background:var(--paper);color:var(--ink);border:none;cursor:pointer;
+  border-radius:999px;padding:12px 24px;font-weight:800;font-size:15px;font-family:inherit}
+.prompt .copy:hover{background:var(--red-ink);color:#fff}
+.dl-note{margin-top:22px;font-size:14.5px;color:var(--ink2)}
+.disclaimer{margin-top:34px;font-size:13.5px;color:var(--ink2);max-width:52em}
+/* sticky download bar (mobile) */
+.sticky-dl{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:none;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:15px 24px;
+  text-decoration:none;font-weight:800;justify-content:space-between;align-items:center;
+  box-shadow:0 18px 38px -14px rgba(20,20,20,.55);transform:translateY(90px);transition:transform .3s ease}
+.sticky-dl.show{transform:none}
+.sticky-dl .sz{color:#CFC9BB;font-weight:600;font-size:14px}
+@media(max-width:760px){.sticky-dl{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="../assets/logo.svg" alt="Open Ask icon"><span>open<span class="ask">ask</span><span class="dot">.</span></span></a>
+    <nav>
+      <a href="#can">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#start">Get started</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lang" href="../" hreflang="zh-CN">中文</a>
+    <a class="btn" href="#download">Download APK</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Ask once.<br>Leave the rest <span class="red">to it</span>.</h1>
+      <p class="sub">Open Ask is the AI assistant that lives in your phone. Say one sentence and it gets to work on a hidden background screen: operating apps, browsing the web, running code, handling calls. Your screen stays yours.</p>
+      <div class="cta-row">
+        <a class="btn" href="#download">Download APK, free</a>
+        <a class="btn ghost" href="#try">See how it works</a>
+      </div>
+      <div class="hero-meta"><span>Android 10+</span><span>Open source & free</span><span>No server</span><span>No root</span></div>
+    </div>
+    <div class="phone-stage">
+      <div class="bg-note"><b>On the background screen</b>It is comparing prices shop by shop. Your main screen is untouched.</div>
+      <div class="phone" aria-label="Phone mockup of an Open Ask task in progress">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>Open Ask</span></div>
+          <div class="bubble">Compare three bubble tea shops nearby and send me a table</div>
+          <div class="task">
+            <div class="t-head"><span class="pulse"></span>Working on the background screen</div>
+            <ul>
+              <li class="done">Opens the delivery app, locates you</li>
+              <li class="done">Checks menus and discounts one by one</li>
+              <li class="doing">Building the comparison table…</li>
+            </ul>
+          </div>
+          <div class="result">The table comes back to this chat. <b>Before spending a cent, it asks you first.</b></div>
+          <div class="capsule"><img src="../assets/logo.svg" alt="">Ask about this screen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRY IT -->
+<div class="wrap" id="try">
+  <div class="demo">
+    <div>
+      <h2>Try saying one sentence</h2>
+      <p class="lede">No commands to learn, no menus to dig through. Say it like you would to a person; it breaks the job into steps, does them itself, and brings back the result.</p>
+      <div class="chips" role="group" aria-label="Example tasks">
+        <button class="chip on" data-demo="0">Sum up today’s group chat</button>
+        <button class="chip" data-demo="1">Same takeout as last time, please</button>
+        <button class="chip" data-demo="2">Where did my money go last month? Chart it</button>
+        <button class="chip" data-demo="3">Check me in every morning at 8</button>
+      </div>
+    </div>
+    <div class="demo-screen" aria-live="polite">
+      <p class="you">You say<b id="demoSay"></b></p>
+      <ul class="steps" id="demoSteps"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section id="can">
+  <div class="wrap">
+    <h2>What it can do for you</h2>
+    <p class="lede">Eight kinds of jobs, one sentence each. It reads the screen and finds buttons like a person, so any app or website works without per-app integration. Logins, verification codes and payments are handed back to you.</p>
+    <div class="rows">
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <h3>Operate any app</h3>
+        <p><span class="say">“Save these three cafés to Dianping”</span>: it opens the app on the background screen and saves them one by one while you keep scrolling.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg>
+        <h3>Browse, compare, download</h3>
+        <p><span class="say">“Compare these two phones in a table”</span>: a built-in desktop-class browser reads official sites and reviews, and returns the table with sources. Downloads, uploads and staying signed in all work.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12.5 8 14l1.5 1.5M14.5 12.5 16 14l-1.5 1.5"/></svg>
+        <h3>Files and computing</h3>
+        <p><span class="say">“Turn this bill into a spending chart”</span>: every chat has its own Linux sandbox running Python, Node and shell. Transcribing recordings or merging screenshots into Excel is just as easy.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3L17 11l3 3"/></svg>
+        <h3>Images and videos</h3>
+        <p><span class="say">“Make a poster for this weekend’s book club”</span>: swap a photo background or generate a 5-second video, all on your own model key, never through a middleman server.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+        <h3>Answer and place calls</h3>
+        <p>It answers for you and dials for you: <span class="say">“Call the repairman and ask what time he can come tomorrow”</span>. After the call you get a summary, to-dos, and a drafted follow-up message.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg>
+        <h3>Read and write phone data</h3>
+        <p><span class="say">“Which apps did I use most in the last 7 days?”</span>: calendar, texts, contacts and usage stats are read directly, answered in seconds, no app-hopping.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9 2.8 6.5 5M15 2.8 17.5 5"/></svg>
+        <h3>Scheduled and watching</h3>
+        <p><span class="say">“Check me in every day at 8” · “Tell me if this drops by more than $50”</span>: say it once, it runs on time by itself.</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><path d="M16.8 13v7.5M13 16.8h7.5"/></svg>
+        <h3>Mini tools on the spot</h3>
+        <p><span class="say">“Make me a water-intake tracker”</span>: it builds a little app right in the chat, with its own data and screen. Scheduled tasks can write into it too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>It works on a screen you never see</h2>
+    <p class="lede">Most phone agents either hijack your screen or demand root. Open Ask uses Android’s native virtual display: a separate background screen where apps open, get tapped and typed into, while your main screen carries on as usual.</p>
+    <div class="screens">
+      <div class="scr">
+        <span class="tag">Your main screen</span>
+        <h3>Keep using your phone</h3>
+        <p>Watch videos, reply to messages, play games, nothing is interrupted. Chime in, change your mind, or stop it any time; say “continue” and it picks up where it left off.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="scr back">
+        <span class="tag">Background screen</span>
+        <h3>It does the tapping there</h3>
+        <p>It reads text and buttons and taps, swipes and types like a person. Every step can be replayed, and token usage is itemised down to the last call.</p>
+      </div>
+    </div>
+    <div class="points">
+      <div><h3>No root</h3><p>One APK, no computer kept plugged in. Pair wireless debugging once before it operates apps, then it runs on its own.</p></div>
+      <div><h3>Works with any app</h3><p>No per-app APIs needed, it works by looking at the screen. Apps it has never seen and sites it has never visited are still fair game.</p></div>
+      <div><h3>Gets better with use</h3><p>Preferences you mention once are remembered. Finished jobs turn into skills, so the next similar task runs the proven route.</p></div>
+      <div><h3>Call it from anywhere</h3><p>Tap the floating capsule in any app, long-press the power button, send one line in WeChat or Feishu, or let the AI on your computer hand it a task.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CALL IT FROM ANYWHERE -->
+<section id="call" style="padding-top:0">
+  <div class="wrap">
+    <h2>Call it from anywhere</h2>
+    <p class="lede">No need to open Open Ask first. Wherever you are, it answers there.</p>
+    <div class="entries">
+      <div class="entry"><h3>Floating capsule</h3><p>In any app, tap the capsule and send it what you are looking at: “How should I reply?” “Save these places.”</p></div>
+      <div class="entry"><h3>One line in WeChat or Feishu</h3><p>Out and about, send one line in your chat app. It does the job on the phone and sends the result back to the same thread.</p></div>
+      <div class="entry"><h3>AI on your computer delegates</h3><p>One sentence in Claude Code or Codex, the task runs on the phone, and the result returns to your computer.</p></div>
+      <div class="entry"><h3>Long-press power</h3><p>Set it as the default digital assistant and long-press to call it, current screen attached.</p></div>
+      <div class="entry"><h3>By phone</h3><p>It answers and places calls, then hands you the summary and to-dos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section id="start">
+  <div class="wrap">
+    <h2>Get started</h2>
+    <p class="lede">No accounts, no subscription wall. Bring your own model and pay the provider’s price; Open Ask itself is free.</p>
+    <div class="step-grid">
+      <div class="step"><span class="n">Step one</span><h3>Install the APK</h3>
+        <p>Download from the releases page. Chat, web and files work from Android 10; operating other apps needs Android 12 or later, Android 14+ recommended.</p></div>
+      <div class="step"><span class="n">Step two</span><h3>Connect your model</h3>
+        <p>Enter an API key in Settings. Over twenty providers are preset, including DeepSeek, Qwen, Kimi, Zhipu, OpenAI, Anthropic and Gemini, or just sign in with a ChatGPT, xAI or OpenRouter account.</p></div>
+      <div class="step"><span class="n">Step three</span><h3>Pair once</h3>
+        <p>To let it operate apps, follow the in-app wizard and pair wireless debugging once. Only want chat, web and files? Skip this step.</p></div>
+    </div>
+    <p class="lede" style="margin-top:44px">Then try saying: <b style="color:var(--ink)">“Set alarms for 9:40 and 10:00 tomorrow morning.”</b></p>
+    <div class="prompt">
+      <div>
+        <h3>Got a computer handy? Let its AI install it</h3>
+        <p>Send this line to the AI assistant on your computer and it will install Open Ask on the Android phone connected to it.</p>
+        <code id="installPrompt">Follow docs/install-with-agent.md in the Open Ask repository to install Open Ask on the Android phone connected to this computer.</code>
+      </div>
+      <button class="copy" id="copyBtn" type="button">Copy this line</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <h2>Your data never passes through us</h2>
+    <p class="lede">Because there is no “our server” at all. Open Ask talks only to the model provider you choose.</p>
+    <div class="priv-grid">
+      <div><p class="big">0<em> servers</em></p><h3>No Open Ask server</h3>
+        <p>What you say and what it sees go only to your configured model provider. No relay, no retention.</p></div>
+      <div><p class="big">On-device<em> encrypted</em></p><h3>Keys and memory stay on the phone</h3>
+        <p>API keys are stored encrypted on the device. Chats, memories and run records stay there too, moving with system backup to a new phone, keys excluded.</p></div>
+      <div><p class="big">Ask<em> before spending</em></p><h3>Ask mode by default</h3>
+        <p>Before placing an order or paying, it stops and waits for your OK. Everything else just gets done. Prefer hands-off? Switch to Autonomous mode.</p></div>
+      <div><p class="big">Open<em> to inspect</em></p><h3>All code public</h3>
+        <p>Apache-2.0 licensed, full source on GitHub. Don’t trust a word of this page? Read the code yourself.</p></div>
+    </div>
+    <div class="tags" aria-label="Supported model providers">
+      <span class="tag-chip">DeepSeek</span><span class="tag-chip">Qwen</span><span class="tag-chip">Kimi</span><span class="tag-chip">Zhipu</span><span class="tag-chip">Volcano Ark</span><span class="tag-chip">MiniMax</span><span class="tag-chip">OpenAI</span><span class="tag-chip">Anthropic</span><span class="tag-chip">Gemini</span><span class="tag-chip">xAI</span><span class="tag-chip">OpenRouter</span><span class="tag-chip">Mistral</span><span class="tag-chip">SiliconFlow</span><span class="tag-chip">Tencent Hunyuan</span><span class="tag-chip">Ollama</span><span class="tag-chip">LM Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div style="margin-top:36px">
+      <details><summary>Will it work on my phone?</summary>
+        <p>Chat, web and files: Android 10 or later. Operating other apps: Android 12 or later, best on Android 14+. After installing, run Settings › Advanced › Compatibility self-check for a minute to see exactly what your phone supports.</p></details>
+      <details><summary>Does it cost anything?</summary>
+        <p>Open Ask itself is open source and free. Model usage is billed at your provider’s own prices, with your key or your existing account. No markup in between.</p></details>
+      <details><summary>Will it tap the wrong things or spend my money?</summary>
+        <p>Ask mode is the default: orders and payments always wait for your confirmation, and logins, verification codes and checkout are handed back to you. Every step is recorded and replayable, and you can stop it any time.</p></details>
+      <details><summary>Do I need root, or a computer always plugged in?</summary>
+        <p>Neither. Operating apps needs one wireless-debugging pairing on the phone itself, then it runs independently. It even skips splash ads for you.</p></details>
+      <details><summary>How is it different from other phone assistants?</summary>
+        <p>It never takes over your screen: everything happens on a separate background virtual display while you use your phone as usual. And it is not picky about apps, it reads the screen and finds buttons like a person, so unadapted apps and sites still work.</p></details>
+      <details><summary>Where does my data go?</summary>
+        <p>Only to the model provider you configured. There is no Open Ask server, keys are encrypted on the device, and update checks only touch the GitHub releases page. You can turn those off too.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="wrap final" id="download">
+  <img src="../assets/logo.svg" alt="Open Ask icon">
+  <h2>Ask once. Leave the rest to it.</h2>
+  <p class="lede">The first release is being packaged. Open source, free, no server. Install it, say one sentence, and it gets the job done in the background.</p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn" href="#" data-placeholder="download">Download APK (coming soon)</a>
+    <a class="btn ghost" href="#" data-placeholder="github">View source on GitHub</a>
+  </div>
+  <p class="dl-note">Universal and smaller arm64 builds, with release notes. Chat, web and files: Android 10+. Operating apps: Android 12+, Android 14+ recommended.</p>
+  <p class="disclaimer" style="margin-inline:auto">Note: automating third-party apps and websites may run against their terms of service, so use your own judgment. For anything important, stay in Ask mode and check the result it hands back.</p>
+</div>
+</main>
+<a class="sticky-dl" id="stickyDl" href="#download"><span>Download Open Ask</span><span class="sz">Free · Open source</span></a>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">openask.</b> © 2026</span>
+    <a href="#can">What it does</a><a href="#how">How it works</a><a href="#privacy">Privacy</a>
+    <span class="sp">Built on the open-source project <a href="https://github.com/wangzan101/Mika">Mika</a> , under the Apache-2.0 license.</span>
+  </div>
+</footer>
+
+<script>
+const DEMOS = [
+  {say:"“Sum up today’s group chat”", steps:[
+    "Opens WeChat on the background screen, enters the group",
+    "Reads today’s messages start to finish",
+    "Groups them by topic, flags mentions of you",
+    "Summary lands in this chat, your screen untouched"]},
+  {say:"“Same takeout as last time, please”", steps:[
+    "Opens the delivery app on the background screen, finds your last order",
+    "Same dishes in the cart, coupons claimed",
+    "Stops before checkout and waits for your OK",
+    "Only orders after you confirm. Spending means asking first"]},
+  {say:"“Where did my money go last month? Chart it”", steps:[
+    "Reads your bill, runs Python in the sandbox",
+    "Totals by category, works out the shares",
+    "Draws the chart with three takeaways",
+    "Chart and takeaways come back to this chat"]},
+  {say:"“Check me in every morning at 8”", steps:[
+    "Confirms which apps to check in to",
+    "Creates the scheduled task for 8 tomorrow",
+    "Opens each app on the background screen and checks in",
+    "Sends you one line when done: “All checked in”"]}
+];
+const sayEl = document.getElementById('demoSay');
+const stepsEl = document.getElementById('demoSteps');
+let timer = null;
+function play(i){
+  const d = DEMOS[i];
+  sayEl.textContent = d.say;
+  stepsEl.innerHTML = d.steps.map(s=>`<li>${s}</li>`).join('');
+  const items = [...stepsEl.children];
+  clearInterval(timer);
+  let k = 0;
+  const tick = ()=>{ if(k<items.length){ items[k++].classList.add('show'); } else clearInterval(timer); };
+  tick(); timer = setInterval(tick, 850);
+}
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on'); play(+c.dataset.demo);
+  });
+});
+play(0);
+const bar=document.getElementById('stickyDl');
+addEventListener('scroll',()=>{bar.classList.toggle('show',scrollY>640)},{passive:true});
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('installPrompt').textContent.trim());
+  e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy this line',1800);}catch(_){}
+});
+</script>
+</body>
+</html>

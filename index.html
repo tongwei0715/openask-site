@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Ask — 开口问一句，剩下的交给它</title>
+<meta name="description" content="Open Ask 是住在你手机里的 AI 助手：说一句，它在后台屏上替你操作 App、上网、跑代码、接打电话，把事办完。开源免费，没有服务器，不用 Root。">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<style>
+:root{
+  --paper:#F7F3EA; --paper2:#FFFDF7; --ink:#141414; --ink2:#4A463E;
+  --red:#FF4A1F; --red-ink:#C2330D; --line:#DDD5C4; --dark:#141414; --dark2:#1E1D1A;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-bottom:14px}
+.lede{color:var(--ink2);font-size:18px;max-width:42em}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);
+  padding:15px 30px;border-radius:999px;font-weight:700;font-size:16.5px;text-decoration:none;
+  transition:transform .18s ease,background .18s ease;border:2px solid var(--ink)}
+.btn:hover{background:var(--red-ink);border-color:var(--red-ink);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:34px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:21px;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand .ask{font-weight:800}.brand .dot{color:var(--red);font-weight:800}
+.nav nav{display:flex;gap:28px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:15.5px;color:var(--ink2);font-weight:600}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{padding:9px 20px;font-size:15px}
+.lang{font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 15px}
+.lang:hover{border-color:var(--ink)}
+@media(max-width:820px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding-top:84px;padding-bottom:90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(42px,6.4vw,72px);font-weight:900;letter-spacing:-.02em}
+.hero h1 .red{color:var(--red)}
+.hero .sub{margin:26px 0 34px;font-size:19.5px;color:var(--ink2);max-width:30em}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-meta{margin-top:26px;font-size:14.5px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap}
+.hero-meta span+span::before{content:"·";margin-right:10px;color:var(--red-ink);font-weight:800}
+
+/* phone mock */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone{width:min(330px,84vw);aspect-ratio:330/660;background:var(--dark);border-radius:46px;
+  padding:13px;box-shadow:0 34px 70px -22px rgba(20,20,20,.45);position:relative;z-index:2}
+.screen{background:var(--paper2);border-radius:35px;height:100%;overflow:hidden;
+  display:flex;flex-direction:column;padding:24px 20px 20px}
+.screen .status{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);
+  font-weight:700;margin-bottom:20px}
+.bubble{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:19px 19px 5px 19px;
+  padding:12px 16px;font-size:15.5px;line-height:1.55;max-width:88%}
+.task{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff}
+.task .t-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;
+}
+.task ul{list-style:none;margin-top:11px;font-size:14px;color:var(--ink2)}
+.task li{padding:4.5px 0 4.5px 26px;position:relative;line-height:1.5}
+.task li::before{content:"";position:absolute;left:3px;top:12px;width:9px;height:9px;
+  border-radius:50%;border:2px solid var(--line);background:#fff}
+.task li.done{color:var(--ink)}
+.task li.done::before{background:var(--ink);border-color:var(--ink)}
+.task li.doing::before{border-color:var(--red);background:var(--red)}
+.result{margin-top:16px;background:var(--paper);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.result b{color:var(--red-ink)}
+.capsule{margin-top:auto;align-self:center;display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 19px;
+  font-size:14px;font-weight:700;box-shadow:0 12px 26px -10px rgba(20,20,20,.5)}
+.capsule img{width:22px;height:22px;border-radius:6px}
+.bg-note{position:absolute;z-index:3;left:-66px;top:104px;background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:13px 17px;font-size:13.5px;line-height:1.55;max-width:190px;
+  box-shadow:0 18px 36px -18px rgba(20,20,20,.35);transform:rotate(-3deg)}
+.bg-note b{display:block;font-size:14px}
+@media(max-width:560px){.bg-note{display:none}}
+
+/* try-it demo */
+.demo{background:var(--dark);color:var(--paper);border-radius:34px;padding:56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:52px}
+@media(max-width:920px){.demo{grid-template-columns:1fr;padding:38px 26px}}
+.demo h2{color:var(--paper)}
+.demo .lede{color:#CFC9BB}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{background:transparent;color:var(--paper);border:1.5px solid #4A463E;border-radius:999px;
+  padding:10px 18px;font-size:15px;cursor:pointer;font-family:inherit;transition:all .16s ease}
+.chip:hover{border-color:var(--paper)}
+.chip.on{background:var(--red-ink);border-color:var(--red-ink);font-weight:700}
+.demo-screen{background:var(--dark2);border:1px solid #35322B;border-radius:22px;padding:26px;min-height:320px}
+.demo-screen .you{font-size:15px;color:#CFC9BB}
+.demo-screen .you b{color:var(--paper);display:block;font-size:18px;margin-top:3px;line-height:1.5}
+.steps{list-style:none;margin-top:22px}
+.steps li{padding:9px 0 9px 34px;position:relative;color:#8F897B;font-size:15.5px;
+  opacity:.35;transition:opacity .3s ease,color .3s ease}
+.steps li::before{content:"";position:absolute;left:4px;top:17px;width:11px;height:11px;
+  border-radius:50%;border:2px solid #4A463E}
+.steps li.show{opacity:1;color:#E8E2D4}
+.steps li.show::before{background:var(--red);border-color:var(--red)}
+.steps li:last-child.show{color:var(--paper);font-weight:700}
+
+/* capability rows */
+.rows{margin-top:52px;border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:64px 1fr 1.35fr;gap:26px;align-items:baseline;
+  padding:27px 4px;border-bottom:1px solid var(--line);transition:background .16s ease}
+.row:hover{background:var(--paper2)}
+.row svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;align-self:center}
+.row h3{font-size:21px;font-weight:800}
+.row p{color:var(--ink2);font-size:16px}
+.row p .say{color:var(--ink);font-weight:600}
+@media(max-width:760px){.row{grid-template-columns:44px 1fr}.row p{grid-column:2}}
+
+/* how */
+.how{background:var(--paper2);border-block:1px solid var(--line)}
+.screens{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;margin-top:54px}
+@media(max-width:860px){.screens{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.scr{border:2px solid var(--ink);border-radius:26px;padding:30px;background:#fff}
+.scr.back{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.scr h3{font-size:20px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.scr p{color:var(--ink2);font-size:15.5px}
+.scr.back p{color:#CFC9BB}
+.scr.back .tag{color:#FF8A66}
+.scr .tag{font-size:12.5px;font-weight:800;color:var(--red-ink);letter-spacing:.06em}
+.arrow{font-size:34px;color:var(--red);font-weight:800}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px;margin-top:58px}
+.points h3{font-size:17.5px;margin-bottom:7px}
+.points p{color:var(--ink2);font-size:15.5px}
+
+/* steps */
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:52px}
+.step{border-top:3px solid var(--ink);padding-top:22px}
+.step .n{font-size:15px;font-weight:900;color:var(--red-ink);letter-spacing:.08em}
+.step h3{font-size:21px;margin:9px 0 8px}
+.step p{color:var(--ink2);font-size:15.5px}
+
+/* privacy */
+.privacy{background:var(--dark);color:var(--paper)}
+.privacy h2{color:var(--paper)}
+.privacy .lede{color:#CFC9BB}
+.priv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:52px}
+.priv-grid h3{font-size:17.5px;margin-bottom:8px}
+.priv-grid p{color:#CFC9BB;font-size:15.5px}
+.priv-grid .big{font-size:40px;font-weight:900;color:var(--paper);line-height:1.1}
+.priv-grid .big em{color:var(--red);font-style:normal}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:17.5px;padding:17px 2px;list-style:none;
+  display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red-ink);font-size:24px;line-height:1;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);padding:0 2px 20px;max-width:46em;font-size:16px}
+
+/* final cta + footer */
+.final{text-align:center;padding-top:110px;padding-bottom:110px}
+.final img{width:104px;height:104px;border-radius:26px;margin-bottom:30px}
+.final h2{font-size:clamp(34px,5.4vw,56px)}
+.final .lede{margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:44px 0 54px;font-size:14.5px;color:var(--ink2)}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .sp{margin-left:auto}
+footer a{color:var(--ink2)}
+
+/* call it from anywhere */
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:48px}
+.entry{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:24px}
+.entry h3{font-size:17.5px;margin-bottom:7px}
+.entry p{color:var(--ink2);font-size:15px}
+/* provider tags */
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
+.tag-chip{border:1.5px solid #4A463E;color:#E8E2D4;border-radius:999px;padding:7px 16px;font-size:14px}
+/* computer prompt */
+.prompt{margin-top:46px;background:var(--dark);color:var(--paper);border-radius:22px;
+  padding:28px 30px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.prompt h3{font-size:19px}
+.prompt p{color:#CFC9BB;font-size:15px;margin-top:5px;max-width:34em}
+.prompt code{display:block;margin-top:14px;background:var(--dark2);border:1px solid #35322B;
+  border-radius:13px;padding:14px 17px;font-size:13.5px;line-height:1.65;color:#E8E2D4;
+  font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.prompt .copy{margin-left:auto;background:var(--paper);color:var(--ink);border:none;cursor:pointer;
+  border-radius:999px;padding:12px 24px;font-weight:800;font-size:15px;font-family:inherit}
+.prompt .copy:hover{background:var(--red-ink);color:#fff}
+.dl-note{margin-top:22px;font-size:14.5px;color:var(--ink2)}
+.disclaimer{margin-top:34px;font-size:13.5px;color:var(--ink2);max-width:52em}
+/* sticky download bar (mobile) */
+.sticky-dl{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:none;
+  background:var(--ink);color:var(--paper);border-radius:999px;padding:15px 24px;
+  text-decoration:none;font-weight:800;justify-content:space-between;align-items:center;
+  box-shadow:0 18px 38px -14px rgba(20,20,20,.55);transform:translateY(90px);transition:transform .3s ease}
+.sticky-dl.show{transform:none}
+.sticky-dl .sz{color:#CFC9BB;font-weight:600;font-size:14px}
+@media(max-width:760px){.sticky-dl{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="Open Ask 图标"><span>open<span class="ask">ask</span><span class="dot">.</span></span></a>
+    <nav>
+      <a href="#can">能办什么</a>
+      <a href="#how">怎么做到的</a>
+      <a href="#start">三步开始</a>
+      <a href="#privacy">隐私</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="lang" href="en/" hreflang="en">EN</a>
+    <a class="btn" href="#download">下载 APK</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <h1>开口问一句，<br>剩下的<span class="red">交给它</span>。</h1>
+      <p class="sub">Open Ask 是住在你手机里的 AI 助手。说一句话，它就在一块看不见的后台屏上替你操作 App、上网、跑代码、接打电话，把事办完，你的屏幕照常用。</p>
+      <div class="cta-row">
+        <a class="btn" href="#download">下载 APK，免费</a>
+        <a class="btn ghost" href="#try">先看它怎么干活</a>
+      </div>
+      <div class="hero-meta"><span>安卓 10+</span><span>开源免费</span><span>没有服务器</span><span>不用 Root</span></div>
+    </div>
+    <div class="phone-stage">
+      <div class="bg-note"><b>后台屏上</b>它正在逐家比价，你的主屏一点不受影响。</div>
+      <div class="phone" aria-label="Open Ask 任务进行中的手机界面示意">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>Open Ask</span></div>
+          <div class="bubble">比比附近三家奶茶店，做成表格发我</div>
+          <div class="task">
+            <div class="t-head"><span class="pulse"></span>正在后台屏上干活</div>
+            <ul>
+              <li class="done">打开外卖 App，定位到你附近</li>
+              <li class="done">逐家看菜单和满减</li>
+              <li class="doing">整理成对比表格…</li>
+            </ul>
+          </div>
+          <div class="result">办完会把表格发回对话。<b>花钱之前，一定先问你。</b></div>
+          <div class="capsule"><img src="assets/logo.svg" alt="">问问这一屏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRY IT -->
+<div class="wrap" id="try">
+  <div class="demo">
+    <div>
+      <h2>随便说一句试试</h2>
+      <p class="lede">不用学指令，不用找入口。像跟人说话一样交代一句，它自己拆步骤、自己动手，办完把结果交回来。</p>
+      <div class="chips" role="group" aria-label="示例任务">
+        <button class="chip on" data-demo="0">总结一下群里今天聊了啥</button>
+        <button class="chip" data-demo="1">上次那家外卖，再来一份</button>
+        <button class="chip" data-demo="2">我上个月钱都花哪了？画个图</button>
+        <button class="chip" data-demo="3">每天早上 8 点帮我签到</button>
+      </div>
+    </div>
+    <div class="demo-screen" aria-live="polite">
+      <p class="you">你说<b id="demoSay"></b></p>
+      <ul class="steps" id="demoSteps"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<section id="can">
+  <div class="wrap">
+    <h2>它能替你办什么</h2>
+    <p class="lede">八类事，一句话交代。它像人一样看屏幕、找按钮，什么 App、什么网站都能用，不用逐个适配。登录、验证码、付款这类关口，它会停下来交还给你。</p>
+    <div class="rows">
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <h3>操作任何 App</h3>
+        <p><span class="say">「把小红书上这三家店收藏到大众点评」</span>：它在后台屏上打开 App，一家一家找、一家一家收藏，你继续刷你的。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"/></svg>
+        <h3>上网查、比、下载</h3>
+        <p><span class="say">「对比这两款手机，做成表格」</span>：内置桌面级浏览器，读官网和评测，带出处交回对话；下载、上传、保持登录都行。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9.5 12.5 8 14l1.5 1.5M14.5 12.5 16 14l-1.5 1.5"/></svg>
+        <h3>文件与计算</h3>
+        <p><span class="say">「把这张账单画成花销图」</span>：每个对话自带 Linux 沙箱，Python、Node、Shell 都能跑；录音转纪要、截图拼 Excel 也不在话下。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3L17 11l3 3"/></svg>
+        <h3>做图、做视频</h3>
+        <p><span class="say">「给周末读书会做张海报」</span>：发张照片换背景、生成 5 秒视频都行，用你自己的模型 Key，不经任何中间服务器。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>
+        <h3>接打电话</h3>
+        <p>替你接听、替你拨出：<span class="say">「打给维修师傅，问明天几点能来修空调」</span>。挂断后给你一份摘要和待办，还能顺手拟好跟进消息。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg>
+        <h3>读写手机数据</h3>
+        <p><span class="say">「这 7 天我哪个 App 用得最多？」</span>：日程、短信、联系人、用量统计直接读，几秒出结果，不用它去翻界面。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9 2.8 6.5 5M15 2.8 17.5 5"/></svg>
+        <h3>定时与盯梢</h3>
+        <p><span class="say">「每天早上 8 点帮我签到」「这件东西降价超过 50 就告诉我」</span>：交代一次，它按时自己办。</p>
+      </div>
+      <div class="row">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><path d="M16.8 13v7.5M13 16.8h7.5"/></svg>
+        <h3>现做小工具</h3>
+        <p><span class="say">「给我做个喝水记录」</span>：它在对话里当场造一个小应用，有自己的数据和界面，定时任务还能往里写。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>它在一块你看不见的屏上干活</h2>
+    <p class="lede">大多数手机 Agent 要么抢你的屏幕，要么要 Root。Open Ask 用安卓原生的虚拟屏：在系统里开一块独立的后台屏，App 在那儿打开、点击、输入，你的主屏该干嘛干嘛。</p>
+    <div class="screens">
+      <div class="scr">
+        <span class="tag">你的主屏</span>
+        <h3>照常刷手机</h3>
+        <p>看视频、回消息、打游戏，都不受影响。想插话、改主意、叫停，随时说一句；停了之后说「继续」，它接着上次的进度办。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="scr back">
+        <span class="tag">后台屏</span>
+        <h3>它在那儿动手</h3>
+        <p>读屏幕上的文字和按钮，像人一样点、划、打字。每一步做了什么都能回放给你看，花了多少 token 也一笔一笔列得清。</p>
+      </div>
+    </div>
+    <div class="points">
+      <div><h3>不用 Root</h3><p>装一个 APK 就行，不用一直连着电脑。操作 App 前做一次无线调试配对，之后全自动。</p></div>
+      <div><h3>什么 App 都能用</h3><p>不靠各家开放接口，靠看屏幕。没适配过的 App、没见过的网站，照样能上手。</p></div>
+      <div><h3>越用越懂你</h3><p>说过一次的偏好它记得住；办完的事能沉淀成技能，下次同类任务直接照着做。</p></div>
+      <div><h3>在哪都能叫它</h3><p>任意 App 里点悬浮胶囊「问问这一屏」，长按电源键唤起，或者在微信、飞书里发一句话，电脑上的 AI 也能给它派活。</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CALL IT FROM ANYWHERE -->
+<section id="call" style="padding-top:0">
+  <div class="wrap">
+    <h2>在哪都能叫它</h2>
+    <p class="lede">不用先打开 Open Ask。你在哪，它就在哪应声。</p>
+    <div class="entries">
+      <div class="entry"><h3>悬浮胶囊</h3><p>在任何 App 里点一下胶囊，把眼前这一屏发给它：「这条怎么回？」「把这几家店收藏了」。</p></div>
+      <div class="entry"><h3>微信、飞书里发一句</h3><p>人在外面，聊天软件里交代一句，它在手机上办完，结果发回同一个对话。</p></div>
+      <div class="entry"><h3>电脑上的 AI 派活</h3><p>Claude Code、Codex 里一句话，任务落到手机上执行，办完把结果送回电脑。</p></div>
+      <div class="entry"><h3>长按电源键</h3><p>设为默认数字助理后，长按唤起，自动带上你正在看的这一屏。</p></div>
+      <div class="entry"><h3>电话里</h3><p>代接来电、代拨电话，挂断后摘要和待办一起整理好给你。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section id="start">
+  <div class="wrap">
+    <h2>三步开始</h2>
+    <p class="lede">没有账号体系，没有订阅墙。模型用你自己的，费用按服务商原价走，Open Ask 本身免费。</p>
+    <div class="step-grid">
+      <div class="step"><span class="n">第一步</span><h3>装上 APK</h3>
+        <p>从发布页下载安装。聊天、上网、文件从安卓 10 就能用；操作其他 App 需要安卓 12 以上，推荐安卓 14+。</p></div>
+      <div class="step"><span class="n">第二步</span><h3>接上你的模型</h3>
+        <p>在设置里填一个 API Key，DeepSeek、通义、Kimi、智谱、OpenAI、Anthropic、Gemini 等二十多家预设好，也能直接登录 ChatGPT、xAI 或 OpenRouter 账号。</p></div>
+      <div class="step"><span class="n">第三步</span><h3>配对一次</h3>
+        <p>想让它动手操作 App，跟着设置里的向导做一次无线调试配对。只想聊天、上网、处理文件，这步可以跳过。</p></div>
+    </div>
+    <p class="lede" style="margin-top:44px">然后试着说一句：<b style="color:var(--ink)">「明天早上 9 点 40 和 10 点，各设一个闹钟。」</b></p>
+    <div class="prompt">
+      <div>
+        <h3>手边有电脑？让电脑上的 AI 帮你装</h3>
+        <p>把这句话发给电脑上的 AI 助手，它会照着指南把 Open Ask 装到你连着的安卓手机上。</p>
+        <code id="installPrompt">按照 Open Ask 仓库 docs/install-with-agent.md 的指南，把 Open Ask 安装到这台电脑连着的安卓手机上。</code>
+      </div>
+      <button class="copy" id="copyBtn" type="button">复制这句话</button>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <h2>你的数据，不经过我们</h2>
+    <p class="lede">因为根本没有「我们」的服务器。Open Ask 只和你自己选的模型服务商说话。</p>
+    <div class="priv-grid">
+      <div><p class="big">0<em> 台</em></p><h3>没有 Open Ask 服务器</h3>
+        <p>你说的话、它看到的屏幕，只发给你配置的模型提供商。没有中转，没有留存。</p></div>
+      <div><p class="big">本机<em>加密</em></p><h3>Key 和记忆都在手机里</h3>
+        <p>API Key 加密存在本机；对话、记忆、任务记录也都在设备上，换手机时随系统备份迁移，Key 不跟过去。</p></div>
+      <div><p class="big">花钱<em>先问</em></p><h3>默认是「先问」模式</h3>
+        <p>下单、付款之前一定停下来等你点头，其余的事直接办。想要更放手，也可以切到自主模式。</p></div>
+      <div><p class="big">开源<em>可查</em></p><h3>代码全部公开</h3>
+        <p>Apache-2.0 协议，全部源码在 GitHub 上。信不过任何一句宣传，就自己去看代码。</p></div>
+    </div>
+    <div class="tags" aria-label="支持的模型服务商">
+      <span class="tag-chip">DeepSeek</span><span class="tag-chip">通义千问</span><span class="tag-chip">Kimi</span><span class="tag-chip">智谱</span><span class="tag-chip">火山方舟</span><span class="tag-chip">MiniMax</span><span class="tag-chip">OpenAI</span><span class="tag-chip">Anthropic</span><span class="tag-chip">Gemini</span><span class="tag-chip">xAI</span><span class="tag-chip">OpenRouter</span><span class="tag-chip">Mistral</span><span class="tag-chip">硅基流动</span><span class="tag-chip">腾讯混元</span><span class="tag-chip">Ollama</span><span class="tag-chip">LM Studio</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <div style="margin-top:36px">
+      <details><summary>我的手机能用吗？</summary>
+        <p>聊天、上网、处理文件：安卓 10 以上就行。让它动手操作其他 App：需要安卓 12 以上，安卓 14+ 体验最好。装好后在「设置 › 高级 › 兼容性自检」跑一分钟，就知道你的手机支持到哪一步。</p></details>
+      <details><summary>要花钱吗？</summary>
+        <p>Open Ask 本身开源免费。模型费用按你选的服务商原价结算，填自己的 Key 或登录已有账号都行，没有中间加价。</p></details>
+      <details><summary>它会不会乱点、乱花钱？</summary>
+        <p>默认「先问」模式：涉及下单付款一定先经你确认；登录、验证码、支付环节会把 App 交还到你手里。每一步操作都有记录可回放，随时能叫停。</p></details>
+      <details><summary>需要 Root 或一直连电脑吗？</summary>
+        <p>都不需要。操作 App 只需在手机上做一次无线调试配对，之后独立运行。开屏广告它还能顺手帮你跳过。</p></details>
+      <details><summary>它和别的手机助手有什么不同？</summary>
+        <p>它不抢你的屏幕：所有操作发生在一块独立的后台虚拟屏上，你照常用手机；也不挑 App，像人一样看屏幕找按钮，没适配过的应用和网站照样能办。</p></details>
+      <details><summary>数据会上传到哪里？</summary>
+        <p>只发给你自己配置的模型服务商。没有 Open Ask 服务器，Key 加密存在本机，检查更新只访问 GitHub 发布页，也可以关掉。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<div class="wrap final" id="download">
+  <img src="assets/logo.svg" alt="Open Ask 图标">
+  <h2>开口问一句，剩下的交给它。</h2>
+  <p class="lede">首个版本正在打包中。开源、免费、没有服务器。装上，说一句，它在后台把事办完。</p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn" href="#" data-placeholder="download">下载 APK（即将发布）</a>
+    <a class="btn ghost" href="#" data-placeholder="github">在 GitHub 上看源码</a>
+  </div>
+  <p class="dl-note">通用版与 arm64 小包两种，附更新说明。聊天、上网、文件：安卓 10+；操作 App：安卓 12+，推荐安卓 14+。</p>
+  <p class="disclaimer" style="margin-inline:auto">提醒：自动操作第三方 App 和网站，可能触及对方的用户协议，请自行判断；重要的事用「先问」模式，并检查它交回的结果。</p>
+</div>
+</main>
+<a class="sticky-dl" id="stickyDl" href="#download"><span>下载 Open Ask</span><span class="sz">免费 · 开源</span></a>
+
+<footer>
+  <div class="wrap foot">
+    <span><b style="color:var(--ink)">openask.</b> © 2026</span>
+    <a href="#can">能办什么</a><a href="#how">怎么做到的</a><a href="#privacy">隐私</a>
+    <span class="sp">基于开源项目 <a href="https://github.com/wangzan101/Mika">Mika</a> 二次开发，遵循 Apache-2.0 协议。</span>
+  </div>
+</footer>
+
+<script>
+const DEMOS = [
+  {say:"「总结一下群里今天聊了啥」", steps:[
+    "在后台屏打开微信，进到那个群",
+    "把今天的消息从头读到尾",
+    "按话题归好类，@你的单独标出来",
+    "摘要发回对话，你的主屏没被打扰"]},
+  {say:"「上次那家外卖，再来一份」", steps:[
+    "在后台屏打开外卖 App，找到上次的订单",
+    "同样的菜加进购物车，优惠券也领好",
+    "停在结算页之前，等你点头",
+    "你确认后才下单，花钱的事，先问你"]},
+  {say:"「我上个月钱都花哪了？画个图」", steps:[
+    "读你发来的账单，在沙箱里跑 Python",
+    "按类目汇总，算出占比",
+    "画成图表，附上三条结论",
+    "图和结论一起发回对话"]},
+  {say:"「每天早上 8 点帮我签到」", steps:[
+    "先和你确认要签到的几个 App",
+    "建好定时任务，明早 8 点准时开工",
+    "在后台屏逐个打开、逐个签到",
+    "办完发你一句「都签好了」"]}
+];
+const sayEl = document.getElementById('demoSay');
+const stepsEl = document.getElementById('demoSteps');
+let timer = null;
+function play(i){
+  const d = DEMOS[i];
+  sayEl.textContent = d.say;
+  stepsEl.innerHTML = d.steps.map(s=>`<li>${s}</li>`).join('');
+  const items = [...stepsEl.children];
+  clearInterval(timer);
+  let k = 0;
+  const tick = ()=>{ if(k<items.length){ items[k++].classList.add('show'); } else clearInterval(timer); };
+  tick(); timer = setInterval(tick, 850);
+}
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on'); play(+c.dataset.demo);
+  });
+});
+play(0);
+const bar=document.getElementById('stickyDl');
+addEventListener('scroll',()=>{bar.classList.toggle('show',scrollY>640)},{passive:true});
+document.getElementById('copyBtn').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('installPrompt').textContent.trim());
+  e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制这句话',1800);}catch(_){}
+});
+</script>
+</body>
+</html>

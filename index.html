@@ -286,6 +286,85 @@ details summary{cursor:pointer}
   .cmp th,.cmp td{padding:12px 10px}
   .cmp td:first-child{white-space:normal}
 }
+
+/* ---- enrich: visual thread ---- */
+.hero{position:relative}
+.hero-mark{position:absolute;right:-150px;top:-70px;width:560px;height:560px;opacity:.07;pointer-events:none;z-index:0}
+.hero-grid{position:relative;z-index:1}
+section h2::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--red);margin-bottom:20px}
+.demo h2::before,.privacy h2::before,.scenes h2::before{background:var(--red)}
+.final h2::before{margin-inline:auto}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+
+/* deep dives */
+.deep{background:var(--paper2);border-block:1px solid var(--line)}
+.dive{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
+.dive:last-child{border-bottom:none;padding-bottom:8px}
+.dive.flip>.dive-txt{order:2}
+.dive .kicker{font-weight:900;color:var(--red-ink);letter-spacing:.08em;font-size:14px}
+.dive h3{font-size:clamp(25px,3.2vw,34px);font-weight:900;margin:10px 0 14px;line-height:1.25}
+.dive p{color:var(--ink2);font-size:16.5px}
+.dive ul{list-style:none;margin-top:18px}
+.dive li{padding:7px 0 7px 28px;position:relative;color:var(--ink2);font-size:15.5px}
+.dive li::before{content:"";position:absolute;left:2px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.dive li b{color:var(--ink)}
+.mini-stage{display:flex;justify-content:center}
+.mini-phone{width:min(280px,78vw);background:var(--dark);border-radius:40px;padding:11px;box-shadow:0 28px 56px -20px rgba(20,20,20,.45);transform:rotate(1.2deg)}
+.dive.flip .mini-phone{transform:rotate(-1.2deg)}
+.mini-screen{background:var(--paper2);border-radius:31px;padding:20px 17px;min-height:372px;display:flex;flex-direction:column}
+.mini-screen .status{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);font-weight:700;margin-bottom:16px}
+.ui-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font-size:13.5px;margin-top:9px}
+.ui-row b{font-size:14px}
+.ui-row .ok{color:var(--red-ink);font-weight:800;white-space:nowrap}
+.ui-row .mut{color:var(--ink2);white-space:nowrap}
+.ui-note{margin-top:auto;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.ui-note b{color:var(--red-ink)}
+.ui-bar{height:8px;border-radius:4px;background:var(--line);margin-top:7px;overflow:hidden}
+.ui-bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+
+/* scene wall */
+.scenes{background:var(--dark);color:var(--paper)}
+.scenes h2{color:var(--paper)}
+.scenes .lede{color:#CFC9BB}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:50px}
+.scene-grid h3{font-size:16px;color:#FF8A66;letter-spacing:.06em;margin-bottom:16px}
+.scene-grid ul{list-style:none}
+.scene-grid li{border:1.5px solid #35322B;border-radius:14px;padding:12px 16px;margin-bottom:10px;font-size:15px;color:#E8E2D4;background:var(--dark2)}
+.scene-grid li::before{content:"「";color:var(--red);font-weight:900}
+.scene-grid li::after{content:"」";color:var(--red);font-weight:900}
+
+/* models */
+.models{background:var(--paper2);border-block:1px solid var(--line)}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
+.model-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px 24px}
+.model-card .kicker{font-weight:900;color:var(--red-ink);font-size:13.5px;letter-spacing:.06em}
+.model-card h3{font-size:19px;margin:8px 0}
+.model-card p{color:var(--ink2);font-size:15px}
+.model-card .big{font-size:32px;font-weight:900;line-height:1.15}
+.model-card .big em{color:var(--red);font-style:normal}
+
+/* safety */
+.safe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
+.safe-card{border:1.5px solid var(--line);border-radius:20px;padding:26px 24px;background:var(--paper2)}
+.safe-card h3{font-size:18px;margin-bottom:8px}
+.safe-card p{color:var(--ink2);font-size:15px}
+.safe-card .yes{color:var(--red-ink);font-weight:800}
+@media(max-width:860px){
+  .dive{grid-template-columns:1fr;gap:30px;padding:44px 0}
+  .dive.flip>.dive-txt{order:0}
+  .mini-phone{transform:none}
+  .dive.flip .mini-phone{transform:none}
+}
+@media(max-width:640px){
+  .hero-mark{width:340px;height:340px;right:-140px;top:-40px}
+  section h2::before{width:36px;height:4px;margin-bottom:16px}
+  .scene-grid,.model-grid,.safe-grid{grid-template-columns:1fr;gap:26px}
+  .model-card,.safe-card{padding:22px 20px}
+  .mini-screen{min-height:0}
+  .dive p{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -308,6 +387,7 @@ details summary{cursor:pointer}
 <main>
 <!-- HERO -->
 <div class="wrap hero">
+  <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#141414" stroke-linecap="round"><circle cx="50" cy="50" r="30" stroke-width="7" stroke-dasharray="163.36 25.13" transform="rotate(-36 50 50)"/><path d="M41.5 40a8.5 8.5 0 1 1 8.5 8.5V54" stroke-width="4.5"/><circle cx="50" cy="63.5" r="4" fill="#FF4A1F" stroke="none"/></g></svg>
   <div class="hero-grid">
     <div>
       <h1>开口问一句，<br>剩下的<span class="red">交给它</span>。</h1>
@@ -410,6 +490,99 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- DEEP DIVES -->
+<section class="deep" id="deep">
+  <div class="wrap">
+    <h2>四件最常被交代的事，拆开看</h2>
+    <p class="lede">不是把功能列出来给你看，是把过程摊开：它在哪动手、每一步做什么、什么关口停下来等你。看完这四段，你就知道它适不适合你。</p>
+
+    <div class="dive rv">
+      <div class="dive-txt">
+        <p class="kicker">操作任何 App</p>
+        <h3>你刷你的，它在后台一家一家办</h3>
+        <p>它不靠各家 App 开放接口，而是像人一样读屏幕上的文字和按钮，在后台屏上点、划、输入。没适配过的 App、第一次见的界面，照样能上手；你的主屏从头到尾不受打扰。</p>
+        <ul>
+          <li><b>收藏、签到、领券</b>这类重复动作，交代一次批量办完</li>
+          <li>遇到<b>登录、验证码、支付</b>，立刻停下把 App 交还给你</li>
+          <li>每一步都留记录，办完能<b>回放</b>看它点过哪里</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>后台屏</span><span>Open Ask</span></div>
+        <div class="bubble">把这三家店收藏到大众点评</div>
+        <div class="ui-row"><span><b>第一家</b> · 已收藏</span><span class="ok">完成</span></div>
+        <div class="ui-row"><span><b>第二家</b> · 已收藏</span><span class="ok">完成</span></div>
+        <div class="ui-row"><span><b>第三家</b> · 正在找</span><span class="mut">进行中</span></div>
+        <p class="ui-note">你的主屏照常刷。<b>需要登录时它会停下来叫你。</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive flip rv">
+      <div class="dive-txt">
+        <p class="kicker">上网查、比、下载</p>
+        <h3>查资料带出处，比价做成表</h3>
+        <p>内置桌面级浏览器，能打开官网、评测和论坛，能下载上传、保持登录。它读完不会只给你一句结论，而是把依据和出处一起交回来，你能自己核对。</p>
+        <ul>
+          <li><b>比价、选品</b>：几家平台逐个看，价格和条件做成表格</li>
+          <li><b>查政策、查参数</b>：优先读官网原文，附上来源链接</li>
+          <li>下载的文件、填好的表单，<b>结果直接回到对话</b></li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>浏览器</span><span>Open Ask</span></div>
+        <div class="bubble">对比这两款手机，做成表格</div>
+        <div class="ui-row"><span>官网参数页</span><span class="ok">已读</span></div>
+        <div class="ui-row"><span>两篇深度评测</span><span class="ok">已读</span></div>
+        <div class="ui-row"><span>三家平台售价</span><span class="mut">整理中</span></div>
+        <p class="ui-note">表格附出处。<b>哪句结论来自哪一页，一清二楚。</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive rv">
+      <div class="dive-txt">
+        <p class="kicker">接打电话</p>
+        <h3>电话它来打，摘要你来收</h3>
+        <p>预约、问进度、确认时间这类电话，交代一句它替你拨出；不方便接的来电，它也能先接听问清来意。挂断后不是一句「打完了」，而是摘要和待办一起整理好。</p>
+        <ul>
+          <li>拨出前先和你确认<b>打给谁、问什么</b></li>
+          <li>通话中对方改时间、提条件，<b>当场记下来</b></li>
+          <li>挂断后给<b>摘要、待办</b>，还能拟好跟进消息</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>通话结束</span><span>Open Ask</span></div>
+        <div class="bubble">打给维修师傅，问明天几点能来</div>
+        <div class="ui-row"><span>明天上午 <b>10 点</b>上门</span><span class="ok">已确认</span></div>
+        <div class="ui-row"><span>带新滤网，费用当面报</span><span class="ok">已记录</span></div>
+        <div class="ui-row"><span>待办：提前清出空调位置</span><span class="mut">已加入</span></div>
+        <p class="ui-note">跟进消息已拟好，<b>你点头才发。</b></p>
+      </div></div></div>
+    </div>
+
+    <div class="dive flip rv">
+      <div class="dive-txt">
+        <p class="kicker">定时与盯梢</p>
+        <h3>交代一次，它按时自己办</h3>
+        <p>每天签到、每周整理、降价提醒、开票提醒——这类事难的不是做，是记着做。定好时间和条件，它到点在后台屏上自己执行，办完发你一句结果。</p>
+        <ul>
+          <li><b>定时任务</b>：签到、打卡、发日报，按你的节奏跑</li>
+          <li><b>条件盯梢</b>：降价、放票、有新消息，触发了才叫你</li>
+          <li>每次执行都有记录，<b>没办成会说明原因</b>，不装没事</li>
+        </ul>
+      </div>
+      <div class="mini-stage"><div class="mini-phone"><div class="mini-screen">
+        <div class="status"><span>定时任务</span><span>Open Ask</span></div>
+        <div class="bubble">每天早上 8 点帮我签到</div>
+        <div class="ui-row"><span>今天 08:00</span><span class="ok">都签好了</span></div>
+        <div class="ui-row"><span>降价盯梢</span><span class="mut">盯梢中</span></div>
+        <div class="ui-bar"><i style="width:72%"></i></div>
+        <p class="ui-note">离目标价还差一点，<b>到了立刻告诉你。</b></p>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- HOW -->
 <section class="how" id="how">
   <div class="wrap">
@@ -476,6 +649,45 @@ details summary{cursor:pointer}
   </div>
 </section>
 
+
+<!-- SCENES -->
+<section class="scenes" id="scenes">
+  <div class="wrap">
+    <h2>一句话能办的事</h2>
+    <p class="lede">不用背指令。把你平时会麻烦别人、或者自己懒得动手的小事，照原样说给它听。下面这些，都是它真能接的活。</p>
+    <div class="scene-grid">
+      <div class="rv"><h3>生活</h3><ul>
+        <li>上次那家外卖，再来一份</li>
+        <li>把这三家店收藏了，周末去</li>
+        <li>明天早上 9 点 40 和 10 点各设一个闹钟</li>
+        <li>打给物业，问快递柜几点能取</li>
+        <li>把这张照片的背景换成海边</li>
+      </ul></div>
+      <div class="rv"><h3>工作</h3><ul>
+        <li>总结一下群里今天聊了啥</li>
+        <li>把这段录音整理成会议纪要</li>
+        <li>查一下这个政策的原文，出处发我</li>
+        <li>把这几张截图拼成一个 Excel</li>
+        <li>每天下班前把今天的待办汇总给我</li>
+      </ul></div>
+      <div class="rv"><h3>省钱</h3><ul>
+        <li>比比附近三家，好吃不贵的排前面</li>
+        <li>这件东西降价超过 50 就告诉我</li>
+        <li>几个 App 的签到积分都帮我领了</li>
+        <li>我上个月钱都花哪了？画个图</li>
+        <li>对比这两款手机，哪里买最划算</li>
+      </ul></div>
+      <div class="rv"><h3>学习</h3><ul>
+        <li>把这篇长文总结成五条要点</li>
+        <li>每天早上给我一条英语口语练习</li>
+        <li>给我做个喝水记录的小工具</li>
+        <li>查三篇这个主题的入门资料，附链接</li>
+        <li>把这份 PDF 的重点做成思维导图大纲</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- START -->
 <section id="start">
   <div class="wrap">
@@ -497,6 +709,25 @@ details summary{cursor:pointer}
         <code id="installPrompt">按照 Open Ask 仓库 docs/install-with-agent.md 的指南，把 Open Ask 安装到这台电脑连着的安卓手机上。</code>
       </div>
       <button class="copy" id="copyBtn" type="button">复制这句话</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- MODELS -->
+<section class="models" id="models">
+  <div class="wrap">
+    <h2>模型用你自己的，费用明明白白</h2>
+    <p class="lede">Open Ask 本身开源免费，没有订阅墙。你只需要接一个模型：二十多家服务商预设好，填 Key 或登录已有账号都行，费用按服务商原价走，没有中间加价。</p>
+    <div class="model-grid">
+      <div class="model-card rv"><p class="kicker">怎么选</p><h3>先用顺手的，再谈最强</h3>
+        <p>DeepSeek、通义千问、Kimi、智谱、火山方舟、MiniMax 等国产服务商开箱可用；OpenAI、Anthropic、Gemini、xAI 也都预设好。日常任务选快而便宜的，复杂活再切强的，设置里随时换。</p></div>
+      <div class="model-card rv"><p class="kicker">花多少钱</p><p class="big">按原价<em>结算</em></p>
+        <p>模型费用直接付给服务商，Open Ask 不抽成、不加价。每一步花了多少 token 都列得清，贵了立刻能发现，换个模型继续。</p></div>
+      <div class="model-card rv"><p class="kicker">免费起步</p><p class="big">0 元<em>先试</em></p>
+        <p>多家服务商有免费额度或新用户赠额，够把签到、比价、总结这类日常任务先跑起来。本地跑 Ollama、LM Studio 的，连云端费用都没有。</p></div>
+      <div class="model-card rv"><p class="kicker">怎么接</p><h3>填 Key，或直接登录</h3>
+        <p>在设置里粘贴 API Key 就能用；已有 ChatGPT、xAI、OpenRouter 账号的可以直接登录。Key 加密存在手机本机，不经过任何中间服务器。</p></div>
     </div>
   </div>
 </section>
@@ -523,6 +754,29 @@ details summary{cursor:pointer}
 </section>
 
 <!-- FAQ -->
+
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="wrap">
+    <h2>它动手之前，规矩先讲清</h2>
+    <p class="lede">让 AI 操作手机，最怕的是不知道它会碰什么。Open Ask 的边界写在明处：能碰的、不能碰的、什么时候必须停下来问你。</p>
+    <div class="safe-grid">
+      <div class="safe-card rv"><h3>无线调试配对是什么</h3>
+        <p>安卓系统自带的能力：你在设置里跟着向导配对一次，Open Ask 就能在后台屏上打开 App、点击输入。不用 Root，不用连电脑，配对随时可以撤销。</p></div>
+      <div class="safe-card rv"><h3>它能碰什么</h3>
+        <p>后台屏上的 App 和网页、你授权的日程短信联系人、每个对话自带的 Linux 沙箱。说过一次的偏好它记得住，办完的事能沉淀成技能。</p></div>
+      <div class="safe-card rv"><h3>它不能碰什么</h3>
+        <p><span class="yes">登录、验证码、支付密码</span>这些关口它不经手，遇到就停下来把 App 交还给你。你的 Key 加密存在本机，对话和记忆不离开设备。</p></div>
+      <div class="safe-card rv"><h3>先问模式怎么运作</h3>
+        <p>默认开启：下单、付款、发送这类不可逆的动作，一定停下来等你点头，其余直接办。想要更放手可以切自主模式，规矩你定。</p></div>
+      <div class="safe-card rv"><h3>随时叫停，随时回放</h3>
+        <p>任务进行中说一句就能停，之后说「继续」接着上次进度。每一步操作都有记录，花了多少 token 一笔一笔列得清。</p></div>
+      <div class="safe-card rv"><h3>代码公开，自己验</h3>
+        <p>全部源码在 GitHub，Apache-2.0 协议。上面这些规矩不是宣传话术，是代码里写死的，不信可以自己去看。</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- COMPARE -->
 <section id="compare" style="padding-top:0">
@@ -649,6 +903,10 @@ document.getElementById('copyBtn').addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(document.getElementById('installPrompt').textContent.trim());
   e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制这句话',1800);}catch(_){}
 });
+
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>

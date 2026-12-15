@@ -12,9 +12,10 @@ OpenAsk 响应式官网设计迁移而来，来源提交为
 - Cloudflare 手工发布目录：`site/`
 - GitHub Actions 在 `main` 推送后自动发布 `site/` 到 GitHub Pages。
 
-由于现有 Cloudflare Pages 的 Git 集成仍指向另一个 GitHub 仓库，本仓库的
-GitHub Pages 工作流不会自动刷新 `openask.pages.dev`。更新 Cloudflare 正式站时，
-请使用仓库约定的 Wrangler 命令发布 `site/`：
+Cloudflare Pages 项目的构建配置已改为 `site/`，但当前 Git 源连接因 Cloudflare
+Pages Git installation 内部错误暂时无法切到本仓库；在重新安装/授权 Cloudflare
+GitHub 集成前，本仓库的 GitHub Pages 工作流不会自动刷新 `openask.pages.dev`。
+更新 Cloudflare 正式站时，请使用仓库约定的 Wrangler 命令发布 `site/`：
 
 ```sh
 npx wrangler pages deploy site --project-name openask --branch main

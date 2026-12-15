@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenAsk：住在你手机里的 AI 助手</title>
+    <meta name="description" content="OpenAsk 是端侧 AI 助手：说一句，让任务在后台完成，手机照常用。">
+    <meta name="theme-color" content="#0f0e14">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="wordmark" href="#top" aria-label="OpenAsk 首页">
+          <img src="./assets/openask-wordmark.svg" width="170" height="45" alt="openask.">
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#work">能做什么</a>
+          <a href="#how">怎么开始</a>
+          <a href="#privacy">隐私</a>
+          <a href="#download">下载</a>
+        </nav>
+        <a class="nav-action" href="#download">查看下载状态</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="visually-hidden">打开菜单</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav container" id="mobile-nav" hidden>
+        <a href="#work">能做什么</a>
+        <a href="#how">怎么开始</a>
+        <a href="#privacy">隐私</a>
+        <a href="#download">查看下载状态</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">说一句，<br><span class="hero-emphasis">把事办完。</span></h1>
+            <p class="lead hero-lead">OpenAsk 在一块后台屏上替你操作 App、上网和处理文件，你的手机照常用。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#download">查看下载状态</a>
+              <a class="button button-quiet" href="#work">看看它能做什么</a>
+            </div>
+          </div>
+          <figure class="hero-visual" data-slot="hero" data-alt="产品录屏：OpenAsk 在后台完成一个任务并把结果带回对话">
+            <img src="./assets/product-hero.webp" alt="产品录屏：后台任务把结果带回对话" fetchpriority="high">
+            <figcaption>一段真实的后台任务录屏。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="proof-band" aria-label="产品定位">
+        <div class="container proof-grid">
+          <p class="proof-statement">你在看视频，它在另一块屏上做事。</p>
+          <div class="proof-facts">
+            <div><strong>不占你的屏幕</strong><span>任务在后台屏运行</span></div>
+            <div><strong>装上就能用</strong><span>一个 APK，不用 Root</span></div>
+            <div><strong>过程可查</strong><span>每一步点击和输入都能回看</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-work" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div>
+              <h2 id="work-title">一句话，交给手机里的助手。</h2>
+            </div>
+            <p class="section-intro">从 App 操作到文件计算，OpenAsk 把任务放到合适的界面里完成，结果回到对话。</p>
+          </div>
+
+          <div class="work-layout">
+            <div class="work-list" role="tablist" aria-label="产品能力">
+              <button class="work-item is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-apps" id="tab-apps" data-work="apps">
+                <span><strong>操作任何 App</strong><small>像人一样看屏幕、找按钮。</small></span>
+              </button>
+              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-web" id="tab-web" data-work="web" tabindex="-1">
+                <span><strong>上网查资料</strong><small>阅读、下载和上传，登录状态会保留。</small></span>
+              </button>
+              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-files" id="tab-files" data-work="files" tabindex="-1">
+                <span><strong>处理文件与计算</strong><small>沙箱运行代码与文件任务。</small></span>
+              </button>
+              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-calls" id="tab-calls" data-work="calls" tabindex="-1">
+                <span><strong>接打电话</strong><small>替你接听和拨出，挂断后整理摘要。</small></span>
+              </button>
+            </div>
+
+            <div class="work-stage">
+              <div class="stage-panel is-active" role="tabpanel" aria-labelledby="tab-apps" id="panel-apps" data-panel="apps">
+                <div class="stage-label">操作任何 App</div>
+                <img src="./assets/product-capsule.webp" alt="悬浮胶囊调出后台任务，另一个 App 在后台继续运行" loading="lazy">
+                <p>「美团上点上次那家的外卖」</p>
+              </div>
+              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-web" id="panel-web" data-panel="web" hidden>
+                <div class="stage-label">上网查资料</div>
+                <img src="./assets/product-web.webp" alt="后台浏览器读取网页并整理成表格" loading="lazy">
+                <p>「对比这两款手机，做成表格」</p>
+              </div>
+              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-files" id="panel-files" data-panel="files" hidden>
+                <div class="stage-label">处理文件与计算</div>
+                <img src="./assets/product-files.webp" alt="账单文件被分析后生成花销图" loading="lazy">
+                <p>「看看上个月钱都花哪了，画个图」</p>
+              </div>
+              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-calls" id="panel-calls" data-panel="calls" hidden>
+                <div class="stage-label">接打电话</div>
+                <img src="./assets/product-calls.webp" alt="AI 接打电话设置页" loading="lazy">
+                <p>「打给王师傅，问明天几点能来修空调」</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-engine" aria-labelledby="engine-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="engine-title">你的任务，走自己的路径。</h2>
+          </div>
+          <div class="engine-grid">
+            <div class="engine-diagram" aria-label="OpenAsk 任务路径：你的一句话进入助手，再分别到后台屏、浏览器、手机数据、Linux 沙箱和电话">
+              <div class="diagram-node diagram-source">你的一句话</div>
+              <div class="diagram-line"></div>
+              <div class="diagram-node diagram-core">OpenAsk</div>
+              <div class="diagram-branches">
+                <div class="diagram-node">后台屏<span>手机助手 + 无障碍读屏</span></div>
+                <div class="diagram-node">内置浏览器<span>网站</span></div>
+                <div class="diagram-node">Linux 沙箱<span>Python、Node 和 shell</span></div>
+                <div class="diagram-node">手机数据<span>短信、日历和联系人</span></div>
+                <div class="diagram-node">电话<span>实时语音</span></div>
+              </div>
+            </div>
+            <div class="engine-notes">
+              <div class="engine-note">
+                <h3>不用逐个 App 写适配</h3>
+                <p>助手读取界面结构，必要时再看截图，决定下一步点击什么。</p>
+              </div>
+              <div class="engine-note">
+                <h3>重要步骤停下来问你</h3>
+                <p>登录、验证码和付款由你接手。默认询问模式会在花钱、拨打电话和不可逆操作前确认。</p>
+              </div>
+              <div class="engine-note">
+                <h3>本地记忆，随时可删</h3>
+                <p>偏好和做法可以查看、修改、删除；密码、验证码和卡号只在你明确要求时记。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" aria-labelledby="surface-title">
+        <div class="container surface-grid">
+          <div class="surface-copy">
+            <h2 id="surface-title">从聊天到悬浮胶囊，任务一直可见。</h2>
+            <p class="lead">在别的 App 里点一下胶囊，就能问这一屏；也可以直接打字、说话，或从电脑上的 AI 助手派活。</p>
+            <div class="surface-links">
+              <a href="#download">查看下载状态</a>
+              <a href="#privacy">了解权限边界</a>
+            </div>
+          </div>
+          <figure class="surface-visual" data-slot="surface" data-alt="悬浮胶囊和后台任务的实机录屏">
+            <img src="./assets/product-capsule-reply.webp" alt="悬浮胶囊根据当前屏幕给出回复建议" loading="lazy">
+            <figcaption>「问这一屏」：把眼前这一屏发给助手。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section-start" id="how" aria-labelledby="start-title">
+        <div class="container">
+          <div class="section-heading split-heading">
+            <div>
+              <h2 id="start-title">先聊天、上网和处理文件。</h2>
+            </div>
+            <p class="section-intro">要它操作手机 App 时，再跟着设置向导配对一次无线调试。</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <div><h3>安装</h3><p>拿到正式安装包后，安装到安卓手机。</p></div>
+            </li>
+            <li>
+              <div><h3>接上模型</h3><p>填一把 API Key，或用支持的账号登录。模型按服务商的价格计费。</p></div>
+            </li>
+            <li>
+              <div><h3>设置手机操作</h3><p>跟着「设置手机操作」向导配对一次无线调试；只聊天、上网、处理文件可以跳过。</p></div>
+            </li>
+          </ol>
+          <div class="start-example">
+            <p>「帮我订明早 9:40 和 10:00 的闹钟」</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="container privacy-grid">
+          <div>
+            <h2 id="privacy-title">知道它去了哪里。</h2>
+          </div>
+          <div class="privacy-copy">
+            <p class="lead">OpenAsk 没有自己的服务器。你的话和屏幕内容，只发给你配置的模型服务商。</p>
+            <div class="privacy-rows">
+              <div><strong>留在手机上</strong><span>API Key 加密存储，记忆、对话和运行记录只存在本机。</span></div>
+              <div><strong>默认询问</strong><span>花钱、拨打电话和不可逆操作先停下来问你。</span></div>
+              <div><strong>使用前先看清楚</strong><span>自动操作第三方 App 和网站可能受其用户协议约束；重要的事请检查结果。</span></div>
+            </div>
+            <a class="text-link" href="#download">查看下载状态</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-download" id="download" aria-labelledby="download-title">
+        <div class="container download-panel">
+          <div>
+            <h2 id="download-title">把一句话，交给 OpenAsk。</h2>
+            <p class="lead">安卓 10 起可使用聊天、上网和文件任务；操作手机 App 需要安卓 12，推荐安卓 14+。</p>
+          </div>
+          <div class="download-action">
+            <span class="button button-primary button-pending" aria-disabled="true">下载地址待接入</span>
+            <p>仓库当前没有 OpenAsk 签名 APK 或已验证发布链接。自有分发渠道接入后，这里才会换成可下载按钮。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/openask-wordmark.svg" width="170" height="45" alt="openask.">
+          <p>端侧 AI 助手，替你把事办完。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#work">能做什么</a>
+          <a href="#how">怎么开始</a>
+          <a href="#privacy">隐私</a>
+          <a href="https://github.com/tongwei0715/openask" target="_blank" rel="noreferrer">项目仓库</a>
+        </div>
+        <div class="footer-meta">
+          <p>Apache-2.0. 本页只陈述仓库可证实的功能与事实。</p>
+          <p>产品能力基于当前仓库文档与产品资源整理。外部下载与分发地址上线前请由项目负责人确认。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-button");
+      const mobileNav = document.querySelector("#mobile-nav");
+      menuButton.addEventListener("click", () => {
+        const open = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!open));
+        mobileNav.hidden = open;
+      });
+      mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-expanded", "false");
+        mobileNav.hidden = true;
+      }));
+
+      const workItems = document.querySelectorAll("[data-work]");
+      const panels = document.querySelectorAll("[data-panel]");
+      const activateWorkItem = (item) => {
+        const key = item.dataset.work;
+        workItems.forEach((button) => {
+          const active = button === item;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-selected", String(active));
+          button.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.panel === key;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+      };
+      workItems.forEach((item, index) => {
+        item.addEventListener("click", () => activateWorkItem(item));
+        item.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          const last = workItems.length - 1;
+          const next = event.key === "Home" ? 0
+            : event.key === "End" ? last
+            : (index + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + workItems.length) % workItems.length;
+          workItems[next].focus();
+          activateWorkItem(workItems[next]);
+        });
+      });
+
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      }), { rootMargin: "0px 0px -10% 0px" });
+      revealItems.forEach((item) => observer.observe(item));
+    </script>
+  </body>
+</html>

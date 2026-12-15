@@ -1,29 +1,48 @@
-# Open Ask 官网 / Website
+# OpenAsk 官网
 
-Open Ask 的官方网站源码，GitHub Pages 发布。中文版在根目录，英文版在 `en/`，
-顶栏可互相切换。后续绑定自定义域名 openask.ai 时，在仓库 Settings → Pages 里填域名即可。
+本仓库是 OpenAsk 独立官网源码。当前发布内容位于 `site/`，由已完成的
+OpenAsk 响应式官网设计迁移而来，来源提交为
+`3942be24496bdbdd1f1616d0a4b9f1d709b81a00`。
 
-The official Open Ask website, published with GitHub Pages. Chinese at the root,
-English under `en/`, switchable from the top bar.
+## 发布
 
-## 结构 / Layout
+- Cloudflare Pages 项目：`openask`
+- 正式地址：https://openask.pages.dev/
+- GitHub Pages：https://tongwei0715.github.io/openask-site/
+- Cloudflare 手工发布目录：`site/`
+- GitHub Actions 在 `main` 推送后自动发布 `site/` 到 GitHub Pages。
 
-- `index.html` — 中文版（单文件，样式与脚本内嵌）
-- `en/index.html` — English version, generated, do not edit by hand
-- `i18n/build_en.py` — 改完中文版后运行它重新生成英文版；有漏译会报错列出
-- `assets/logo.svg` — 站点图标
+由于现有 Cloudflare Pages 的 Git 集成仍指向另一个 GitHub 仓库，本仓库的
+GitHub Pages 工作流不会自动刷新 `openask.pages.dev`。更新 Cloudflare 正式站时，
+请使用仓库约定的 Wrangler 命令发布 `site/`：
 
-## 改文案 / Editing
+```sh
+npx wrangler pages deploy site --project-name openask --branch main
+```
 
-1. 改 `index.html`
-2. `python3 i18n/build_en.py` 重新生成英文版（新文案要在脚本的映射表里补英文）
-3. 提交推送，GitHub Pages 自动更新
+不要把 Cloudflare API Token、GitHub Token、签名密钥或 `.env` 文件提交到仓库。
 
-下载与 GitHub 按钮目前是占位链接（搜 `data-placeholder`），
-App 仓库建好后换成真实地址。
+## 站点内容
 
-## 出处 / Attribution
+- `site/index.html` — OpenAsk 中文响应式官网
+- `site/base.css`、`site/tokens.css`、`site/styles.css` — 样式与设计令牌
+- `site/assets/` — OpenAsk 标识、产品录屏与图标资产
+- `legacy/` — 上一版中英双语官网及生成脚本，保留用于历史追溯，不再作为入口发布
 
-Open Ask 基于开源项目 [Mika](https://github.com/wangzan101/Mika) 二次开发，
-遵循 Apache-2.0 协议。Open Ask is built on the open-source Mika project
-under the Apache-2.0 license.
+## 本地预览
+
+```sh
+python3 -m http.server 8765 --directory site
+```
+
+然后访问 `http://127.0.0.1:8765/`。
+
+## 验收检查
+
+```sh
+node /Users/stark-tw/.agents/skills/hallmark/scripts/sloplint.mjs site --genre atmospheric --render
+rg -n -i 'm[iı]ka' site
+```
+
+当前官网没有已验证的 OpenAsk 签名 APK 或正式下载 URL，因此下载入口保留为
+“下载地址待接入”。

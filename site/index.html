@@ -6,16 +6,16 @@
     <title>OpenAsk — 住在你手机里的端侧 AI 助手</title>
     <meta name="description" content="OpenAsk 是住在你手机里的端侧 AI 助手：说一句，在后台屏替你操作 App、上网查资料、沙箱处理文件与接打电话，你的手机照常用。">
     <meta name="theme-color" content="#F3F6FB">
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261218">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261218">
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=20261218">
-    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261218">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261218b">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261218b">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=20261218b">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261218b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./tokens.css?v=20261218">
-    <link rel="stylesheet" href="./base.css?v=20261218">
-    <link rel="stylesheet" href="./styles.css?v=20261218">
+    <link rel="stylesheet" href="./tokens.css?v=20261218b">
+    <link rel="stylesheet" href="./base.css?v=20261218b">
+    <link rel="stylesheet" href="./styles.css?v=20261218b">
     <script>
       document.documentElement.classList.add("js");
       (function () {
@@ -49,6 +49,7 @@
           <a href="#engine" data-i18n="navEngine">执行路径</a>
           <a href="#how" data-i18n="navHow">怎么开始</a>
           <a href="#privacy" data-i18n="navPrivacy">隐私与安全</a>
+          <a href="#changelog" data-i18n="navChangelog">版本公告</a>
         </nav>
 
         <div class="nav-controls">
@@ -70,6 +71,7 @@
       <a href="#engine" data-i18n="navEngine">执行路径</a>
       <a href="#how" data-i18n="navHow">怎么开始</a>
       <a href="#privacy" data-i18n="navPrivacy">隐私与安全</a>
+      <a href="#changelog" data-i18n="navChangelog">版本公告</a>
       <div class="mobile-drawer-actions">
         <a class="btn btn-primary" href="#download" data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
       </div>
@@ -79,11 +81,16 @@
       <!-- M1: H5 Hero — Porcelain Opal 3-Layer Parallax + Twin-Phone Stage -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-bg-layer" data-parallax="-0.08" aria-hidden="true">
-          <img src="./assets/art/hero-w33-bg.webp?v=20261218" alt="" fetchpriority="high">
+          <img src="./assets/art/hero-w33-bg.webp?v=20261218b" alt="" fetchpriority="high">
         </div>
 
         <div class="container hero-inner">
           <div class="hero-copy">
+            <a class="hero-version-pill" href="#changelog" id="hero-version-pill">
+              <span class="hero-version-tag tabular" id="hero-version-tag">v0.1.67-oa.1</span>
+              <span data-i18n="heroVersionText">查看本期更新</span>
+              <span class="hero-version-arrow" aria-hidden="true">↗</span>
+            </a>
             <h1 id="hero-title" data-i18n="heroTitle">说一句，
 把事办完。</h1>
             <p class="lead hero-lead" data-i18n="heroLead">住在你手机里的端侧 AI 助手。在后台屏替你操作 App、上网查资料、处理文件与接打电话，你的手机照常用。</p>
@@ -114,7 +121,7 @@
                 </div>
 
                 <div class="app-stage-media">
-                  <img src="./assets/product-hero.webp?v=20261218" alt="OpenAsk 后台任务完成并带回对话的实机录屏" data-i18n-alt="altHeroLeft" fetchpriority="high">
+                  <img src="./assets/product-hero.webp?v=20261218b" alt="OpenAsk 后台任务完成并带回对话的实机录屏" data-i18n-alt="altHeroLeft" fetchpriority="high">
                 </div>
 
                 <div class="app-task-list">
@@ -138,7 +145,7 @@
             <div class="phone-frame">
               <span class="phone-camera" aria-hidden="true"></span>
               <div class="phone-screen phone-screen-full">
-                <img src="./assets/product-capsule-reply.webp?v=20261218" alt="悬浮胶囊「问这一屏」给出回复建议的实机录屏" data-i18n-alt="altHeroRight" fetchpriority="high">
+                <img src="./assets/product-capsule-reply.webp?v=20261218b" alt="悬浮胶囊「问这一屏」给出回复建议的实机录屏" data-i18n-alt="altHeroRight" fetchpriority="high">
               </div>
             </div>
           </div>
@@ -146,7 +153,7 @@
 
         <!-- Layer 3: True-Alpha Frosted Milky-Opal Foreground Occlusion -->
         <div class="hero-fg-layer" data-parallax="0.16" aria-hidden="true">
-          <img src="./assets/art/hero-w33-fg.webp?v=20261218" alt="">
+          <img src="./assets/art/hero-w33-fg.webp?v=20261218b" alt="">
         </div>
       </section>
 
@@ -193,20 +200,20 @@
             </div>
 
             <div class="cap-stage reveal">
-              <img class="cap-stage-bg" src="./assets/art/art-m2-opal.webp?v=20261218" alt="">
+              <img class="cap-stage-bg" src="./assets/art/art-m2-opal.webp?v=20261218b" alt="">
               <div class="cap-stage-device">
                 <div class="cap-stage-screen">
                   <div class="cap-panel is-active" role="tabpanel" aria-labelledby="tab-apps" id="panel-apps" data-panel="apps" aria-hidden="false">
-                    <img src="./assets/product-capsule.webp?v=20261218" alt="悬浮胶囊调出后台任务操作第三方 App" data-i18n-alt="altCapApps" loading="lazy">
+                    <img src="./assets/product-capsule.webp?v=20261218b" alt="悬浮胶囊调出后台任务操作第三方 App" data-i18n-alt="altCapApps" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-web" id="panel-web" data-panel="web" aria-hidden="true" inert>
-                    <img src="./assets/product-web.webp?v=20261218" alt="内置浏览器读取多页信息并整理成对比表格" data-i18n-alt="altCapWeb" loading="lazy">
+                    <img src="./assets/product-web.webp?v=20261218b" alt="内置浏览器读取多页信息并整理成对比表格" data-i18n-alt="altCapWeb" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-files" id="panel-files" data-panel="files" aria-hidden="true" inert>
-                    <img src="./assets/product-files.webp?v=20261218" alt="Linux 沙箱分析账单文件并生成支出图表" data-i18n-alt="altCapFiles" loading="lazy">
+                    <img src="./assets/product-files.webp?v=20261218b" alt="Linux 沙箱分析账单文件并生成支出图表" data-i18n-alt="altCapFiles" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-calls" id="panel-calls" data-panel="calls" aria-hidden="true" inert>
-                    <img src="./assets/product-calls.webp?v=20261218" alt="AI 接打电话设置与自动整理通话摘要" data-i18n-alt="altCapCalls" loading="lazy">
+                    <img src="./assets/product-calls.webp?v=20261218b" alt="AI 接打电话设置与按需开启通话摘要" data-i18n-alt="altCapCalls" loading="lazy">
                   </div>
                 </div>
               </div>
@@ -217,7 +224,7 @@
 
       <!-- M3: M13 Full-Bleed 100vw Nocturnal Statement & 5-Path Engine Band -->
       <section class="section-engine" id="engine" aria-labelledby="engine-title">
-        <img class="engine-bg" src="./assets/art/m3-engine-bg.webp?v=20261218" alt="">
+        <img class="engine-bg" src="./assets/art/m3-engine-bg.webp?v=20261218b" alt="">
         <div class="engine-scrim" aria-hidden="true"></div>
 
         <div class="container">
@@ -271,7 +278,7 @@
                   </div>
                   <div class="route-node">
                     <strong data-i18n="branch5Name">语音电话</strong>
-                    <span data-i18n="branch5Desc">代接代拨并在挂断后整理摘要</span>
+                    <span data-i18n="branch5Desc">代接代拨，开启摘要后挂断即整理要点</span>
                   </div>
                 </div>
               </div>
@@ -320,7 +327,7 @@
               <h2 id="privacy-title" data-i18n="privacyTitle">知道你的数据去了哪里。</h2>
               <p class="lead" data-i18n="privacyLead">OpenAsk 没有自有服务器。你的话和屏幕内容只发给你配置的模型服务商，记忆与记录全部存在本机且随时可删。</p>
               <div class="faq-prism-card">
-                <img src="./assets/art/art-m4-prism.webp?v=20261218" alt="瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物" data-i18n-alt="altPrism">
+                <img src="./assets/art/art-m4-prism.webp?v=20261218b" alt="瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物" data-i18n-alt="altPrism">
               </div>
             </div>
 
@@ -332,7 +339,7 @@
                 </button>
                 <div class="faq-panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" aria-hidden="false">
                   <div class="faq-panel-inner">
-                    <p data-i18n="faq1A">没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。</p>
+                    <p data-i18n="faq1A">没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商（检查版本更新或按需下载离线语音包时，仅连接 GitHub 发布源或你启用的下载镜像）；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。</p>
                   </div>
                 </div>
               </div>
@@ -344,7 +351,7 @@
                 </button>
                 <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" aria-hidden="true" inert>
                   <div class="faq-panel-inner">
-                    <p data-i18n="faq2A">不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上可使用聊天、内置浏览器与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。</p>
+                    <p data-i18n="faq2A">不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上（64 位 arm64-v8a 设备）可使用聊天、内置浏览器、本地离线语音与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。</p>
                   </div>
                 </div>
               </div>
@@ -377,22 +384,101 @@
         </div>
       </section>
 
+      <!-- M4.5: Bilingual What's New Changelog Ledger & Release Archive -->
+      <section class="section-changelog" id="changelog" aria-labelledby="changelog-title">
+        <div class="container">
+          <div class="changelog-head reveal">
+            <h2 id="changelog-title" data-i18n="changelogTitle">版本更新公告</h2>
+            <p class="lead" data-i18n="changelogLead">每一次端侧能力演进与稳定性修复，同步留档。</p>
+          </div>
+
+          <article class="changelog-featured reveal" aria-labelledby="changelog-latest-version">
+            <div class="release-meta-row">
+              <div class="release-meta-left">
+                <span class="release-version-badge tabular" id="changelog-latest-version">v0.1.67-oa.1</span>
+                <span class="release-latest-pill" data-i18n="changelogLatestPill">最新一期</span>
+                <time class="release-date tabular" id="changelog-latest-date" datetime="2026-12-18">2026-12-18</time>
+              </div>
+              <span class="release-status-badge tabular" id="changelog-latest-status" data-ready="false">首发打包中</span>
+            </div>
+
+            <ul class="release-highlights" id="changelog-highlights-list">
+              <li class="release-highlight-item">
+                <span class="release-highlight-idx tabular">01</span>
+                <p class="release-highlight-text">后台虚拟屏与「问这一屏」悬浮胶囊（同步 v0.1.67 底座）：在独立后台屏完成第三方 App 操作不占主屏，任意应用内点一下悬浮胶囊即可针对当前画面提问并获得建议。</p>
+              </li>
+              <li class="release-highlight-item">
+                <span class="release-highlight-idx tabular">02</span>
+                <p class="release-highlight-text"><strong>五路端侧执行与默认安全门禁：</strong>一句话分流后台屏、内置浏览器、Linux 沙箱（64 位 arm64-v8a）、手机数据与语音电话；付款与外呼默认暂停确认，短信验证码、剪贴板读取与通话摘要默认关闭按需开启。</p>
+              </li>
+              <li class="release-highlight-item">
+                <span class="release-highlight-idx tabular">03</span>
+                <p class="release-highlight-text"><strong>离线神经语音、进化中心与 15 语界面：</strong>内置 Sherpa-ONNX 离线音色与本地任务进化中心，启用独立包名 ai.openask.app 与统一签名证书，后续覆盖升级保留本地记忆与配置。</p>
+              </li>
+              <li class="release-highlight-item">
+                <span class="release-highlight-idx tabular">04</span>
+                <p class="release-highlight-text"><strong>国内外三通道分发与版本公告同步：</strong>客户端预设置顶 EdgeOne 国内加速镜像，官网 openask.ai 启用国内外三通道直链架构并自动同步双语版本公告。</p>
+              </li>
+            </ul>
+
+            <div class="release-card-foot">
+              <span data-i18n="changelogFootNote">独立包名 ai.openask.app · 覆盖升级保留本地记忆与配置</span>
+              <a class="release-jump-link" href="#download" data-i18n="changelogJumpDownload">前往下载通道 ↓</a>
+            </div>
+          </article>
+
+          <div class="changelog-archive reveal">
+            <button class="archive-toggle" type="button" id="archive-toggle" aria-expanded="false" aria-controls="changelog-archive-panel">
+              <span class="archive-toggle-left">
+                <span data-i18n="archiveTitle">往期版本记录</span>
+                <span class="archive-count tabular" id="archive-count">2 个版本</span>
+              </span>
+              <svg class="archive-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <div class="archive-panel" id="changelog-archive-panel" role="region" aria-labelledby="archive-toggle" aria-hidden="true" inert>
+              <div class="archive-panel-inner">
+                <div class="archive-list" id="changelog-archive-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- M5: C1 Contained 16px Rounded Twilight CTA Card -->
       <section class="section-closing" id="download" aria-labelledby="download-title">
         <div class="container">
           <div class="closing-card reveal">
-            <img class="closing-bg" src="./assets/art/m5-closing-bg.webp?v=20261218" alt="">
+            <img class="closing-bg" src="./assets/art/m5-closing-bg.webp?v=20261218b" alt="">
             <div class="closing-scrim" aria-hidden="true"></div>
 
             <div class="closing-content">
+              <p class="closing-status-pill tabular" id="download-status-pill" data-ready="false" data-i18n="dlStatusPending">首发签名安装包准备中 · 上传后自动开启直下</p>
               <h2 id="download-title" data-i18n="closingTitle">把一句话，
 交给手机里的 OpenAsk。</h2>
-              <p class="lead" data-i18n="closingLead">Android 10+ 支持聊天、上网与文件任务；操作手机 App 需 Android 12+（推荐 Android 14+）。独立包名 ai.openask.app，免 Root 安装。</p>
-              <div class="closing-actions">
-                <a class="btn btn-light" id="download-primary-btn" href="https://github.com/tongwei0715/OpenAsk/releases" target="_blank" rel="noopener noreferrer" data-apk-download data-i18n="closingCtaPrimary">前往 GitHub Releases 获取 APK</a>
-                <a class="btn btn-ghost-dark" href="https://github.com/tongwei0715/OpenAsk" target="_blank" rel="noopener noreferrer" data-i18n="closingCtaSecondary">查看项目仓库</a>
+              <p class="lead" id="download-lead" data-i18n="closingLeadPending">选择适合当前网络的下载通道获取 Android 安装包。发版资产同步后，三条通道将自动切换为一键直链下载。</p>
+
+              <div class="closing-channels" role="group" aria-label="Android 安装包三通道下载" data-i18n-aria="dlChannelsAria">
+                <a class="btn btn-light" id="dl-cn-primary" href="#changelog" aria-describedby="download-status-pill">
+                  <span data-i18n="dlCnPrimary">国内极速下载</span>
+                  <span class="dl-btn-tag tabular" id="dl-primary-meta">v0.1.67-oa.1</span>
+                </a>
+                <a class="btn btn-ghost-dark" id="dl-cn-backup" href="#changelog" aria-describedby="download-status-pill">
+                  <span data-i18n="dlCnBackup">国内备用镜像</span>
+                </a>
+                <a class="btn btn-ghost-dark" id="dl-global" href="https://github.com/tongwei0715/OpenAsk/releases" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="dlGlobal">海外 · GitHub 官方源</span>
+                </a>
               </div>
-              <p class="closing-meta" id="download-status-note" data-i18n="closingMeta">官方门户 openask.ai · 首发安装包直链上线后将同步至此按钮</p>
+
+              <div class="closing-meta-stack">
+                <p data-i18n="closingUpgradeNote">永久统一签名证书 · 覆盖安装升级不丢本地记忆与配置</p>
+                <div class="closing-meta-links">
+                  <span data-i18n="closingReqNote">系统要求：Android 10+ · 64 位 arm64-v8a（后台屏操作 App 需 Android 12+，推荐 14+）· ai.openask.app</span>
+                  <a class="nowrap" href="https://github.com/tongwei0715/OpenAsk" target="_blank" rel="noopener noreferrer" data-i18n="closingCtaSecondary">查看项目仓库</a>
+                </div>
+                <p class="closing-sha256 tabular" id="download-sha256" hidden></p>
+              </div>
             </div>
           </div>
         </div>
@@ -424,6 +510,7 @@
               <li><a href="#capabilities" data-i18n="navCapabilities">能做什么</a></li>
               <li><a href="#engine" data-i18n="navEngine">执行路径</a></li>
               <li><a href="#how" data-i18n="navHow">怎么开始</a></li>
+              <li><a href="#changelog" data-i18n="navChangelog">版本公告</a></li>
             </ul>
           </div>
 
@@ -453,12 +540,82 @@
 
     <script>
       /* =====================================================================
-         Centralized APK direct download hook:
-         Paste the verified .apk URL here once published; all [data-apk-download]
-         buttons across navbar, hero, and closing card automatically switch to
-         direct download. Leave empty to anchor smoothly to #download / Releases.
+         Centralized APK direct download hook & inline release fallback:
+         Update site/releases.json or site/update.json on release; or paste a
+         verified .apk URL in OPENASK_APK_URL to activate all 3 download
+         channels (EdgeOne CN fast, CN backup, Global GitHub) automatically.
          ===================================================================== */
       const OPENASK_APK_URL = "";
+      const DEFAULT_RELEASES_PAGE = "https://github.com/tongwei0715/OpenAsk/releases";
+
+      // AUTO_RELEASE_INFO_START
+      const DEFAULT_RELEASE_DATA = {
+        "schemaVersion": 1,
+        "packageName": "ai.openask.app",
+        "releasesPageUrl": "https://github.com/tongwei0715/OpenAsk/releases",
+        "latest": {
+          "version": "0.1.67-oa.1",
+          "tag": "v0.1.67-oa.1",
+          "date": "2026-12-18",
+          "size": "",
+          "sha256": "",
+          "apkUrl": "",
+          "channels": {
+            "cnPrimary": "",
+            "cnBackup": "",
+            "global": ""
+          },
+          "highlights": {
+            "zh": [
+              "后台虚拟屏与「问这一屏」悬浮胶囊（同步 v0.1.67 底座）：在独立后台屏完成第三方 App 操作不占主屏，任意应用内点一下悬浮胶囊即可针对当前画面提问并获得建议。",
+              "五路端侧执行与默认安全门禁：一句话分流后台屏、内置浏览器、Linux 沙箱（64 位 arm64-v8a）、手机数据与语音电话；付款与外呼默认暂停确认，短信验证码、剪贴板读取与通话摘要默认关闭按需开启。",
+              "离线神经语音、进化中心与 15 语界面：内置 Sherpa-ONNX 离线音色与本地任务进化中心，启用独立包名 ai.openask.app 与统一签名证书，后续覆盖升级保留本地记忆与配置。",
+              "国内外三通道分发与版本公告同步：客户端预设置顶 EdgeOne 国内加速镜像，官网 openask.ai 启用国内外三通道直链架构并自动同步双语版本公告。"
+            ],
+            "en": [
+              "Isolated background screen & Ask this screen capsule (synced with v0.1.67): Operates Android apps on a dedicated virtual display without interrupting your main screen, with a floating capsule to ask about what is on screen.",
+              "Five-path on-device router & default-off sensitive gates: Routes tasks across background screen, built-in browser, Linux sandbox (64-bit arm64-v8a), phone data, and voice calls; payments and dialing ask first, while SMS OTP, clipboard access, and post-call summaries stay off until opted in.",
+              "Offline neural voice, Evolution Center & 15-locale UI: Ships Sherpa-ONNX offline TTS packs and on-device workflow evolution under standalone package ai.openask.app with unified signing for seamless in-place upgrades.",
+              "Three-channel mirror delivery & live release feed: Places EdgeOne first in client update mirrors and pairs openask.ai with automated JSON sync for domestic/global downloads and bilingual release notes."
+            ]
+          }
+        },
+        "history": [
+          {
+            "version": "0.1.61",
+            "tag": "v0.1.61",
+            "date": "2026-12-10",
+            "size": "",
+            "highlights": {
+              "zh": [
+                "增强本机 Linux 沙箱（Python、Node 与 shell）与内置浏览器多页整理能力，本地解析账单并生成可视化支出图表直接回传对话。",
+                "优化无线调试配对向导与后台屏恢复稳定性，Android 10+ 起步即可无门槛使用聊天、上网与文件任务。"
+              ],
+              "en": [
+                "Expanded the local Linux sandbox (Python, Node, shell) and session-aware built-in browser to parse local statements and return structured tables and charts.",
+                "Refined the wireless debugging pairing flow and background display stability while keeping chat, web, and files available from Android 10+."
+              ]
+            }
+          },
+          {
+            "version": "0.1.50",
+            "tag": "v0.1.50",
+            "date": "2026-11-28",
+            "size": "",
+            "highlights": {
+              "zh": [
+                "确立无自有服务器纯端侧架构：对话、屏幕上下文仅发往自选模型服务商，API Key 本机加密保存，操作记录全程可回看可删除。",
+                "打通后台虚拟屏无障碍读屏基础链路与 AI 语音电话代接、按需通话摘要能力。"
+              ],
+              "en": [
+                "Established the server-free on-device architecture: prompts and screen context go only to your configured provider, with encrypted local API keys and inspectable logs.",
+                "Shipped the baseline background display accessibility pipeline alongside live AI voice call answering and opt-in post-call summaries."
+              ]
+            }
+          }
+        ]
+      };
+      // AUTO_RELEASE_INFO_END
 
       const I18N = {
         zh: {
@@ -474,7 +631,9 @@
           navEngine: "执行路径",
           navHow: "怎么开始",
           navPrivacy: "隐私与安全",
+          navChangelog: "版本公告",
           navDownload: "获取客户端",
+          heroVersionText: "查看本期更新",
           heroTitle: "说一句，\n把事办完。",
           heroLead: "住在你手机里的端侧 AI 助手。在后台屏替你操作 App、上网查资料、处理文件与接打电话，你的手机照常用。",
           heroCtaPrimary: "获取 Android 安装包",
@@ -503,7 +662,7 @@
           altCapApps: "悬浮胶囊调出后台任务操作第三方 App",
           altCapWeb: "内置浏览器读取多页信息并整理成对比表格",
           altCapFiles: "Linux 沙箱分析账单文件并生成支出图表",
-          altCapCalls: "AI 接打电话设置与自动整理通话摘要",
+          altCapCalls: "AI 接打电话设置与按需开启通话摘要",
           engineTitle: "五路执行，\n关键一步停下来问你。",
           engineLead: "你的一句话进入 OpenAsk 后，会自动分流到合适的端侧通道。遇到花钱付款、拨打电话与不可逆操作，默认停下来等你确认。",
           engineCta: "查看隐私与权限边界",
@@ -519,7 +678,7 @@
           branch4Name: "手机数据",
           branch4Desc: "日历、联系人与本机信息",
           branch5Name: "语音电话",
-          branch5Desc: "代接代拨并在挂断后整理摘要",
+          branch5Desc: "代接代拨，开启摘要后挂断即整理要点",
           gateTitle: "付款确认闸 · 默认询问模式：",
           gateDesc: "花钱付款、拨打电话与不可逆操作默认暂停确认；短信验证码与剪贴板读取默认关闭。",
           stepsTitle: "先聊天、上网和处理文件，\n操作 App 时再配对。",
@@ -535,20 +694,35 @@
           altPrism: "瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物",
           faqAria: "隐私与系统兼容常见问题",
           faq1Q: "OpenAsk 有自己的服务器吗？API Key 存在哪里？",
-          faq1A: "没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。",
+          faq1A: "没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商（检查版本更新或按需下载离线语音包时，仅连接 GitHub 发布源或你启用的下载镜像）；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。",
           faq2Q: "支持哪些 Android 版本？需要 Root 手机吗？",
-          faq2A: "不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上可使用聊天、内置浏览器与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。",
+          faq2A: "不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上（64 位 arm64-v8a 设备）可使用聊天、内置浏览器、本地离线语音与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。",
           faq3Q: "付款、外呼和验证码权限怎样防止误操作？",
           faq3A: "付款确认闸默认开启：遇到花钱付款、拨打电话与不可逆操作，助手会先停下来请你确认；短信验证码与剪贴板读取默认关闭，且所有操作步骤都可回看。",
           faq4Q: "助手在后台操作 App 时，会打断我正常使用手机吗？",
           faq4A: "不会。任务在独立的后台屏中执行，你的主屏幕可以继续看视频或聊天。随时点一下悬浮胶囊，就能查看当前进度或对当前屏幕直接提问。",
+          changelogTitle: "版本更新公告",
+          changelogLead: "每一次端侧能力演进与稳定性修复，同步留档。",
+          changelogLatestPill: "最新一期",
+          changelogStatusPending: "首发打包中",
+          changelogStatusReady: "可直链下载",
+          changelogFootNote: "独立包名 ai.openask.app · 覆盖升级保留本地记忆与配置",
+          changelogJumpDownload: "前往下载通道 ↓",
+          archiveTitle: "往期版本记录",
+          archiveCountSingular: "个版本",
+          archiveCountPlural: "个版本",
           closingTitle: "把一句话，\n交给手机里的 OpenAsk。",
-          closingLead: "Android 10+ 支持聊天、上网与文件任务；操作手机 App 需 Android 12+（推荐 Android 14+）。独立包名 ai.openask.app，免 Root 安装。",
-          closingCtaPrimary: "前往 GitHub Releases 获取 APK",
-          closingCtaDirect: "直接下载 Android APK",
+          closingLeadPending: "选择适合当前网络的下载通道获取 Android 安装包。发版资产同步后，三条通道将自动切换为一键直链下载。",
+          closingLeadReady: "选择适合当前网络的下载通道，一键获取最新 Android 安装包。",
+          dlStatusPending: "首发签名安装包准备中 · 上传后自动开启直下",
+          dlStatusReadyPrefix: "正式版已就绪 · 三通道支持一键直下",
+          dlChannelsAria: "Android 安装包三通道下载",
+          dlCnPrimary: "国内极速下载",
+          dlCnBackup: "国内备用镜像",
+          dlGlobal: "海外 · GitHub 官方源",
+          closingUpgradeNote: "永久统一签名证书 · 覆盖安装升级不丢本地记忆与配置",
+          closingReqNote: "系统要求：Android 10+ · 64 位 arm64-v8a（后台屏操作 App 需 Android 12+，推荐 14+）· ai.openask.app",
           closingCtaSecondary: "查看项目仓库",
-          closingMeta: "官方门户 openask.ai · 首发安装包直链上线后将同步至此按钮",
-          closingMetaDirect: "官方直链下载 · openask.ai · 独立包名 ai.openask.app",
           footerTagline: "住在你手机里的端侧 AI 助手。说一句，在后台屏替你把事办完。",
           footerColProduct: "产品",
           footerColSafety: "隐私与边界",
@@ -574,8 +748,8 @@
               quote: "「看看上个月钱都花哪了，画个图」"
             },
             calls: {
-              heading: "替你接听拨出，挂断就有摘要。",
-              desc: "按你的交代接听或拨出实时语音电话，通话结束后把约定时间与要点整理成文字留在对话里。",
+              heading: "替你接听拨出，开启摘要挂断即整理。",
+              desc: "按你的交代接听或拨出实时语音电话；在通话设置中开启摘要后，挂断即把约定时间与要点整理成文字留在对话里。",
               quote: "「打给王师傅，问明天几点能来修空调」"
             }
           }
@@ -593,14 +767,16 @@
           navEngine: "How it routes",
           navHow: "Get started",
           navPrivacy: "Privacy",
+          navChangelog: "What's New",
           navDownload: "Get the app",
+          heroVersionText: "What's New",
           heroTitle: "Say it once.\nConsider it done.",
           heroLead: "An on-device AI assistant for Android. It operates apps, browses the web, runs files, and handles calls on a background screen while your phone stays yours.",
           heroCtaPrimary: "Get Android APK",
           heroCtaSecondary: "Explore capabilities",
           heroStageAria: "OpenAsk dual-phone live product preview",
-          phoneBadge: "Background screen",
-          phoneTaskTitle: "Isolated screen",
+          phoneBadge: "Background",
+          phoneTaskTitle: "Virtual screen",
           phoneTaskState: "Hands-free",
           phoneTaskDesc: "Keep watching video or chatting while OpenAsk finishes taps on a background screen.",
           phoneReplyChip: "Every step stays on your phone for review anytime.",
@@ -622,7 +798,7 @@
           altCapApps: "Floating capsule launching a background task inside another Android app",
           altCapWeb: "Built-in browser reading product pages and summarizing them into a table",
           altCapFiles: "Linux sandbox analyzing an expense CSV and generating a spending chart",
-          altCapCalls: "AI voice call settings and post-call summary screen",
+          altCapCalls: "AI voice call settings and opt-in post-call summary screen",
           engineTitle: "Five execution paths.\nEvery critical step asks first.",
           engineLead: "One sentence routes to the right on-device runtime with no per-app plugins. Payments, outgoing calls, and irreversible steps pause for your approval by default.",
           engineCta: "Read privacy boundaries",
@@ -638,8 +814,8 @@
           branch4Name: "Phone data",
           branch4Desc: "Calendar, contacts, and local data",
           branch5Name: "Voice calls",
-          branch5Desc: "Live answering, dialing & summaries",
-          gateTitle: "Confirmation gate · Ask by default:",
+          branch5Desc: "Live answering, dialing & opt-in summaries",
+          gateTitle: "Confirmation gate · Ask by default: ",
           gateDesc: "Payments, outgoing calls, and irreversible actions pause for confirmation; SMS OTP and clipboard access stay off by default.",
           stepsTitle: "Start with chat, web, and files.\nPair app control when ready.",
           stepsLead: "Install one standalone Android APK with no root access required.",
@@ -654,20 +830,35 @@
           altPrism: "Studio still life of a translucent milky-opal prism casting cobalt caustic light on porcelain",
           faqAria: "Privacy and compatibility questions",
           faq1Q: "Does OpenAsk operate its own servers? Where are API keys stored?",
-          faq1A: "OpenAsk has no backend servers. Your messages and screen context go only to the model provider you choose. API keys are encrypted on your device, and memories, chats, and action logs stay local so you can inspect or delete them anytime.",
+          faq1A: "OpenAsk has no backend servers. Your messages and screen context go only to the model provider you choose (update checks and optional offline voice downloads connect only to GitHub Releases or your enabled mirror). API keys are encrypted on your device, and memories, chats, and action logs stay local so you can inspect or delete them anytime.",
           faq2Q: "Which Android versions are supported? Do I need root?",
-          faq2A: "No root is needed. Install the standalone APK (ai.openask.app). Android 10+ runs chat, built-in browsing, and the Linux file sandbox. Background app control requires Android 12+ and works best on Android 14+.",
+          faq2A: "No root is needed. Install the standalone APK (ai.openask.app). Android 10+ on 64-bit ARM (arm64-v8a) devices runs chat, built-in browsing, offline voice, and the Linux file sandbox. Background app control requires Android 12+ and works best on Android 14+.",
           faq3Q: "How are payments, calls, and verification codes protected?",
           faq3A: "Ask-before-acting is enabled by default: OpenAsk pauses for your confirmation before payments, outgoing calls, or irreversible actions. SMS verification code reading and clipboard access remain off by default, and every step is logged for review.",
           faq4Q: "Does background app control interrupt what I am doing?",
           faq4A: "No. Tasks execute on a separate background display so you can keep watching video or replying to messages. Tap the floating capsule anytime to check progress or ask about your current screen.",
+          changelogTitle: "What's New",
+          changelogLead: "Every on-device capability milestone and stability fix, documented in one place.",
+          changelogLatestPill: "Latest",
+          changelogStatusPending: "Packaging",
+          changelogStatusReady: "Direct download ready",
+          changelogFootNote: "Package ai.openask.app · In-place upgrades preserve local memories and settings",
+          changelogJumpDownload: "Go to download channels ↓",
+          archiveTitle: "Release Archive",
+          archiveCountSingular: "release",
+          archiveCountPlural: "releases",
           closingTitle: "Hand your next task\nto OpenAsk on Android.",
-          closingLead: "Android 10+ for chat, web, and files; Android 12+ required for app control (14+ recommended). Standalone package ai.openask.app, no root required.",
-          closingCtaPrimary: "Get APK on GitHub Releases",
-          closingCtaDirect: "Download Android APK",
+          closingLeadPending: "Choose the mirror that fits your network. Once the release APK is published, all three channels switch to one-tap direct downloads automatically.",
+          closingLeadReady: "Choose the mirror that fits your network for a one-tap Android APK download.",
+          dlStatusPending: "Signed APK packaging · Direct download activates upon release",
+          dlStatusReadyPrefix: "ready · Direct APK download active on all 3 channels",
+          dlChannelsAria: "Three Android APK download channels",
+          dlCnPrimary: "China Fast Mirror",
+          dlCnBackup: "CN Backup Mirror",
+          dlGlobal: "Global · GitHub Release",
+          closingUpgradeNote: "Unified signing certificate · Upgrade in place without losing local memories or settings",
+          closingReqNote: "Requires Android 10+ · 64-bit arm64-v8a (Android 12+ for background app control, 14+ recommended) · ai.openask.app",
           closingCtaSecondary: "View source on GitHub",
-          closingMeta: "Official portal openask.ai · Direct APK link syncs here upon release",
-          closingMetaDirect: "Direct download via openask.ai · Package ai.openask.app",
           footerTagline: "An on-device AI assistant for Android. Say it once and let the background screen handle it.",
           footerColProduct: "Product",
           footerColSafety: "Privacy",
@@ -693,8 +884,8 @@
               quote: "“Break down last month's spending into a chart”"
             },
             calls: {
-              heading: "Answers and dials calls with crisp notes.",
-              desc: "Handles live voice calls according to your instructions and delivers a concise written summary right after hanging up.",
+              heading: "Answers and dials calls with opt-in notes.",
+              desc: "Handles live voice calls according to your instructions and, when enabled in Call Settings, delivers a concise written summary right after hanging up.",
               quote: "“Call the technician to confirm tomorrow's arrival time”"
             }
           }
@@ -703,7 +894,8 @@
 
       const state = {
         lang: document.documentElement.lang === "en" ? "en" : "zh",
-        activeCap: "apps"
+        activeCap: "apps",
+        releaseData: DEFAULT_RELEASE_DATA
       };
 
       const capHeading = document.querySelector("[data-cap-heading]");
@@ -712,35 +904,431 @@
       const capTabs = Array.from(document.querySelectorAll("[data-cap]"));
       const capPanels = Array.from(document.querySelectorAll("[data-panel]"));
 
-      function applyDownloadLinks() {
-        const hasDirectUrl = typeof OPENASK_APK_URL === "string" && OPENASK_APK_URL.trim().length > 0;
+      function safeHttpUrl(raw) {
+        if (typeof raw !== "string") return "";
+        const trimmed = raw.trim();
+        return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+      }
+
+      function normalizeVersionNumber(version, tag) {
+        const src = String(version || tag || "").trim();
+        return src.replace(/^v/i, "");
+      }
+
+      function formatVersionTag(version, tag) {
+        const clean = normalizeVersionNumber(version, tag);
+        return clean ? "v" + clean : "";
+      }
+
+      function formatByteSize(val) {
+        if (typeof val === "number" && Number.isFinite(val) && val > 0) {
+          if (val >= 1024 * 1024) {
+            return (val / (1024 * 1024)).toFixed(1) + " MB";
+          }
+          if (val >= 1024) {
+            return Math.round(val / 1024) + " KB";
+          }
+          return val + " B";
+        }
+        if (typeof val === "string") return val.trim();
+        return "";
+      }
+
+      function formatReleaseDate(raw) {
+        if (typeof raw !== "string") return "";
+        const match = raw.trim().match(/^(\d{4}-\d{2}-\d{2})/);
+        return match ? match[1] : raw.trim();
+      }
+
+      function compareSemver(a, b) {
+        const pa = normalizeVersionNumber(a).split(/[^0-9]+/).filter(Boolean).map(Number);
+        const pb = normalizeVersionNumber(b).split(/[^0-9]+/).filter(Boolean).map(Number);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i += 1) {
+          const da = pa[i] || 0;
+          const db = pb[i] || 0;
+          if (da !== db) return da - db;
+        }
+        return 0;
+      }
+
+      function parseBilingualNotes(notes) {
+        if (typeof notes !== "string" || !notes.trim()) return { zh: [], en: [] };
+        const result = { zh: [], en: [] };
+        let bucket = "zh";
+        notes.split(/\r?\n/).forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          if (/^#{2,4}\s*(中文|zh|简体中文)/i.test(trimmed)) {
+            bucket = "zh";
+            return;
+          }
+          if (/^#{2,4}\s*(english|en)/i.test(trimmed)) {
+            bucket = "en";
+            return;
+          }
+          if (/^#{1,4}\s+/.test(trimmed)) return;
+          const cleaned = trimmed.replace(/^([-*•]|\d+\.)\s+/, "").trim();
+          if (cleaned) result[bucket].push(cleaned);
+        });
+        return result;
+      }
+
+      function normalizeReleaseEntry(entry, fallback) {
+        const base = fallback || {};
+        const src = entry && typeof entry === "object" ? entry : {};
+        const version = normalizeVersionNumber(src.version || base.version, src.tag || base.tag);
+        const tag = formatVersionTag(version, src.tag || base.tag);
+        const srcHighlights = src.highlights && typeof src.highlights === "object" ? src.highlights : {};
+        const baseHighlights = base.highlights && typeof base.highlights === "object" ? base.highlights : {};
+        const zhList = Array.isArray(srcHighlights.zh) && srcHighlights.zh.length
+          ? srcHighlights.zh.map((x) => String(x || "").trim()).filter(Boolean)
+          : (Array.isArray(baseHighlights.zh) ? baseHighlights.zh : []);
+        const enList = Array.isArray(srcHighlights.en) && srcHighlights.en.length
+          ? srcHighlights.en.map((x) => String(x || "").trim()).filter(Boolean)
+          : (Array.isArray(baseHighlights.en) ? baseHighlights.en : []);
+        const srcCh = src.channels && typeof src.channels === "object" ? src.channels : {};
+        const baseCh = base.channels && typeof base.channels === "object" ? base.channels : {};
+        return {
+          version,
+          tag,
+          date: formatReleaseDate(src.date || base.date || ""),
+          size: formatByteSize(src.size !== undefined && src.size !== "" && src.size !== 0 ? src.size : base.size),
+          sha256: typeof src.sha256 === "string" && src.sha256.trim() ? src.sha256.trim() : (base.sha256 || ""),
+          apkUrl: safeHttpUrl(src.apkUrl) || safeHttpUrl(base.apkUrl),
+          channels: {
+            cnPrimary: safeHttpUrl(srcCh.cnPrimary) || safeHttpUrl(baseCh.cnPrimary),
+            cnBackup: safeHttpUrl(srcCh.cnBackup) || safeHttpUrl(baseCh.cnBackup),
+            global: safeHttpUrl(srcCh.global) || safeHttpUrl(baseCh.global)
+          },
+          highlights: { zh: zhList, en: enList }
+        };
+      }
+
+      function normalizeUpdateJson(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const version = normalizeVersionNumber(raw.version, raw.tag);
+        if (!version) return null;
+        const assets = raw.assets && typeof raw.assets === "object" ? raw.assets : {};
+        const primaryAsset = assets.arm64 || assets.universal || assets.apk || {};
+        const parsedNotes = parseBilingualNotes(raw.notes || "");
+        const srcCh = raw.channels && typeof raw.channels === "object" ? raw.channels : {};
+        return {
+          version,
+          tag: formatVersionTag(version, raw.tag),
+          date: formatReleaseDate(raw.publishedAt || raw.date || ""),
+          size: formatByteSize(primaryAsset.size || raw.size || ""),
+          sha256: typeof (primaryAsset.sha256 || raw.sha256) === "string" ? String(primaryAsset.sha256 || raw.sha256).trim() : "",
+          apkUrl: safeHttpUrl(primaryAsset.url || raw.apkUrl || ""),
+          channels: {
+            cnPrimary: safeHttpUrl(srcCh.cnPrimary),
+            cnBackup: safeHttpUrl(srcCh.cnBackup),
+            global: safeHttpUrl(srcCh.global)
+          },
+          highlights: parsedNotes
+        };
+      }
+
+      function resolveChannels(latest, releasesPageUrl) {
+        const fallbackReleases = safeHttpUrl(releasesPageUrl) || DEFAULT_RELEASES_PAGE;
+        const baseApk = safeHttpUrl(latest.apkUrl) || safeHttpUrl(OPENASK_APK_URL);
+        const ch = latest.channels || {};
+        const cnPrimary = safeHttpUrl(ch.cnPrimary) || (baseApk ? "https://edgeone.gh-proxy.org/" + baseApk : "");
+        const cnBackup = safeHttpUrl(ch.cnBackup) || (baseApk ? "https://gh-proxy.com/" + baseApk : "");
+        const globalUrl = safeHttpUrl(ch.global) || baseApk || "";
+        const hasDirect = Boolean(cnPrimary || cnBackup || globalUrl);
+        return {
+          hasDirect,
+          cnPrimary,
+          cnBackup,
+          global: globalUrl,
+          releasesPageUrl: fallbackReleases
+        };
+      }
+
+      function createHighlightNode(text, idx) {
+        const li = document.createElement("li");
+        li.className = "release-highlight-item";
+
+        const idxSpan = document.createElement("span");
+        idxSpan.className = "release-highlight-idx tabular";
+        idxSpan.textContent = String(idx + 1).padStart(2, "0");
+
+        const p = document.createElement("p");
+        p.className = "release-highlight-text";
+        const zhSep = text.indexOf("：");
+        const enSep = text.indexOf(": ");
+        if (zhSep > 0 && zhSep <= 28) {
+          const strong = document.createElement("strong");
+          strong.textContent = text.slice(0, zhSep + 1);
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(text.slice(zhSep + 1)));
+        } else if (enSep > 0 && enSep <= 52) {
+          const strong = document.createElement("strong");
+          strong.textContent = text.slice(0, enSep + 2);
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(text.slice(enSep + 2)));
+        } else {
+          p.textContent = text;
+        }
+
+        li.appendChild(idxSpan);
+        li.appendChild(p);
+        return li;
+      }
+
+      function createArchiveEntryNode(entry, lang) {
+        const article = document.createElement("article");
+        article.className = "archive-entry";
+
+        const meta = document.createElement("div");
+        meta.className = "archive-entry-meta";
+
+        const ver = document.createElement("span");
+        ver.className = "archive-entry-version tabular";
+        ver.textContent = formatVersionTag(entry.version, entry.tag);
+        meta.appendChild(ver);
+
+        const dateLine = document.createElement("span");
+        dateLine.className = "archive-entry-date tabular";
+        dateLine.textContent = entry.size ? (entry.date + " · " + entry.size) : entry.date;
+        meta.appendChild(dateLine);
+
+        const ul = document.createElement("ul");
+        ul.className = "archive-entry-notes";
+        const hl = entry.highlights || {};
+        const items = (Array.isArray(hl[lang]) && hl[lang].length)
+          ? hl[lang]
+          : (Array.isArray(hl.zh) && hl.zh.length
+              ? hl.zh
+              : (Array.isArray(hl.en) ? hl.en : []));
+        items.forEach((line) => {
+          const li = document.createElement("li");
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+
+        article.appendChild(meta);
+        article.appendChild(ul);
+        return article;
+      }
+
+      function renderReleaseUI() {
         const dict = I18N[state.lang];
-        const primaryBtn = document.getElementById("download-primary-btn");
-        const statusNote = document.getElementById("download-status-note");
+        const data = state.releaseData || DEFAULT_RELEASE_DATA;
+        const latest = data.latest
+          ? normalizeReleaseEntry(data.latest)
+          : normalizeReleaseEntry(DEFAULT_RELEASE_DATA.latest);
+        const history = Array.isArray(data.history) ? data.history.map((h) => normalizeReleaseEntry(h)) : [];
+        const channels = resolveChannels(latest, data.releasesPageUrl);
+        const tag = latest.tag || "v0.1.67-oa.1";
+
+        /* Hero version pill */
+        const heroVerTag = document.getElementById("hero-version-tag");
+        if (heroVerTag) heroVerTag.textContent = tag;
+
+        /* Featured latest changelog card */
+        const clVer = document.getElementById("changelog-latest-version");
+        const clDate = document.getElementById("changelog-latest-date");
+        const clStatus = document.getElementById("changelog-latest-status");
+        const clList = document.getElementById("changelog-highlights-list");
+        if (clVer) clVer.textContent = tag;
+        if (clDate) {
+          clDate.textContent = latest.date;
+          clDate.setAttribute("datetime", latest.date);
+        }
+        if (clStatus) {
+          clStatus.setAttribute("data-ready", String(channels.hasDirect));
+          if (channels.hasDirect) {
+            clStatus.textContent = latest.size ? (latest.size + " · " + dict.changelogStatusReady) : dict.changelogStatusReady;
+          } else {
+            clStatus.textContent = latest.size ? (latest.size + " · " + dict.changelogStatusPending) : dict.changelogStatusPending;
+          }
+        }
+        if (clList) {
+          const bullets = (latest.highlights[state.lang] && latest.highlights[state.lang].length)
+            ? latest.highlights[state.lang]
+            : (latest.highlights.zh.length ? latest.highlights.zh : latest.highlights.en);
+          const frag = document.createDocumentFragment();
+          bullets.forEach((line, idx) => frag.appendChild(createHighlightNode(line, idx)));
+          clList.replaceChildren(frag);
+        }
+
+        /* Collapsible release archive */
+        const archiveSection = document.querySelector(".changelog-archive");
+        const archiveCount = document.getElementById("archive-count");
+        const archiveList = document.getElementById("changelog-archive-list");
+        if (archiveSection) {
+          archiveSection.hidden = history.length === 0;
+        }
+        if (archiveCount) {
+          const suffix = history.length === 1 ? dict.archiveCountSingular : dict.archiveCountPlural;
+          archiveCount.textContent = history.length + " " + suffix;
+        }
+        if (archiveList) {
+          const frag = document.createDocumentFragment();
+          history.forEach((entry) => frag.appendChild(createArchiveEntryNode(entry, state.lang)));
+          archiveList.replaceChildren(frag);
+        }
+
+        /* 3-Channel Download Console (#download) */
+        const statusPill = document.getElementById("download-status-pill");
+        const downloadLead = document.getElementById("download-lead");
+        const btnCnPrimary = document.getElementById("dl-cn-primary");
+        const primaryMeta = document.getElementById("dl-primary-meta");
+        const btnCnBackup = document.getElementById("dl-cn-backup");
+        const btnGlobal = document.getElementById("dl-global");
+        const shaNode = document.getElementById("download-sha256");
+
+        if (statusPill) {
+          statusPill.setAttribute("data-ready", String(channels.hasDirect));
+          if (channels.hasDirect) {
+            statusPill.textContent = tag + " " + dict.dlStatusReadyPrefix + (latest.size ? (" · " + latest.size) : "");
+          } else {
+            statusPill.textContent = dict.dlStatusPending;
+          }
+        }
+
+        if (downloadLead) {
+          downloadLead.textContent = channels.hasDirect ? dict.closingLeadReady : dict.closingLeadPending;
+        }
+
+        if (primaryMeta) {
+          primaryMeta.textContent = latest.size ? (tag + " · " + latest.size) : tag;
+        }
+
+        if (btnCnPrimary) {
+          if (channels.hasDirect && channels.cnPrimary) {
+            btnCnPrimary.setAttribute("href", channels.cnPrimary);
+            btnCnPrimary.setAttribute("target", "_blank");
+            btnCnPrimary.setAttribute("rel", "noopener noreferrer");
+            btnCnPrimary.setAttribute("data-channel-state", "active");
+          } else {
+            btnCnPrimary.setAttribute("href", "#changelog");
+            btnCnPrimary.removeAttribute("target");
+            btnCnPrimary.removeAttribute("rel");
+            btnCnPrimary.setAttribute("data-channel-state", "pending");
+          }
+        }
+
+        if (btnCnBackup) {
+          if (channels.hasDirect && channels.cnBackup) {
+            btnCnBackup.setAttribute("href", channels.cnBackup);
+            btnCnBackup.setAttribute("target", "_blank");
+            btnCnBackup.setAttribute("rel", "noopener noreferrer");
+            btnCnBackup.setAttribute("data-channel-state", "active");
+          } else {
+            btnCnBackup.setAttribute("href", "#changelog");
+            btnCnBackup.removeAttribute("target");
+            btnCnBackup.removeAttribute("rel");
+            btnCnBackup.setAttribute("data-channel-state", "pending");
+          }
+        }
+
+        if (btnGlobal) {
+          const targetGlobal = (channels.hasDirect && channels.global) ? channels.global : channels.releasesPageUrl;
+          btnGlobal.setAttribute("href", targetGlobal);
+          btnGlobal.setAttribute("target", "_blank");
+          btnGlobal.setAttribute("rel", "noopener noreferrer");
+          btnGlobal.setAttribute("data-channel-state", channels.hasDirect && channels.global ? "active" : "releases");
+        }
+
+        if (shaNode) {
+          if (latest.sha256) {
+            shaNode.textContent = "SHA-256: " + latest.sha256;
+            shaNode.hidden = false;
+          } else {
+            shaNode.textContent = "";
+            shaNode.hidden = true;
+          }
+        }
+
+        /* Hero / Navbar / Drawer direct download CTA buttons */
+        const preferredHeroUrl = state.lang === "en"
+          ? (channels.global || channels.cnPrimary || channels.cnBackup)
+          : (channels.cnPrimary || channels.cnBackup || channels.global);
 
         document.querySelectorAll("[data-apk-download]").forEach((el) => {
-          if (hasDirectUrl) {
-            el.setAttribute("href", OPENASK_APK_URL.trim());
+          if (channels.hasDirect && preferredHeroUrl) {
+            el.setAttribute("href", preferredHeroUrl);
             el.setAttribute("target", "_blank");
             el.setAttribute("rel", "noopener noreferrer");
-          } else if (el !== primaryBtn) {
+          } else {
             el.setAttribute("href", "#download");
             el.removeAttribute("target");
             el.removeAttribute("rel");
           }
         });
+      }
 
-        if (primaryBtn) {
-          primaryBtn.textContent = hasDirectUrl ? dict.closingCtaDirect : dict.closingCtaPrimary;
-          if (!hasDirectUrl) {
-            primaryBtn.setAttribute("href", "https://github.com/tongwei0715/OpenAsk/releases");
-            primaryBtn.setAttribute("target", "_blank");
-            primaryBtn.setAttribute("rel", "noopener noreferrer");
+      async function fetchJsonSafe(url) {
+        try {
+          const res = await fetch(url, { cache: "no-cache" });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function hasAnyDownloadChannel(entry) {
+        if (!entry) return false;
+        const ch = entry.channels || {};
+        return Boolean(entry.apkUrl || ch.cnPrimary || ch.cnBackup || ch.global);
+      }
+
+      async function syncReleaseData() {
+        const [releasesRaw, updateRaw] = await Promise.all([
+          fetchJsonSafe("./releases.json"),
+          fetchJsonSafe("./update.json")
+        ]);
+
+        let merged = {
+          schemaVersion: DEFAULT_RELEASE_DATA.schemaVersion,
+          packageName: DEFAULT_RELEASE_DATA.packageName,
+          releasesPageUrl: DEFAULT_RELEASE_DATA.releasesPageUrl,
+          latest: normalizeReleaseEntry(DEFAULT_RELEASE_DATA.latest),
+          history: DEFAULT_RELEASE_DATA.history.map((item) => normalizeReleaseEntry(item))
+        };
+
+        if (releasesRaw && typeof releasesRaw === "object") {
+          if (safeHttpUrl(releasesRaw.releasesPageUrl)) {
+            merged.releasesPageUrl = releasesRaw.releasesPageUrl.trim();
+          }
+          if (releasesRaw.latest) {
+            const incomingVer = normalizeVersionNumber(releasesRaw.latest.version, releasesRaw.latest.tag);
+            const sameVer = incomingVer && compareSemver(incomingVer, merged.latest.version) === 0;
+            merged.latest = normalizeReleaseEntry(releasesRaw.latest, sameVer ? merged.latest : undefined);
+          }
+          if (Array.isArray(releasesRaw.history) && releasesRaw.history.length) {
+            merged.history = releasesRaw.history.map((item) => normalizeReleaseEntry(item));
           }
         }
-        if (statusNote) {
-          statusNote.textContent = hasDirectUrl ? dict.closingMetaDirect : dict.closingMeta;
+
+        const parsedUpdate = normalizeUpdateJson(updateRaw);
+        if (parsedUpdate) {
+          const cmp = compareSemver(parsedUpdate.version, merged.latest.version);
+          if (cmp > 0) {
+            const prevLatest = merged.latest;
+            if (prevLatest && prevLatest.version && !merged.history.some((h) => normalizeVersionNumber(h.version) === normalizeVersionNumber(prevLatest.version))) {
+              merged.history = [prevLatest, ...merged.history];
+            }
+            const hasNotes = parsedUpdate.highlights.zh.length > 0 || parsedUpdate.highlights.en.length > 0;
+            merged.latest = normalizeReleaseEntry(parsedUpdate, hasNotes ? undefined : { highlights: prevLatest.highlights });
+          } else if (cmp === 0) {
+            const updateHasApk = hasAnyDownloadChannel(parsedUpdate);
+            const mergedHasApk = hasAnyDownloadChannel(merged.latest);
+            if (updateHasApk && !mergedHasApk) {
+              merged.latest = normalizeReleaseEntry(parsedUpdate, merged.latest);
+            } else {
+              if (!merged.latest.size && parsedUpdate.size) merged.latest.size = parsedUpdate.size;
+              if (!merged.latest.sha256 && parsedUpdate.sha256) merged.latest.sha256 = parsedUpdate.sha256;
+            }
+          }
         }
+
+        state.releaseData = merged;
+        renderReleaseUI();
       }
 
       function renderCapabilityCopy() {
@@ -782,7 +1370,7 @@
         });
 
         renderCapabilityCopy();
-        applyDownloadLinks();
+        renderReleaseUI();
 
         if (persist) {
           try { localStorage.setItem("openask-lang", state.lang); } catch (e) {}
@@ -846,7 +1434,7 @@
       const mobileDrawer = document.getElementById("mobile-drawer");
       const mainRegion = document.getElementById("main");
       const footerRegion = document.querySelector(".site-footer");
-      const desktopMQ = window.matchMedia("(min-width: 44.01rem)");
+      const desktopMQ = window.matchMedia("(min-width: 58.01rem)");
       let lastMenuTrigger = null;
 
       function setDrawerOpen(open, restoreFocus = true) {
@@ -949,9 +1537,24 @@
         });
       }
 
-      /* Initial language & download link sync */
+      /* Accessible Release Archive Toggle (smooth grid-row transition, inert when closed) */
+      const archiveToggle = document.getElementById("archive-toggle");
+      const archivePanel = document.getElementById("changelog-archive-panel");
+      if (archiveToggle && archivePanel) {
+        archivePanel.inert = true;
+        archiveToggle.addEventListener("click", () => {
+          const nextOpen = archiveToggle.getAttribute("aria-expanded") !== "true";
+          archiveToggle.setAttribute("aria-expanded", String(nextOpen));
+          archivePanel.classList.toggle("is-open", nextOpen);
+          archivePanel.setAttribute("aria-hidden", String(!nextOpen));
+          archivePanel.inert = !nextOpen;
+        });
+      }
+
+      /* Initial language, inline release render & async JSON sync */
       setLanguage(state.lang, false);
       updateScrollEffects();
+      syncReleaseData();
     </script>
   </body>
 </html>

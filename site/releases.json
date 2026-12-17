@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "packageName": "ai.openask.app",
+  "releasesPageUrl": "https://github.com/tongwei0715/OpenAsk/releases",
+  "latest": {
+    "version": "0.1.67-oa.1",
+    "tag": "v0.1.67-oa.1",
+    "date": "2026-12-18",
+    "size": "",
+    "sha256": "",
+    "apkUrl": "",
+    "channels": {
+      "cnPrimary": "",
+      "cnBackup": "",
+      "global": ""
+    },
+    "highlights": {
+      "zh": [
+        "后台虚拟屏与「问这一屏」悬浮胶囊（同步 v0.1.67 底座）：在独立后台屏完成第三方 App 操作不占主屏，任意应用内点一下悬浮胶囊即可针对当前画面提问并获得建议。",
+        "五路端侧执行与默认安全门禁：一句话分流后台屏、内置浏览器、Linux 沙箱（64 位 arm64-v8a）、手机数据与语音电话；付款与外呼默认暂停确认，短信验证码、剪贴板读取与通话摘要默认关闭按需开启。",
+        "离线神经语音、进化中心与 15 语界面：内置 Sherpa-ONNX 离线音色与本地任务进化中心，启用独立包名 ai.openask.app 与统一签名证书，后续覆盖升级保留本地记忆与配置。",
+        "国内外三通道分发与版本公告同步：客户端预设置顶 EdgeOne 国内加速镜像，官网 openask.ai 启用国内外三通道直链架构并自动同步双语版本公告。"
+      ],
+      "en": [
+        "Isolated background screen & Ask this screen capsule (synced with v0.1.67): Operates Android apps on a dedicated virtual display without interrupting your main screen, with a floating capsule to ask about what is on screen.",
+        "Five-path on-device router & default-off sensitive gates: Routes tasks across background screen, built-in browser, Linux sandbox (64-bit arm64-v8a), phone data, and voice calls; payments and dialing ask first, while SMS OTP, clipboard access, and post-call summaries stay off until opted in.",
+        "Offline neural voice, Evolution Center & 15-locale UI: Ships Sherpa-ONNX offline TTS packs and on-device workflow evolution under standalone package ai.openask.app with unified signing for seamless in-place upgrades.",
+        "Three-channel mirror delivery & live release feed: Places EdgeOne first in client update mirrors and pairs openask.ai with automated JSON sync for domestic/global downloads and bilingual release notes."
+      ]
+    }
+  },
+  "history": [
+    {
+      "version": "0.1.61",
+      "tag": "v0.1.61",
+      "date": "2026-12-10",
+      "size": "",
+      "highlights": {
+        "zh": [
+          "增强本机 Linux 沙箱（Python、Node 与 shell）与内置浏览器多页整理能力，本地解析账单并生成可视化支出图表直接回传对话。",
+          "优化无线调试配对向导与后台屏恢复稳定性，Android 10+ 起步即可无门槛使用聊天、上网与文件任务。"
+        ],
+        "en": [
+          "Expanded the local Linux sandbox (Python, Node, shell) and session-aware built-in browser to parse local statements and return structured tables and charts.",
+          "Refined the wireless debugging pairing flow and background display stability while keeping chat, web, and files available from Android 10+."
+        ]
+      }
+    },
+    {
+      "version": "0.1.50",
+      "tag": "v0.1.50",
+      "date": "2026-11-28",
+      "size": "",
+      "highlights": {
+        "zh": [
+          "确立无自有服务器纯端侧架构：对话、屏幕上下文仅发往自选模型服务商，API Key 本机加密保存，操作记录全程可回看可删除。",
+          "打通后台虚拟屏无障碍读屏基础链路与 AI 语音电话代接、按需通话摘要能力。"
+        ],
+        "en": [
+          "Established the server-free on-device architecture: prompts and screen context go only to your configured provider, with encrypted local API keys and inspectable logs.",
+          "Shipped the baseline background display accessibility pipeline alongside live AI voice call answering and opt-in post-call summaries."
+        ]
+      }
+    }
+  ]
+}

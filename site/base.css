@@ -167,7 +167,12 @@ button, input, select, textarea {
   .cap-tab,
   .faq-trigger,
   .faq-chevron,
-  .route-node {
+  .route-node,
+  .hero-version-pill,
+  .hero-version-arrow,
+  .archive-toggle,
+  .archive-chevron,
+  .release-jump-link {
     transform: none !important;
     scale: none !important;
     transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
@@ -176,6 +181,7 @@ button, input, select, textarea {
   .reveal,
   .cap-panel,
   .faq-panel,
+  .archive-panel,
   .mobile-drawer {
     transition: opacity 150ms ease, visibility 150ms ease !important;
   }

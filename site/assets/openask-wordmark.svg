@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90">
-  <text x="0" y="66" font-family="Helvetica Neue, Arial, sans-serif" font-size="72" letter-spacing="-3" fill="#141414">open<tspan font-weight="700">ask</tspan><tspan font-weight="700" fill="#FF4A1F">.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100">
+  <g fill="none" stroke="#1B3FE4" stroke-width="8.0240" stroke-linecap="round">
+    <path d="M 18.1400 46.8140 A 35.0460 35.0460 0 0 1 53.1860 81.8600"/>
+    <path d="M 18.1400 62.3900 A 19.4700 19.4700 0 0 1 37.6100 81.8600"/>
+    <path d="M 81.8600 53.1860 A 35.0460 35.0460 0 0 1 46.8140 18.1400"/>
+    <path d="M 81.8600 37.6100 A 19.4700 19.4700 0 0 1 62.3900 18.1400"/>
+  </g>
+  <text x="108" y="69" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="-1.6" fill="#141820">OpenAsk</text>
 </svg>

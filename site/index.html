@@ -3,299 +3,955 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OpenAsk：住在你手机里的 AI 助手</title>
-    <meta name="description" content="OpenAsk 是端侧 AI 助手：说一句，让任务在后台完成，手机照常用。">
-    <meta name="theme-color" content="#0f0e14">
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png">
-    <link rel="stylesheet" href="./styles.css">
-    <script>document.documentElement.classList.add("js");</script>
+    <title>OpenAsk — 住在你手机里的端侧 AI 助手</title>
+    <meta name="description" content="OpenAsk 是住在你手机里的端侧 AI 助手：说一句，在后台屏替你操作 App、上网查资料、沙箱处理文件与接打电话，你的手机照常用。">
+    <meta name="theme-color" content="#F3F6FB">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261218">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261218">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=20261218">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261218">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./tokens.css?v=20261218">
+    <link rel="stylesheet" href="./base.css?v=20261218">
+    <link rel="stylesheet" href="./styles.css?v=20261218">
+    <script>
+      document.documentElement.classList.add("js");
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search).get("lang");
+          var saved = p || localStorage.getItem("openask-lang");
+          if (saved === "en") document.documentElement.lang = "en";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="wordmark" href="#top" aria-label="OpenAsk 首页">
-          <img src="./assets/openask-wordmark.svg" width="170" height="45" alt="openask.">
+    <a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container-wide nav-wrap">
+        <a class="brand-lockup" href="#top" aria-label="OpenAsk 首页" data-i18n-aria="brandAria">
+          <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="none" stroke="#1B3FE4" stroke-width="8.7040" stroke-linecap="round">
+              <path d="M 15.4400 46.5440 A 38.0160 38.0160 0 0 1 53.4560 84.5600"/>
+              <path d="M 15.4400 63.4400 A 21.1200 21.1200 0 0 1 36.5600 84.5600"/>
+              <path d="M 84.5600 53.4560 A 38.0160 38.0160 0 0 1 46.5440 15.4400"/>
+              <path d="M 84.5600 36.5600 A 21.1200 21.1200 0 0 1 63.4400 15.4400"/>
+            </g>
+          </svg>
+          <span class="brand-wordmark">openask<span class="brand-dot">.</span></span>
         </a>
-        <nav class="site-nav" aria-label="主导航">
-          <a href="#work">能做什么</a>
-          <a href="#how">怎么开始</a>
-          <a href="#privacy">隐私</a>
-          <a href="#download">下载</a>
+
+        <nav class="site-nav" aria-label="主导航" data-i18n-aria="navAria">
+          <a href="#capabilities" data-i18n="navCapabilities">能做什么</a>
+          <a href="#engine" data-i18n="navEngine">执行路径</a>
+          <a href="#how" data-i18n="navHow">怎么开始</a>
+          <a href="#privacy" data-i18n="navPrivacy">隐私与安全</a>
         </nav>
-        <a class="nav-action" href="#download">查看下载状态</a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
-          <span class="visually-hidden">打开菜单</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-        </button>
+
+        <div class="nav-controls">
+          <button class="lang-toggle" type="button" id="lang-toggle" aria-label="切换中英文语言" data-i18n-aria="langToggleAria">
+            <span data-lang-label="zh" data-lang-active="true">中文</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span data-lang-label="en" data-lang-active="false">EN</span>
+          </button>
+          <a class="btn btn-primary btn-sm" href="#download" data-apk-download data-i18n="navDownload">获取客户端</a>
+          <button class="menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开菜单" data-i18n-aria="menuOpenAria">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
-      <nav class="mobile-nav container" id="mobile-nav" hidden>
-        <a href="#work">能做什么</a>
-        <a href="#how">怎么开始</a>
-        <a href="#privacy">隐私</a>
-        <a href="#download">查看下载状态</a>
-      </nav>
     </header>
 
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+      <a href="#capabilities" data-i18n="navCapabilities">能做什么</a>
+      <a href="#engine" data-i18n="navEngine">执行路径</a>
+      <a href="#how" data-i18n="navHow">怎么开始</a>
+      <a href="#privacy" data-i18n="navPrivacy">隐私与安全</a>
+      <div class="mobile-drawer-actions">
+        <a class="btn btn-primary" href="#download" data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
+      </div>
+    </div>
+
     <main id="main">
+      <!-- M1: H5 Hero — Porcelain Opal 3-Layer Parallax + Twin-Phone Stage -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="container hero-grid">
+        <div class="hero-bg-layer" data-parallax="-0.08" aria-hidden="true">
+          <img src="./assets/art/hero-w33-bg.webp?v=20261218" alt="" fetchpriority="high">
+        </div>
+
+        <div class="container hero-inner">
           <div class="hero-copy">
-            <h1 id="hero-title">说一句，<br><span class="hero-emphasis">把事办完。</span></h1>
-            <p class="lead hero-lead">OpenAsk 在一块后台屏上替你操作 App、上网和处理文件，你的手机照常用。</p>
+            <h1 id="hero-title" data-i18n="heroTitle">说一句，
+把事办完。</h1>
+            <p class="lead hero-lead" data-i18n="heroLead">住在你手机里的端侧 AI 助手。在后台屏替你操作 App、上网查资料、处理文件与接打电话，你的手机照常用。</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#download">查看下载状态</a>
-              <a class="button button-quiet" href="#work">看看它能做什么</a>
+              <a class="btn btn-primary" href="#download" data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
+              <a class="btn btn-quiet" href="#capabilities" data-i18n="heroCtaSecondary">看看它能做什么</a>
             </div>
           </div>
-          <figure class="hero-visual" data-slot="hero" data-alt="产品录屏：OpenAsk 在后台完成一个任务并把结果带回对话">
-            <img src="./assets/product-hero.webp" alt="产品录屏：后台任务把结果带回对话" fetchpriority="high">
-            <figcaption>一段真实的后台任务录屏。</figcaption>
-          </figure>
-        </div>
-      </section>
 
-      <section class="proof-band" aria-label="产品定位">
-        <div class="container proof-grid">
-          <p class="proof-statement">你在看视频，它在另一块屏上做事。</p>
-          <div class="proof-facts">
-            <div><strong>不占你的屏幕</strong><span>任务在后台屏运行</span></div>
-            <div><strong>装上就能用</strong><span>一个 APK，不用 Root</span></div>
-            <div><strong>过程可查</strong><span>每一步点击和输入都能回看</span></div>
+          <div class="hero-stage" aria-label="OpenAsk 双机真实运行预览" data-i18n-aria="heroStageAria">
+            <!-- Left Device: Real OpenAsk stage wrapping 16:9 product-hero.webp -->
+            <div class="phone-frame">
+              <span class="phone-camera" aria-hidden="true"></span>
+              <div class="phone-screen phone-screen-app">
+                <div class="app-topbar">
+                  <span class="app-topbar-brand">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <g fill="none" stroke="#1B3FE4" stroke-width="9" stroke-linecap="round">
+                        <path d="M 15.44 46.54 A 38.02 38.02 0 0 1 53.46 84.56"/>
+                        <path d="M 15.44 63.44 A 21.12 21.12 0 0 1 36.56 84.56"/>
+                        <path d="M 84.56 53.46 A 38.02 38.02 0 0 1 46.54 15.44"/>
+                        <path d="M 84.56 36.56 A 21.12 21.12 0 0 1 63.44 15.44"/>
+                      </g>
+                    </svg>
+                    <span>OpenAsk</span>
+                  </span>
+                  <span class="app-topbar-badge" data-i18n="phoneBadge">后台屏运行中</span>
+                </div>
+
+                <div class="app-stage-media">
+                  <img src="./assets/product-hero.webp?v=20261218" alt="OpenAsk 后台任务完成并带回对话的实机录屏" data-i18n-alt="altHeroLeft" fetchpriority="high">
+                </div>
+
+                <div class="app-task-list">
+                  <div class="app-task-card">
+                    <div class="app-task-head">
+                      <span class="app-task-title" data-i18n="phoneTaskTitle">独立后台屏</span>
+                      <span class="app-task-state" data-i18n="phoneTaskState">不占主屏</span>
+                    </div>
+                    <p class="app-task-desc" data-i18n="phoneTaskDesc">你在前台看视频或回消息，助手在另一块屏完成点击与整理。</p>
+                    <div class="app-progress-track" aria-hidden="true">
+                      <div class="app-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-reply-chip" data-i18n="phoneReplyChip">每一步操作记录留在手机本机，随时可回看。</div>
+              </div>
+            </div>
+
+            <!-- Right Device: Real full-bleed portrait product-capsule-reply.webp -->
+            <div class="phone-frame">
+              <span class="phone-camera" aria-hidden="true"></span>
+              <div class="phone-screen phone-screen-full">
+                <img src="./assets/product-capsule-reply.webp?v=20261218" alt="悬浮胶囊「问这一屏」给出回复建议的实机录屏" data-i18n-alt="altHeroRight" fetchpriority="high">
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Layer 3: True-Alpha Frosted Milky-Opal Foreground Occlusion -->
+        <div class="hero-fg-layer" data-parallax="0.16" aria-hidden="true">
+          <img src="./assets/art/hero-w33-fg.webp?v=20261218" alt="">
+        </div>
       </section>
 
-      <section class="section section-work" id="work" aria-labelledby="work-title">
+      <!-- M2: Capabilities — 46:54 Split (Hairline-Underlined Tabs + Overhead Opal Art) -->
+      <section class="section-capabilities" id="capabilities" aria-labelledby="cap-title">
         <div class="container">
-          <div class="section-heading split-heading">
-            <div>
-              <h2 id="work-title">一句话，交给手机里的助手。</h2>
-            </div>
-            <p class="section-intro">从 App 操作到文件计算，OpenAsk 把任务放到合适的界面里完成，结果回到对话。</p>
-          </div>
+          <div class="cap-grid">
+            <div class="cap-left reveal">
+              <div class="cap-tabs" role="tablist" aria-label="核心能力切换" data-i18n-aria="capTabsAria">
+                <button class="cap-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-apps" id="tab-apps" data-cap="apps" data-i18n="tabApps">操作任何 App</button>
+                <button class="cap-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-web" id="tab-web" data-cap="web" tabindex="-1" data-i18n="tabWeb">上网查资料</button>
+                <button class="cap-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-files" id="tab-files" data-cap="files" tabindex="-1" data-i18n="tabFiles">处理文件与计算</button>
+                <button class="cap-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-calls" id="tab-calls" data-cap="calls" tabindex="-1" data-i18n="tabCalls">接打电话</button>
+              </div>
 
-          <div class="work-layout">
-            <div class="work-list" role="tablist" aria-label="产品能力">
-              <button class="work-item is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-apps" id="tab-apps" data-work="apps">
-                <span><strong>操作任何 App</strong><small>像人一样看屏幕、找按钮。</small></span>
-              </button>
-              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-web" id="tab-web" data-work="web" tabindex="-1">
-                <span><strong>上网查资料</strong><small>阅读、下载和上传，登录状态会保留。</small></span>
-              </button>
-              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-files" id="tab-files" data-work="files" tabindex="-1">
-                <span><strong>处理文件与计算</strong><small>沙箱运行代码与文件任务。</small></span>
-              </button>
-              <button class="work-item" type="button" role="tab" aria-selected="false" aria-controls="panel-calls" id="tab-calls" data-work="calls" tabindex="-1">
-                <span><strong>接打电话</strong><small>替你接听和拨出，挂断后整理摘要。</small></span>
-              </button>
+              <div class="cap-copy-header">
+                <h2 id="cap-title" data-cap-heading>像人一样看屏幕，在后台屏替你点。</h2>
+                <p class="cap-copy-desc" data-cap-desc>不用逐个应用做适配。OpenAsk 读取界面结构并在独立后台屏里完成操作，结果带回对话，主屏幕照常用。</p>
+                <p class="cap-prompt-quote" data-cap-quote>「美团上点上次那家的外卖」</p>
+              </div>
+
+              <div class="cap-facts">
+                <div class="cap-fact">
+                  <span class="cap-fact-index tabular">01</span>
+                  <h3 data-i18n="fact1Title">不占主屏幕</h3>
+                  <p data-i18n="fact1Desc">后台屏独立运行任务，刷视频与回消息照常进行。</p>
+                </div>
+                <div class="cap-fact">
+                  <span class="cap-fact-index tabular">02</span>
+                  <h3 data-i18n="fact2Title">免 Root 独立安装</h3>
+                  <p data-i18n="fact2Desc">单一安卓 APK（ai.openask.app），不覆盖其他应用。</p>
+                </div>
+                <div class="cap-fact">
+                  <span class="cap-fact-index tabular">03</span>
+                  <h3 data-i18n="fact3Title">过程全程可回看</h3>
+                  <p data-i18n="fact3Desc">每一步点击、输入与网页步骤都可随时回溯核对。</p>
+                </div>
+                <div class="cap-fact">
+                  <span class="cap-fact-index tabular">04</span>
+                  <h3 data-i18n="fact4Title">随时「问这一屏」</h3>
+                  <p data-i18n="fact4Desc">在任意应用点一下悬浮胶囊，把眼前画面发给助手。</p>
+                </div>
+              </div>
             </div>
 
-            <div class="work-stage">
-              <div class="stage-panel is-active" role="tabpanel" aria-labelledby="tab-apps" id="panel-apps" data-panel="apps">
-                <div class="stage-label">操作任何 App</div>
-                <img src="./assets/product-capsule.webp" alt="悬浮胶囊调出后台任务，另一个 App 在后台继续运行" loading="lazy">
-                <p>「美团上点上次那家的外卖」</p>
-              </div>
-              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-web" id="panel-web" data-panel="web" hidden>
-                <div class="stage-label">上网查资料</div>
-                <img src="./assets/product-web.webp" alt="后台浏览器读取网页并整理成表格" loading="lazy">
-                <p>「对比这两款手机，做成表格」</p>
-              </div>
-              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-files" id="panel-files" data-panel="files" hidden>
-                <div class="stage-label">处理文件与计算</div>
-                <img src="./assets/product-files.webp" alt="账单文件被分析后生成花销图" loading="lazy">
-                <p>「看看上个月钱都花哪了，画个图」</p>
-              </div>
-              <div class="stage-panel" role="tabpanel" aria-labelledby="tab-calls" id="panel-calls" data-panel="calls" hidden>
-                <div class="stage-label">接打电话</div>
-                <img src="./assets/product-calls.webp" alt="AI 接打电话设置页" loading="lazy">
-                <p>「打给王师傅，问明天几点能来修空调」</p>
+            <div class="cap-stage reveal">
+              <img class="cap-stage-bg" src="./assets/art/art-m2-opal.webp?v=20261218" alt="">
+              <div class="cap-stage-device">
+                <div class="cap-stage-screen">
+                  <div class="cap-panel is-active" role="tabpanel" aria-labelledby="tab-apps" id="panel-apps" data-panel="apps" aria-hidden="false">
+                    <img src="./assets/product-capsule.webp?v=20261218" alt="悬浮胶囊调出后台任务操作第三方 App" data-i18n-alt="altCapApps" loading="lazy">
+                  </div>
+                  <div class="cap-panel" role="tabpanel" aria-labelledby="tab-web" id="panel-web" data-panel="web" aria-hidden="true" inert>
+                    <img src="./assets/product-web.webp?v=20261218" alt="内置浏览器读取多页信息并整理成对比表格" data-i18n-alt="altCapWeb" loading="lazy">
+                  </div>
+                  <div class="cap-panel" role="tabpanel" aria-labelledby="tab-files" id="panel-files" data-panel="files" aria-hidden="true" inert>
+                    <img src="./assets/product-files.webp?v=20261218" alt="Linux 沙箱分析账单文件并生成支出图表" data-i18n-alt="altCapFiles" loading="lazy">
+                  </div>
+                  <div class="cap-panel" role="tabpanel" aria-labelledby="tab-calls" id="panel-calls" data-panel="calls" aria-hidden="true" inert>
+                    <img src="./assets/product-calls.webp?v=20261218" alt="AI 接打电话设置与自动整理通话摘要" data-i18n-alt="altCapCalls" loading="lazy">
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-engine" aria-labelledby="engine-title">
+      <!-- M3: M13 Full-Bleed 100vw Nocturnal Statement & 5-Path Engine Band -->
+      <section class="section-engine" id="engine" aria-labelledby="engine-title">
+        <img class="engine-bg" src="./assets/art/m3-engine-bg.webp?v=20261218" alt="">
+        <div class="engine-scrim" aria-hidden="true"></div>
+
         <div class="container">
-          <div class="section-heading">
-            <h2 id="engine-title">你的任务，走自己的路径。</h2>
-          </div>
           <div class="engine-grid">
-            <div class="engine-diagram" aria-label="OpenAsk 任务路径：你的一句话进入助手，再分别到后台屏、浏览器、手机数据、Linux 沙箱和电话">
-              <div class="diagram-node diagram-source">你的一句话</div>
-              <div class="diagram-line"></div>
-              <div class="diagram-node diagram-core">OpenAsk</div>
-              <div class="diagram-branches">
-                <div class="diagram-node">后台屏<span>手机助手 + 无障碍读屏</span></div>
-                <div class="diagram-node">内置浏览器<span>网站</span></div>
-                <div class="diagram-node">Linux 沙箱<span>Python、Node 和 shell</span></div>
-                <div class="diagram-node">手机数据<span>短信、日历和联系人</span></div>
-                <div class="diagram-node">电话<span>实时语音</span></div>
-              </div>
+            <div class="engine-copy reveal">
+              <h2 id="engine-title" data-i18n="engineTitle">五路执行，
+关键一步停下来问你。</h2>
+              <p class="lead" data-i18n="engineLead">你的一句话进入 OpenAsk 后，会自动分流到合适的端侧通道。遇到花钱付款、拨打电话与不可逆操作，默认停下来等你确认。</p>
+              <a class="btn btn-primary" href="#privacy" data-i18n="engineCta">查看隐私与权限边界</a>
             </div>
-            <div class="engine-notes">
-              <div class="engine-note">
-                <h3>不用逐个 App 写适配</h3>
-                <p>助手读取界面结构，必要时再看截图，决定下一步点击什么。</p>
+
+            <div class="engine-card reveal" aria-label="OpenAsk 五路端侧任务分流与安全门禁" data-i18n-aria="engineCardAria">
+              <div class="engine-card-head">
+                <span class="engine-card-title">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <g fill="none" stroke="#FFFFFF" stroke-width="8.7" stroke-linecap="round">
+                      <path d="M 15.44 46.54 A 38.02 38.02 0 0 1 53.46 84.56"/>
+                      <path d="M 15.44 63.44 A 21.12 21.12 0 0 1 36.56 84.56"/>
+                      <path d="M 84.56 53.46 A 38.02 38.02 0 0 1 46.54 15.44"/>
+                      <path d="M 84.56 36.56 A 21.12 21.12 0 0 1 63.44 15.44"/>
+                    </g>
+                  </svg>
+                  <span data-i18n="engineCardTitle">端侧任务分流</span>
+                </span>
+                <span class="engine-card-meta">ai.openask.app</span>
               </div>
-              <div class="engine-note">
-                <h3>重要步骤停下来问你</h3>
-                <p>登录、验证码和付款由你接手。默认询问模式会在花钱、拨打电话和不可逆操作前确认。</p>
+
+              <div class="route-flow">
+                <div class="route-origin">
+                  <div class="route-source" data-i18n="routeSource">你的一句话</div>
+                  <div class="route-connector" aria-hidden="true"></div>
+                  <div class="route-core">OpenAsk</div>
+                </div>
+
+                <div class="route-branches">
+                  <div class="route-node">
+                    <strong data-i18n="branch1Name">后台屏</strong>
+                    <span data-i18n="branch1Desc">无障碍读屏与独立操作 App</span>
+                  </div>
+                  <div class="route-node">
+                    <strong data-i18n="branch2Name">内置浏览器</strong>
+                    <span data-i18n="branch2Desc">保留登录状态读写网页</span>
+                  </div>
+                  <div class="route-node">
+                    <strong data-i18n="branch3Name">Linux 沙箱</strong>
+                    <span data-i18n="branch3Desc">Python、Node 与 shell</span>
+                  </div>
+                  <div class="route-node">
+                    <strong data-i18n="branch4Name">手机数据</strong>
+                    <span data-i18n="branch4Desc">日历、联系人与本机信息</span>
+                  </div>
+                  <div class="route-node">
+                    <strong data-i18n="branch5Name">语音电话</strong>
+                    <span data-i18n="branch5Desc">代接代拨并在挂断后整理摘要</span>
+                  </div>
+                </div>
               </div>
-              <div class="engine-note">
-                <h3>本地记忆，随时可删</h3>
-                <p>偏好和做法可以查看、修改、删除；密码、验证码和卡号只在你明确要求时记。</p>
+
+              <div class="engine-gate">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
+                  <path d="M9.5 12.2l1.8 1.8 3.6-4"/>
+                </svg>
+                <p><strong data-i18n="gateTitle">付款确认闸 · 默认询问模式：</strong><span data-i18n="gateDesc">花钱付款、拨打电话与不可逆操作默认暂停确认；短信验证码与剪贴板读取默认关闭。</span></p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-surface" aria-labelledby="surface-title">
-        <div class="container surface-grid">
-          <div class="surface-copy">
-            <h2 id="surface-title">从聊天到悬浮胶囊，任务一直可见。</h2>
-            <p class="lead">在别的 App 里点一下胶囊，就能问这一屏；也可以直接打字、说话，或从电脑上的 AI 助手派活。</p>
-            <div class="surface-links">
-              <a href="#download">查看下载状态</a>
-              <a href="#privacy">了解权限边界</a>
-            </div>
-          </div>
-          <figure class="surface-visual" data-slot="surface" data-alt="悬浮胶囊和后台任务的实机录屏">
-            <img src="./assets/product-capsule-reply.webp" alt="悬浮胶囊根据当前屏幕给出回复建议" loading="lazy">
-            <figcaption>「问这一屏」：把眼前这一屏发给助手。</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="section section-start" id="how" aria-labelledby="start-title">
+      <!-- M4: M10 Three-Step Hairline Ladder + M12 Privacy & Compatibility FAQ -->
+      <section class="section-guide" id="how" aria-labelledby="steps-title">
         <div class="container">
-          <div class="section-heading split-heading">
-            <div>
-              <h2 id="start-title">先聊天、上网和处理文件。</h2>
-            </div>
-            <p class="section-intro">要它操作手机 App 时，再跟着设置向导配对一次无线调试。</p>
+          <div class="steps-head reveal">
+            <h2 id="steps-title" data-i18n="stepsTitle">先聊天、上网和处理文件，
+操作 App 时再配对。</h2>
+            <p class="lead" data-i18n="stepsLead">一个安卓安装包即可起步，免 Root，不覆盖手机里已有的其他应用。</p>
           </div>
-          <ol class="steps">
-            <li>
-              <div><h3>安装</h3><p>拿到正式安装包后，安装到安卓手机。</p></div>
+
+          <ol class="steps-grid">
+            <li class="step-item reveal">
+              <span class="step-index tabular">01</span>
+              <h3 data-i18n="step1Title">安装安卓 APK</h3>
+              <p data-i18n="step1Desc">安装独立包名 ai.openask.app。Android 10 及以上即可使用聊天、上网与文件计算。</p>
             </li>
-            <li>
-              <div><h3>接上模型</h3><p>填一把 API Key，或用支持的账号登录。模型按服务商的价格计费。</p></div>
+            <li class="step-item reveal">
+              <span class="step-index tabular">02</span>
+              <h3 data-i18n="step2Title">接上你的模型</h3>
+              <p data-i18n="step2Desc">填入你自己的 API Key 或登录支持的模型账号，费用按模型服务商标准直接结算。</p>
             </li>
-            <li>
-              <div><h3>设置手机操作</h3><p>跟着「设置手机操作」向导配对一次无线调试；只聊天、上网、处理文件可以跳过。</p></div>
+            <li class="step-item reveal">
+              <span class="step-index tabular">03</span>
+              <h3 data-i18n="step3Title">按需开启手机操作</h3>
+              <p data-i18n="step3Desc">需要后台屏操作手机 App 时，按向导配对一次无线调试（需 Android 12+，推荐 14+）；不用则可跳过。</p>
             </li>
           </ol>
-          <div class="start-example">
-            <p>「帮我订明早 9:40 和 10:00 的闹钟」</p>
-          </div>
-        </div>
-      </section>
 
-      <section class="section section-privacy" id="privacy" aria-labelledby="privacy-title">
-        <div class="container privacy-grid">
-          <div>
-            <h2 id="privacy-title">知道它去了哪里。</h2>
-          </div>
-          <div class="privacy-copy">
-            <p class="lead">OpenAsk 没有自己的服务器。你的话和屏幕内容，只发给你配置的模型服务商。</p>
-            <div class="privacy-rows">
-              <div><strong>留在手机上</strong><span>API Key 加密存储，记忆、对话和运行记录只存在本机。</span></div>
-              <div><strong>默认询问</strong><span>花钱、拨打电话和不可逆操作先停下来问你。</span></div>
-              <div><strong>使用前先看清楚</strong><span>自动操作第三方 App 和网站可能受其用户协议约束；重要的事请检查结果。</span></div>
+          <div class="faq-wrap" id="privacy">
+            <div class="faq-left reveal">
+              <h2 id="privacy-title" data-i18n="privacyTitle">知道你的数据去了哪里。</h2>
+              <p class="lead" data-i18n="privacyLead">OpenAsk 没有自有服务器。你的话和屏幕内容只发给你配置的模型服务商，记忆与记录全部存在本机且随时可删。</p>
+              <div class="faq-prism-card">
+                <img src="./assets/art/art-m4-prism.webp?v=20261218" alt="瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物" data-i18n-alt="altPrism">
+              </div>
             </div>
-            <a class="text-link" href="#download">查看下载状态</a>
+
+            <div class="faq-list reveal" aria-label="隐私与系统兼容常见问题" data-i18n-aria="faqAria">
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+                  <span data-i18n="faq1Q">OpenAsk 有自己的服务器吗？API Key 存在哪里？</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel is-open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" aria-hidden="false">
+                  <div class="faq-panel-inner">
+                    <p data-i18n="faq1A">没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                  <span data-i18n="faq2Q">支持哪些 Android 版本？需要 Root 手机吗？</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" aria-hidden="true" inert>
+                  <div class="faq-panel-inner">
+                    <p data-i18n="faq2A">不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上可使用聊天、内置浏览器与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                  <span data-i18n="faq3Q">付款、外呼和验证码权限怎样防止误操作？</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" aria-hidden="true" inert>
+                  <div class="faq-panel-inner">
+                    <p data-i18n="faq3A">付款确认闸默认开启：遇到花钱付款、拨打电话与不可逆操作，助手会先停下来请你确认；短信验证码与剪贴板读取默认关闭，且所有操作步骤都可回看。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+                  <span data-i18n="faq4Q">助手在后台操作 App 时，会打断我正常使用手机吗？</span>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" aria-hidden="true" inert>
+                  <div class="faq-panel-inner">
+                    <p data-i18n="faq4A">不会。任务在独立的后台屏中执行，你的主屏幕可以继续看视频或聊天。随时点一下悬浮胶囊，就能查看当前进度或对当前屏幕直接提问。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section section-download" id="download" aria-labelledby="download-title">
-        <div class="container download-panel">
-          <div>
-            <h2 id="download-title">把一句话，交给 OpenAsk。</h2>
-            <p class="lead">安卓 10 起可使用聊天、上网和文件任务；操作手机 App 需要安卓 12，推荐安卓 14+。</p>
-          </div>
-          <div class="download-action">
-            <span class="button button-primary button-pending" aria-disabled="true">下载地址待接入</span>
-            <p>仓库当前没有 OpenAsk 签名 APK 或已验证发布链接。自有分发渠道接入后，这里才会换成可下载按钮。</p>
+      <!-- M5: C1 Contained 16px Rounded Twilight CTA Card -->
+      <section class="section-closing" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="closing-card reveal">
+            <img class="closing-bg" src="./assets/art/m5-closing-bg.webp?v=20261218" alt="">
+            <div class="closing-scrim" aria-hidden="true"></div>
+
+            <div class="closing-content">
+              <h2 id="download-title" data-i18n="closingTitle">把一句话，
+交给手机里的 OpenAsk。</h2>
+              <p class="lead" data-i18n="closingLead">Android 10+ 支持聊天、上网与文件任务；操作手机 App 需 Android 12+（推荐 Android 14+）。独立包名 ai.openask.app，免 Root 安装。</p>
+              <div class="closing-actions">
+                <a class="btn btn-light" id="download-primary-btn" href="https://github.com/tongwei0715/OpenAsk/releases" target="_blank" rel="noopener noreferrer" data-apk-download data-i18n="closingCtaPrimary">前往 GitHub Releases 获取 APK</a>
+                <a class="btn btn-ghost-dark" href="https://github.com/tongwei0715/OpenAsk" target="_blank" rel="noopener noreferrer" data-i18n="closingCtaSecondary">查看项目仓库</a>
+              </div>
+              <p class="closing-meta" id="download-status-note" data-i18n="closingMeta">官方门户 openask.ai · 首发安装包直链上线后将同步至此按钮</p>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Open Borderless Pure-White Footer -->
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <img src="./assets/openask-wordmark.svg" width="170" height="45" alt="openask.">
-          <p>端侧 AI 助手，替你把事办完。</p>
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand-lockup" href="#top" aria-label="OpenAsk 首页" data-i18n-aria="brandAria">
+              <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+                <g fill="none" stroke="#1B3FE4" stroke-width="8.7040" stroke-linecap="round">
+                  <path d="M 15.4400 46.5440 A 38.0160 38.0160 0 0 1 53.4560 84.5600"/>
+                  <path d="M 15.4400 63.4400 A 21.1200 21.1200 0 0 1 36.5600 84.5600"/>
+                  <path d="M 84.5600 53.4560 A 38.0160 38.0160 0 0 1 46.5440 15.4400"/>
+                  <path d="M 84.5600 36.5600 A 21.1200 21.1200 0 0 1 63.4400 15.4400"/>
+                </g>
+              </svg>
+              <span class="brand-wordmark">openask<span class="brand-dot">.</span></span>
+            </a>
+            <p data-i18n="footerTagline">住在你手机里的端侧 AI 助手。说一句，在后台屏替你把事办完。</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footerColProduct">产品</h3>
+            <ul>
+              <li><a href="#capabilities" data-i18n="navCapabilities">能做什么</a></li>
+              <li><a href="#engine" data-i18n="navEngine">执行路径</a></li>
+              <li><a href="#how" data-i18n="navHow">怎么开始</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footerColSafety">隐私与边界</h3>
+            <ul>
+              <li><a href="#privacy" data-i18n="navPrivacy">隐私与安全</a></li>
+              <li><a href="#download" data-i18n="footerDownload">获取安装包</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 data-i18n="footerColLinks">项目</h3>
+            <ul>
+              <li><a href="https://github.com/tongwei0715/OpenAsk" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">GitHub 仓库</a></li>
+              <li><a href="https://github.com/tongwei0715/OpenAsk/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Releases 发布页</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-links">
-          <a href="#work">能做什么</a>
-          <a href="#how">怎么开始</a>
-          <a href="#privacy">隐私</a>
-          <a href="https://github.com/tongwei0715/openask" target="_blank" rel="noreferrer">项目仓库</a>
-        </div>
-        <div class="footer-meta">
-          <p>Apache-2.0. 本页只陈述仓库可证实的功能与事实。</p>
-          <p>产品能力基于当前仓库文档与产品资源整理。外部下载与分发地址上线前请由项目负责人确认。</p>
+
+        <div class="footer-bottom">
+          <span>OpenAsk · openask.ai · © 2026</span>
+          <span data-i18n="footerNote">无自有服务器 · 本机加密存储 · ai.openask.app</span>
         </div>
       </div>
     </footer>
 
     <script>
-      const menuButton = document.querySelector(".menu-button");
-      const mobileNav = document.querySelector("#mobile-nav");
-      menuButton.addEventListener("click", () => {
-        const open = menuButton.getAttribute("aria-expanded") === "true";
-        menuButton.setAttribute("aria-expanded", String(!open));
-        mobileNav.hidden = open;
-      });
-      mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-        menuButton.setAttribute("aria-expanded", "false");
-        mobileNav.hidden = true;
-      }));
+      /* =====================================================================
+         Centralized APK direct download hook:
+         Paste the verified .apk URL here once published; all [data-apk-download]
+         buttons across navbar, hero, and closing card automatically switch to
+         direct download. Leave empty to anchor smoothly to #download / Releases.
+         ===================================================================== */
+      const OPENASK_APK_URL = "";
 
-      const workItems = document.querySelectorAll("[data-work]");
-      const panels = document.querySelectorAll("[data-panel]");
-      const activateWorkItem = (item) => {
-        const key = item.dataset.work;
-        workItems.forEach((button) => {
-          const active = button === item;
-          button.classList.toggle("is-active", active);
-          button.setAttribute("aria-selected", String(active));
-          button.tabIndex = active ? 0 : -1;
+      const I18N = {
+        zh: {
+          pageTitle: "OpenAsk — 住在你手机里的端侧 AI 助手",
+          pageDesc: "OpenAsk 是住在你手机里的端侧 AI 助手：说一句，在后台屏替你操作 App、上网查资料、沙箱处理文件与接打电话，你的手机照常用。",
+          skip: "跳到主要内容",
+          brandAria: "OpenAsk 首页",
+          navAria: "主导航",
+          langToggleAria: "切换中英文语言",
+          menuOpenAria: "打开菜单",
+          menuCloseAria: "关闭菜单",
+          navCapabilities: "能做什么",
+          navEngine: "执行路径",
+          navHow: "怎么开始",
+          navPrivacy: "隐私与安全",
+          navDownload: "获取客户端",
+          heroTitle: "说一句，\n把事办完。",
+          heroLead: "住在你手机里的端侧 AI 助手。在后台屏替你操作 App、上网查资料、处理文件与接打电话，你的手机照常用。",
+          heroCtaPrimary: "获取 Android 安装包",
+          heroCtaSecondary: "看看它能做什么",
+          heroStageAria: "OpenAsk 双机真实运行预览",
+          phoneBadge: "后台屏运行中",
+          phoneTaskTitle: "独立后台屏",
+          phoneTaskState: "不占主屏",
+          phoneTaskDesc: "你在前台看视频或回消息，助手在另一块屏完成点击与整理。",
+          phoneReplyChip: "每一步操作记录留在手机本机，随时可回看。",
+          altHeroLeft: "OpenAsk 后台任务完成并带回对话的实机录屏",
+          altHeroRight: "悬浮胶囊「问这一屏」给出回复建议的实机录屏",
+          capTabsAria: "核心能力切换",
+          tabApps: "操作任何 App",
+          tabWeb: "上网查资料",
+          tabFiles: "处理文件与计算",
+          tabCalls: "接打电话",
+          fact1Title: "不占主屏幕",
+          fact1Desc: "后台屏独立运行任务，刷视频与回消息照常进行。",
+          fact2Title: "免 Root 独立安装",
+          fact2Desc: "单一安卓 APK（ai.openask.app），不覆盖其他应用。",
+          fact3Title: "过程全程可回看",
+          fact3Desc: "每一步点击、输入与网页步骤都可随时回溯核对。",
+          fact4Title: "随时「问这一屏」",
+          fact4Desc: "在任意应用点一下悬浮胶囊，把眼前画面发给助手。",
+          altCapApps: "悬浮胶囊调出后台任务操作第三方 App",
+          altCapWeb: "内置浏览器读取多页信息并整理成对比表格",
+          altCapFiles: "Linux 沙箱分析账单文件并生成支出图表",
+          altCapCalls: "AI 接打电话设置与自动整理通话摘要",
+          engineTitle: "五路执行，\n关键一步停下来问你。",
+          engineLead: "你的一句话进入 OpenAsk 后，会自动分流到合适的端侧通道。遇到花钱付款、拨打电话与不可逆操作，默认停下来等你确认。",
+          engineCta: "查看隐私与权限边界",
+          engineCardAria: "OpenAsk 五路端侧任务分流与安全门禁",
+          engineCardTitle: "端侧任务分流",
+          routeSource: "你的一句话",
+          branch1Name: "后台屏",
+          branch1Desc: "无障碍读屏与独立操作 App",
+          branch2Name: "内置浏览器",
+          branch2Desc: "保留登录状态读写网页",
+          branch3Name: "Linux 沙箱",
+          branch3Desc: "Python、Node 与 shell",
+          branch4Name: "手机数据",
+          branch4Desc: "日历、联系人与本机信息",
+          branch5Name: "语音电话",
+          branch5Desc: "代接代拨并在挂断后整理摘要",
+          gateTitle: "付款确认闸 · 默认询问模式：",
+          gateDesc: "花钱付款、拨打电话与不可逆操作默认暂停确认；短信验证码与剪贴板读取默认关闭。",
+          stepsTitle: "先聊天、上网和处理文件，\n操作 App 时再配对。",
+          stepsLead: "一个安卓安装包即可起步，免 Root，不覆盖手机里已有的其他应用。",
+          step1Title: "安装安卓 APK",
+          step1Desc: "安装独立包名 ai.openask.app。Android 10 及以上即可使用聊天、上网与文件计算。",
+          step2Title: "接上你的模型",
+          step2Desc: "填入你自己的 API Key 或登录支持的模型账号，费用按模型服务商标准直接结算。",
+          step3Title: "按需开启手机操作",
+          step3Desc: "需要后台屏操作手机 App 时，按向导配对一次无线调试（需 Android 12+，推荐 14+）；不用则可跳过。",
+          privacyTitle: "知道你的数据去了哪里。",
+          privacyLead: "OpenAsk 没有自有服务器。你的话和屏幕内容只发给你配置的模型服务商，记忆与记录全部存在本机且随时可删。",
+          altPrism: "瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物",
+          faqAria: "隐私与系统兼容常见问题",
+          faq1Q: "OpenAsk 有自己的服务器吗？API Key 存在哪里？",
+          faq1A: "没有自有服务器。你的话和屏幕内容只发给你自己配置的模型服务商；API Key 在手机本机加密保存，记忆、对话历史与操作日志都留在设备本地，随时可以查看、修改或删除。",
+          faq2Q: "支持哪些 Android 版本？需要 Root 手机吗？",
+          faq2A: "不需要 Root，安装单一 APK（独立包名 ai.openask.app）即可运行。Android 10 及以上可使用聊天、内置浏览器与 Linux 沙箱文件任务；后台屏操作手机 App 需要 Android 12 及以上，推荐 Android 14+。",
+          faq3Q: "付款、外呼和验证码权限怎样防止误操作？",
+          faq3A: "付款确认闸默认开启：遇到花钱付款、拨打电话与不可逆操作，助手会先停下来请你确认；短信验证码与剪贴板读取默认关闭，且所有操作步骤都可回看。",
+          faq4Q: "助手在后台操作 App 时，会打断我正常使用手机吗？",
+          faq4A: "不会。任务在独立的后台屏中执行，你的主屏幕可以继续看视频或聊天。随时点一下悬浮胶囊，就能查看当前进度或对当前屏幕直接提问。",
+          closingTitle: "把一句话，\n交给手机里的 OpenAsk。",
+          closingLead: "Android 10+ 支持聊天、上网与文件任务；操作手机 App 需 Android 12+（推荐 Android 14+）。独立包名 ai.openask.app，免 Root 安装。",
+          closingCtaPrimary: "前往 GitHub Releases 获取 APK",
+          closingCtaDirect: "直接下载 Android APK",
+          closingCtaSecondary: "查看项目仓库",
+          closingMeta: "官方门户 openask.ai · 首发安装包直链上线后将同步至此按钮",
+          closingMetaDirect: "官方直链下载 · openask.ai · 独立包名 ai.openask.app",
+          footerTagline: "住在你手机里的端侧 AI 助手。说一句，在后台屏替你把事办完。",
+          footerColProduct: "产品",
+          footerColSafety: "隐私与边界",
+          footerColLinks: "项目",
+          footerDownload: "获取安装包",
+          footerRepo: "GitHub 仓库",
+          footerReleases: "Releases 发布页",
+          footerNote: "无自有服务器 · 本机加密存储 · ai.openask.app",
+          caps: {
+            apps: {
+              heading: "像人一样看屏幕，在后台屏替你点。",
+              desc: "不用逐个应用做适配。OpenAsk 读取界面结构并在独立后台屏里完成操作，结果带回对话，主屏幕照常用。",
+              quote: "「美团上点上次那家的外卖」"
+            },
+            web: {
+              heading: "保留登录状态，替你查清资料。",
+              desc: "内置浏览器可连续翻阅多个网页、下载或上传内容，把零散参数整理成一目了然的表格回到对话。",
+              quote: "「对比这两款手机，做成表格」"
+            },
+            files: {
+              heading: "本机 Linux 沙箱，直接算账画图。",
+              desc: "在手机端侧沙箱里运行 Python、Node 与 shell 脚本，解析表格、账单和文档并直接输出图表结果。",
+              quote: "「看看上个月钱都花哪了，画个图」"
+            },
+            calls: {
+              heading: "替你接听拨出，挂断就有摘要。",
+              desc: "按你的交代接听或拨出实时语音电话，通话结束后把约定时间与要点整理成文字留在对话里。",
+              quote: "「打给王师傅，问明天几点能来修空调」"
+            }
+          }
+        },
+        en: {
+          pageTitle: "OpenAsk — Your on-device AI assistant for Android",
+          pageDesc: "OpenAsk lives on your Android phone. Say a sentence and it operates apps, browses the web, runs files in a sandbox, and handles calls on a background screen while your phone stays yours.",
+          skip: "Skip to main content",
+          brandAria: "OpenAsk home",
+          navAria: "Primary navigation",
+          langToggleAria: "Switch language between Chinese and English",
+          menuOpenAria: "Open menu",
+          menuCloseAria: "Close menu",
+          navCapabilities: "Capabilities",
+          navEngine: "How it routes",
+          navHow: "Get started",
+          navPrivacy: "Privacy",
+          navDownload: "Get the app",
+          heroTitle: "Say it once.\nConsider it done.",
+          heroLead: "An on-device AI assistant for Android. It operates apps, browses the web, runs files, and handles calls on a background screen while your phone stays yours.",
+          heroCtaPrimary: "Get Android APK",
+          heroCtaSecondary: "Explore capabilities",
+          heroStageAria: "OpenAsk dual-phone live product preview",
+          phoneBadge: "Background screen",
+          phoneTaskTitle: "Isolated screen",
+          phoneTaskState: "Hands-free",
+          phoneTaskDesc: "Keep watching video or chatting while OpenAsk finishes taps on a background screen.",
+          phoneReplyChip: "Every step stays on your phone for review anytime.",
+          altHeroLeft: "Screen recording of OpenAsk finishing a background task and returning the result to chat",
+          altHeroRight: "Screen recording of the Ask this screen floating capsule suggesting a reply",
+          capTabsAria: "Product capabilities",
+          tabApps: "Operate any app",
+          tabWeb: "Browse the web",
+          tabFiles: "Files & compute",
+          tabCalls: "Phone calls",
+          fact1Title: "Keeps your screen free",
+          fact1Desc: "Tasks run on a separate background display without taking over your screen.",
+          fact2Title: "One APK, no root",
+          fact2Desc: "Standalone package ai.openask.app that never overwrites other apps.",
+          fact3Title: "Review every step",
+          fact3Desc: "Inspect every tap, text entry, and web action after a task finishes.",
+          fact4Title: "Ask this screen anytime",
+          fact4Desc: "Tap the floating capsule in any app to ask about what is on your screen.",
+          altCapApps: "Floating capsule launching a background task inside another Android app",
+          altCapWeb: "Built-in browser reading product pages and summarizing them into a table",
+          altCapFiles: "Linux sandbox analyzing an expense CSV and generating a spending chart",
+          altCapCalls: "AI voice call settings and post-call summary screen",
+          engineTitle: "Five execution paths.\nEvery critical step asks first.",
+          engineLead: "One sentence routes to the right on-device runtime with no per-app plugins. Payments, outgoing calls, and irreversible steps pause for your approval by default.",
+          engineCta: "Read privacy boundaries",
+          engineCardAria: "OpenAsk five-path task router and confirmation gate",
+          engineCardTitle: "On-device router",
+          routeSource: "Your request",
+          branch1Name: "Background screen",
+          branch1Desc: "Accessibility reading & isolated app control",
+          branch2Name: "Built-in browser",
+          branch2Desc: "Session-aware web browsing & downloads",
+          branch3Name: "Linux sandbox",
+          branch3Desc: "Python, Node, and shell scripts",
+          branch4Name: "Phone data",
+          branch4Desc: "Calendar, contacts, and local data",
+          branch5Name: "Voice calls",
+          branch5Desc: "Live answering, dialing & summaries",
+          gateTitle: "Confirmation gate · Ask by default:",
+          gateDesc: "Payments, outgoing calls, and irreversible actions pause for confirmation; SMS OTP and clipboard access stay off by default.",
+          stepsTitle: "Start with chat, web, and files.\nPair app control when ready.",
+          stepsLead: "Install one standalone Android APK with no root access required.",
+          step1Title: "Install the APK",
+          step1Desc: "Install ai.openask.app on your Android phone. Android 10+ supports chat, browsing, and file tasks immediately.",
+          step2Title: "Connect your model",
+          step2Desc: "Add your own API key or sign in with a supported provider. Usage is billed directly by your provider.",
+          step3Title: "Enable app control",
+          step3Desc: "Pair wireless debugging once through the setup guide to operate apps (Android 12+, 14+ recommended). Skip if not needed.",
+          privacyTitle: "Know where your data goes.",
+          privacyLead: "OpenAsk runs no servers of its own. Prompts and screen context go only to the model provider you configure, while memories and logs stay local and deletable.",
+          altPrism: "Studio still life of a translucent milky-opal prism casting cobalt caustic light on porcelain",
+          faqAria: "Privacy and compatibility questions",
+          faq1Q: "Does OpenAsk operate its own servers? Where are API keys stored?",
+          faq1A: "OpenAsk has no backend servers. Your messages and screen context go only to the model provider you choose. API keys are encrypted on your device, and memories, chats, and action logs stay local so you can inspect or delete them anytime.",
+          faq2Q: "Which Android versions are supported? Do I need root?",
+          faq2A: "No root is needed. Install the standalone APK (ai.openask.app). Android 10+ runs chat, built-in browsing, and the Linux file sandbox. Background app control requires Android 12+ and works best on Android 14+.",
+          faq3Q: "How are payments, calls, and verification codes protected?",
+          faq3A: "Ask-before-acting is enabled by default: OpenAsk pauses for your confirmation before payments, outgoing calls, or irreversible actions. SMS verification code reading and clipboard access remain off by default, and every step is logged for review.",
+          faq4Q: "Does background app control interrupt what I am doing?",
+          faq4A: "No. Tasks execute on a separate background display so you can keep watching video or replying to messages. Tap the floating capsule anytime to check progress or ask about your current screen.",
+          closingTitle: "Hand your next task\nto OpenAsk on Android.",
+          closingLead: "Android 10+ for chat, web, and files; Android 12+ required for app control (14+ recommended). Standalone package ai.openask.app, no root required.",
+          closingCtaPrimary: "Get APK on GitHub Releases",
+          closingCtaDirect: "Download Android APK",
+          closingCtaSecondary: "View source on GitHub",
+          closingMeta: "Official portal openask.ai · Direct APK link syncs here upon release",
+          closingMetaDirect: "Direct download via openask.ai · Package ai.openask.app",
+          footerTagline: "An on-device AI assistant for Android. Say it once and let the background screen handle it.",
+          footerColProduct: "Product",
+          footerColSafety: "Privacy",
+          footerColLinks: "Project",
+          footerDownload: "Get the APK",
+          footerRepo: "GitHub repository",
+          footerReleases: "GitHub Releases",
+          footerNote: "No proprietary servers · Local encrypted storage · ai.openask.app",
+          caps: {
+            apps: {
+              heading: "Reads screens and taps apps in the background.",
+              desc: "No per-app adapters required. OpenAsk reads the interface on a separate background display and brings the result back to chat.",
+              quote: "“Reorder from the same restaurant on my delivery app”"
+            },
+            web: {
+              heading: "Keeps your sessions and distills the web.",
+              desc: "The built-in browser reads across pages, downloads or uploads files, and returns structured comparisons straight into chat.",
+              quote: "“Compare these two phones in a clean table”"
+            },
+            files: {
+              heading: "Local Linux sandbox for files and charts.",
+              desc: "Runs Python, Node, and shell scripts right on your phone to parse spreadsheets, statements, and documents into charts.",
+              quote: "“Break down last month's spending into a chart”"
+            },
+            calls: {
+              heading: "Answers and dials calls with crisp notes.",
+              desc: "Handles live voice calls according to your instructions and delivers a concise written summary right after hanging up.",
+              quote: "“Call the technician to confirm tomorrow's arrival time”"
+            }
+          }
+        }
+      };
+
+      const state = {
+        lang: document.documentElement.lang === "en" ? "en" : "zh",
+        activeCap: "apps"
+      };
+
+      const capHeading = document.querySelector("[data-cap-heading]");
+      const capDesc = document.querySelector("[data-cap-desc]");
+      const capQuote = document.querySelector("[data-cap-quote]");
+      const capTabs = Array.from(document.querySelectorAll("[data-cap]"));
+      const capPanels = Array.from(document.querySelectorAll("[data-panel]"));
+
+      function applyDownloadLinks() {
+        const hasDirectUrl = typeof OPENASK_APK_URL === "string" && OPENASK_APK_URL.trim().length > 0;
+        const dict = I18N[state.lang];
+        const primaryBtn = document.getElementById("download-primary-btn");
+        const statusNote = document.getElementById("download-status-note");
+
+        document.querySelectorAll("[data-apk-download]").forEach((el) => {
+          if (hasDirectUrl) {
+            el.setAttribute("href", OPENASK_APK_URL.trim());
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener noreferrer");
+          } else if (el !== primaryBtn) {
+            el.setAttribute("href", "#download");
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
+          }
         });
-        panels.forEach((panel) => {
+
+        if (primaryBtn) {
+          primaryBtn.textContent = hasDirectUrl ? dict.closingCtaDirect : dict.closingCtaPrimary;
+          if (!hasDirectUrl) {
+            primaryBtn.setAttribute("href", "https://github.com/tongwei0715/OpenAsk/releases");
+            primaryBtn.setAttribute("target", "_blank");
+            primaryBtn.setAttribute("rel", "noopener noreferrer");
+          }
+        }
+        if (statusNote) {
+          statusNote.textContent = hasDirectUrl ? dict.closingMetaDirect : dict.closingMeta;
+        }
+      }
+
+      function renderCapabilityCopy() {
+        const capData = I18N[state.lang].caps[state.activeCap];
+        if (!capData) return;
+        capHeading.textContent = capData.heading;
+        capDesc.textContent = capData.desc;
+        capQuote.textContent = capData.quote;
+      }
+
+      function setLanguage(lang, persist) {
+        state.lang = lang === "en" ? "en" : "zh";
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+        document.title = dict.pageTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria");
+          if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-alt");
+          if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+        });
+
+        /* Preserve open/close menu button aria-label if mobile drawer is currently open */
+        const drawerOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-label", drawerOpen ? dict.menuCloseAria : dict.menuOpenAria);
+
+        document.querySelectorAll("[data-lang-label]").forEach((span) => {
+          const isMatch = span.getAttribute("data-lang-label") === state.lang;
+          span.setAttribute("data-lang-active", String(isMatch));
+        });
+
+        renderCapabilityCopy();
+        applyDownloadLinks();
+
+        if (persist) {
+          try { localStorage.setItem("openask-lang", state.lang); } catch (e) {}
+        }
+      }
+
+      const langToggle = document.getElementById("lang-toggle");
+      langToggle.addEventListener("click", () => {
+        setLanguage(state.lang === "zh" ? "en" : "zh", true);
+      });
+
+      /* Capability Tabs with full keyboard navigation */
+      function activateCap(key) {
+        state.activeCap = key;
+        capTabs.forEach((btn) => {
+          const active = btn.dataset.cap === key;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+        capPanels.forEach((panel) => {
           const active = panel.dataset.panel === key;
           panel.classList.toggle("is-active", active);
-          panel.hidden = !active;
+          panel.setAttribute("aria-hidden", String(!active));
+          panel.inert = !active;
         });
-      };
-      workItems.forEach((item, index) => {
-        item.addEventListener("click", () => activateWorkItem(item));
-        item.addEventListener("keydown", (event) => {
+        renderCapabilityCopy();
+      }
+
+      capTabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => activateCap(btn.dataset.cap));
+        btn.addEventListener("keydown", (event) => {
           if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
           event.preventDefault();
-          const last = workItems.length - 1;
+          const last = capTabs.length - 1;
           const next = event.key === "Home" ? 0
             : event.key === "End" ? last
-            : (index + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + workItems.length) % workItems.length;
-          workItems[next].focus();
-          activateWorkItem(workItems[next]);
+            : (idx + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + capTabs.length) % capTabs.length;
+          capTabs[next].focus();
+          activateCap(capTabs[next].dataset.cap);
         });
       });
 
-      const revealItems = document.querySelectorAll("[data-reveal]");
-      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
+      /* Accessible Accordion FAQ (smooth grid-row transition, inert when closed) */
+      const faqTriggers = Array.from(document.querySelectorAll(".faq-trigger"));
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const nextOpen = trigger.getAttribute("aria-expanded") !== "true";
+          const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+          trigger.setAttribute("aria-expanded", String(nextOpen));
+          if (panel) {
+            panel.classList.toggle("is-open", nextOpen);
+            panel.setAttribute("aria-hidden", String(!nextOpen));
+            panel.inert = !nextOpen;
+          }
+        });
+      });
+
+      /* Accessible Mobile Drawer (interruptible CSS transition + inert + Escape + resize auto-close) */
+      const menuButton = document.getElementById("menu-button");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const mainRegion = document.getElementById("main");
+      const footerRegion = document.querySelector(".site-footer");
+      const desktopMQ = window.matchMedia("(min-width: 44.01rem)");
+      let lastMenuTrigger = null;
+
+      function setDrawerOpen(open, restoreFocus = true) {
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute("aria-label", open ? I18N[state.lang].menuCloseAria : I18N[state.lang].menuOpenAria);
+        mobileDrawer.classList.toggle("is-open", open);
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        mobileDrawer.inert = !open;
+        if (mainRegion) mainRegion.inert = open;
+        if (footerRegion) footerRegion.inert = open;
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) {
+          lastMenuTrigger = document.activeElement;
+          const firstLink = mobileDrawer.querySelector("a");
+          if (firstLink) firstLink.focus();
+        } else {
+          if (restoreFocus && lastMenuTrigger && typeof lastMenuTrigger.focus === "function") {
+            lastMenuTrigger.focus();
+          }
+          lastMenuTrigger = null;
         }
-      }), { rootMargin: "0px 0px -10% 0px" });
-      revealItems.forEach((item) => observer.observe(item));
+      }
+
+      mobileDrawer.inert = true;
+
+      menuButton.addEventListener("click", () => {
+        setDrawerOpen(menuButton.getAttribute("aria-expanded") !== "true");
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setDrawerOpen(false, false));
+      });
+
+      desktopMQ.addEventListener("change", (event) => {
+        if (event.matches && menuButton.getAttribute("aria-expanded") === "true") {
+          setDrawerOpen(false, false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+          setDrawerOpen(false, true);
+        }
+      });
+
+      /* Header Scroll Chrome + 3-Layer Parallax (disabled under prefers-reduced-motion) */
+      const siteHeader = document.getElementById("site-header");
+      const parallaxNodes = Array.from(document.querySelectorAll("[data-parallax]"));
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let ticking = false;
+
+      function updateScrollEffects() {
+        ticking = false;
+        const y = window.scrollY || 0;
+        siteHeader.classList.toggle("is-scrolled", y > 20);
+        if (reduceMotion.matches) {
+          parallaxNodes.forEach((node) => { node.style.transform = ""; });
+          return;
+        }
+        if (y <= window.innerHeight * 1.35) {
+          parallaxNodes.forEach((node) => {
+            const speed = parseFloat(node.dataset.parallax || "0");
+            const offset = Math.round(y * speed * 10) / 10;
+            node.style.transform = `translate3d(0, ${offset}px, 0)`;
+          });
+        }
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+
+      reduceMotion.addEventListener("change", updateScrollEffects);
+
+      /* Scroll Reveal (zero flash replay: items in view on load appear immediately) */
+      const revealNodes = Array.from(document.querySelectorAll(".reveal"));
+      if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        revealNodes.forEach((n) => n.classList.add("is-in"));
+      } else {
+        const vh = window.innerHeight || 900;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+
+        revealNodes.forEach((node) => {
+          const rect = node.getBoundingClientRect();
+          if (rect.top < vh * 0.96) {
+            node.classList.add("is-in");
+          } else {
+            observer.observe(node);
+          }
+        });
+      }
+
+      /* Initial language & download link sync */
+      setLanguage(state.lang, false);
+      updateScrollEffects();
     </script>
   </body>
 </html>

@@ -1,31 +1,23 @@
-# OpenAsk website
+# OpenAsk Website (`site/`)
 
-This directory is the reviewable website implementation. It uses the current
-OpenAsk brand assets and only copy that can be supported by the repository
-documentation. No release APK is bundled here.
+Production static site for **OpenAsk** (`openask.ai` / `openask.pages.dev`), built with the W33 Porcelain Opal & Frosted Acrylic bilingual (`中文 / EN` + `?lang=en`) 3-layer parallax design system documented in `../DESIGN.md`.
 
-## Preview
+## Structure
+
+- `index.html` — Semantic bilingual single-page landing site (`OPENASK_APK_URL` centralized release hook at top of inline script)
+- `tokens.css`, `base.css`, `styles.css` — W33 porcelain white & International Cobalt (`#1B3FE4`) design tokens, accessible base defaults (`prefers-reduced-motion: reduce`), and responsive layout rules
+- `assets/` — OpenAsk v2 Reciprocal Dialogue Waves SVG/favicon kit, real product WebP recordings, and `assets/art/` 2K cleanplates + true-alpha foreground occlusion layer
+
+## Local Preview
 
 From the repository root:
 
 ```sh
-python3 -m http.server 8765 --directory website
+python3 -m http.server 8765 --directory site
 ```
 
-Open `http://127.0.0.1:8765/`.
+Open `http://127.0.0.1:8765/` (or `http://127.0.0.1:8765/?lang=en` for English).
 
-## Validation
+## Deployment
 
-```sh
-node /Users/stark-tw/.agents/skills/hallmark/scripts/sloplint.mjs website --genre atmospheric --render
-rg -n -i 'm[iı]ka' website
-```
-
-The Hallmark render captures are written to `website/.hallmark/shots/`.
-The local preview is for review only; this task does not deploy the site.
-
-## Download state
-
-The page shows an explicit `下载地址待接入` disabled control. The repository has
-no verified OpenAsk signed APK or release URL, so no download link is presented
-as live.
+Published via Cloudflare Pages (`openask.pages.dev` and custom domain `openask.ai`) with Output directory set to `site`. Direct APK downloads can be switched site-wide by setting `OPENASK_APK_URL` in `site/index.html`; until a direct `.apk` URL is configured, the `#download` card directs users to GitHub Releases (`https://github.com/tongwei0715/OpenAsk/releases`).

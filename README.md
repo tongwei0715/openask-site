@@ -1,34 +1,28 @@
 # OpenAsk 官网
 
-本仓库是 OpenAsk 独立官网源码。当前发布内容位于 `site/`，由已完成的
-OpenAsk 响应式官网设计迁移而来，来源提交为
-`3942be24496bdbdd1f1616d0a4b9f1d709b81a00`。
+本仓库是 OpenAsk（`openask.ai`）官方静态网站源码，生产发布目录为 `site/`，视觉与交互规范沉淀于根目录 `DESIGN.md`（W33 瓷白蛋白石与磨砂亚克力光学焦散体系，中英双语一键切换）。
 
-## 发布
+## 部署与线上地址
 
-- Cloudflare Pages 项目：`openask`
-- 正式地址：https://openask.pages.dev/
-- GitHub Pages：https://tongwei0715.github.io/openask-site/
-- Cloudflare 手工发布目录：`site/`
-- GitHub Actions 在 `main` 推送后自动发布 `site/` 到 GitHub Pages。
+- **官方域名**：https://openask.ai/
+- **Cloudflare Pages 默认域**：https://openask.pages.dev/
+- **Cloudflare Pages 配置**：Root directory 留空，Build command 留空，Output directory = `site`，生产分支 = `main`。
+- 推送 `main` 分支后由 Cloudflare Pages 自动构建并发布 `site/` 目录（如需手工触发，可运行 `npx wrangler pages deploy site --project-name openask --branch main`）。
+- 切勿将 Cloudflare API Token、GitHub Token、签名密钥或 `.env` 文件提交到仓库。
 
-Cloudflare Pages 项目的构建配置已改为 `site/`，但当前 Git 源连接因 Cloudflare
-Pages Git installation 内部错误暂时无法切到本仓库；在重新安装/授权 Cloudflare
-GitHub 集成前，本仓库的 GitHub Pages 工作流不会自动刷新 `openask.pages.dev`。
-更新 Cloudflare 正式站时，请使用仓库约定的 Wrangler 命令发布 `site/`：
+## 仓库目录
 
-```sh
-npx wrangler pages deploy site --project-name openask --branch main
-```
+- `site/index.html` — OpenAsk 中英双语响应式官网（支持 `?lang=en` 与右上角 `中文 / EN` 切换）
+- `site/tokens.css`、`site/base.css`、`site/styles.css` — W33 设计令牌、无障碍重置与三层视差样式表
+- `site/assets/` — 双声共鸣波 v2 品牌标识、Favicon 套件、真实手机录屏与 `site/assets/art/` 2K 净板/真透明前景层
+- `DESIGN.md` — OpenAsk W33 视觉、色彩、字体、三层视差与无障碍设计规范
+- `legacy/` — 历史版本归档，不作为线上入口发布
 
-不要把 Cloudflare API Token、GitHub Token、签名密钥或 `.env` 文件提交到仓库。
+## 下载配置
 
-## 站点内容
-
-- `site/index.html` — OpenAsk 中文响应式官网
-- `site/base.css`、`site/tokens.css`、`site/styles.css` — 样式与设计令牌
-- `site/assets/` — OpenAsk 标识、产品录屏与图标资产
-- `legacy/` — 上一版中英双语官网及生成脚本，保留用于历史追溯，不再作为入口发布
+- 顶栏与首屏主按钮平滑锚点定位至 `#download` 下载专区；
+- `#download` 暮色收尾卡提供项目仓库 Releases 入口（`https://github.com/tongwei0715/OpenAsk/releases`），并说明安卓版本要求（Android 10+ 支持聊天/上网/文件，操作手机 App 需 Android 12+、推荐 14+，独立包名 `ai.openask.app`，免 Root）；
+- 正式 `.apk` 直链上线后，只需更新 `site/index.html` 脚本顶部的 `const OPENASK_APK_URL = "";` 一行常量即可全站自动切换为直链下载。
 
 ## 本地预览
 
@@ -36,14 +30,4 @@ npx wrangler pages deploy site --project-name openask --branch main
 python3 -m http.server 8765 --directory site
 ```
 
-然后访问 `http://127.0.0.1:8765/`。
-
-## 验收检查
-
-```sh
-node /Users/stark-tw/.agents/skills/hallmark/scripts/sloplint.mjs site --genre atmospheric --render
-rg -n -i 'm[iı]ka' site
-```
-
-当前官网没有已验证的 OpenAsk 签名 APK 或正式下载 URL，因此下载入口保留为
-“下载地址待接入”。
+访问 `http://127.0.0.1:8765/`（英文版可访问 `http://127.0.0.1:8765/?lang=en`）。

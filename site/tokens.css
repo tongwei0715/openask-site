@@ -1,23 +1,135 @@
+/* ==========================================================================
+   W33 Optical Design Tokens — OpenAsk (openask.ai)
+   Medium: Porcelain Milky Opal & Frosted Acrylic Optical Caustics
+   Palette: Porcelain White (#F3F6FB / #FAFAFA / #FFFFFF)
+            International Cobalt (#1B3FE4 / #2454D8 / #5B82FF)
+            Deep Midnight Ink (#0F1424)
+   ========================================================================== */
+
 :root {
-  color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(12.5% 0.027 290); --color-paper-2: oklch(16% 0.03 290); --color-paper-3: oklch(20% 0.032 290);
-  --color-ink: oklch(96% 0.01 300); --color-ink-2: oklch(85% 0.017 298); --color-muted: oklch(69% 0.026 295);
-  --color-rule: oklch(27% 0.034 290); --color-rule-2: oklch(36% 0.04 292); --rule-blueprint: oklch(96% 0.01 300 / 0.05);
-  --color-accent: oklch(80% 0.15 62); --color-accent-2: oklch(72% 0.15 12); --color-accent-ink: oklch(14% 0.028 290);
-  --color-live: oklch(80% 0.13 155); --color-focus: oklch(80% 0.15 62);
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-body);
-  --radius-card: 10px; --radius-pill: 999px; --rule-hair: 1px;
-  --shadow-card: 0 28px 64px -30px oklch(4% 0.02 290 / 0.8);
-  --tracking-display: -0.015em; --display-weight: 400;
+  color-scheme: light;
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 128px;
+
+  /* Fluid typography scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-display: clamp(2.35rem, 3.8vw + 0.85rem, 3.75rem);
+  --text-section: clamp(1.85rem, 2.3vw + 0.8rem, 2.75rem);
+  --text-title: clamp(1.125rem, 0.55vw + 0.92rem, 1.35rem);
+  --text-lead: clamp(1.03125rem, 0.35vw + 0.92rem, 1.1875rem);
+
+  /* Editorial serif for H1/H2 + clean geometric sans for UI & body */
+  --font-display: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-body: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Gallery exponential deceleration curves */
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-gallery: 480ms;
+  --dur-slow: 680ms;
+
+  /* Layout geometry */
+  --container: 1200px;
+  --container-wide: 1280px;
+  --gutter: 56px;
+  --nav-height: 68px;
+  --section-gap-s: 88px;
+  --section-gap: 112px;
+  --section-gap-l: 136px;
+
+  /* Explicit 3-plane parallax layer stack */
+  --z-art-bg: 0;
+  --z-base: 1;
+  --z-stage: 2;
+  --z-art-fg: 3;
+  --z-nav: 300;
+  --z-modal: 500;
+
+  /* W33 Light Porcelain Gallery Surfaces */
+  --color-porcelain: #F3F6FB;
+  --color-paper: #FFFFFF;
+  --color-paper-soft: #FAFAFA;
+  --color-opal: #EDF2FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F1424;
+  --color-ink-2: #333C52;
+  --color-muted: #5A647B;
+  --color-rule: rgba(15, 20, 36, 0.11);
+  --color-rule-strong: rgba(15, 20, 36, 0.24);
+
+  /* Single Surgical Accent: International Cobalt (#1B3FE4) */
+  --color-accent: #1B3FE4;
+  --color-accent-hover: #2454D8;
+  --color-accent-text: #1635C7;
+  --color-accent-dark: #5B82FF;
+  --color-accent-soft: rgba(27, 63, 228, 0.08);
+  --color-accent-ink: #FFFFFF;
+  --color-focus: #1B3FE4;
+
+  /* Nocturnal M13 & C1 Dark Optical Plane */
+  --color-nocturne: #0F1424;
+  --color-nocturne-2: #161E36;
+  --color-nocturne-glass: rgba(18, 26, 48, 0.72);
+  --color-nocturne-ink: #F5F7FC;
+  --color-nocturne-ink-2: #CED8EC;
+  --color-nocturne-muted: #98A6C4;
+  --color-nocturne-rule: rgba(245, 247, 252, 0.14);
+
+  /* Chrome & Shadows (zero heavy black strokes) */
+  --color-nav-bg: rgba(247, 249, 252, 0.84);
+  --color-device-bezel: #151A28;
+  --color-device-ring: rgba(15, 20, 36, 0.14);
+  --shadow-device:
+    0 28px 60px -22px rgba(15, 20, 36, 0.24),
+    0 6px 18px -6px rgba(27, 63, 228, 0.10);
+  --shadow-card:
+    0 1px 2px rgba(15, 20, 36, 0.05),
+    0 20px 44px -26px rgba(15, 20, 36, 0.14);
+  --shadow-btn-primary:
+    0 1px 2px rgba(15, 20, 36, 0.14),
+    0 12px 26px -12px rgba(27, 63, 228, 0.48);
+
+  /* Unified Chrome Radii */
+  --radius-sm: 10px;
+  --radius-card: 16px;
+  --radius-art: 18px;
+  --radius-device: 34px;
+  --radius-pill: 999px;
+}
+
+@media (max-width: 64rem) {
+  :root {
+    --gutter: 32px;
+    --section-gap-s: 72px;
+    --section-gap: 88px;
+    --section-gap-l: 104px;
+  }
+}
+
+@media (max-width: 44rem) {
+  :root {
+    --gutter: 20px;
+    --nav-height: 62px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 84px;
+  }
 }

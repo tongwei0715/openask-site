@@ -1,14 +1,14 @@
 {
   "version": "0.1.67-oa.1",
   "tag": "v0.1.67-oa.1",
-  "publishedAt": "2026-12-18T00:00:00Z",
-  "notes": "### 中文\n- 后台虚拟屏与「问这一屏」悬浮胶囊（同步 v0.1.67 底座）：在独立后台屏完成第三方 App 操作不占主屏，任意应用内点一下悬浮胶囊即可针对当前画面提问并获得建议。\n- 五路端侧执行与默认安全门禁：一句话分流后台屏、内置浏览器、Linux 沙箱（64 位 arm64-v8a）、手机数据与语音电话；付款与外呼默认暂停确认，短信验证码、剪贴板读取与通话摘要默认关闭按需开启。\n- 离线神经语音、进化中心与 15 语界面：内置 Sherpa-ONNX 离线音色与本地任务进化中心，启用独立包名 ai.openask.app 与统一签名证书，后续覆盖升级保留本地记忆与配置。\n- 国内外三通道分发与版本公告同步：客户端预设置顶 EdgeOne 国内加速镜像，官网 openask.ai 启用国内外三通道直链架构并自动同步双语版本公告。\n\n### English\n- Isolated background screen & Ask this screen capsule (synced with v0.1.67): Operates Android apps on a dedicated virtual display without interrupting your main screen, with a floating capsule to ask about what is on screen.\n- Five-path on-device router & default-off sensitive gates: Routes tasks across background screen, built-in browser, Linux sandbox (64-bit arm64-v8a), phone data, and voice calls; payments and dialing ask first, while SMS OTP, clipboard access, and post-call summaries stay off until opted in.\n- Offline neural voice, Evolution Center & 15-locale UI: Ships Sherpa-ONNX offline TTS packs and on-device workflow evolution under standalone package ai.openask.app with unified signing for seamless in-place upgrades.\n- Three-channel mirror delivery & live release feed: Places EdgeOne first in client update mirrors and pairs openask.ai with automated JSON sync for domestic/global downloads and bilingual release notes.",
+  "publishedAt": "2026-12-19T00:00:00Z",
+  "notes": "### 中文\n- 后台虚拟屏与「问这一屏」悬浮胶囊（同步 v0.1.67 底座）：在独立后台屏完成第三方 App 操作不占主屏，任意应用内点一下悬浮胶囊即可针对当前画面提问并获得建议。\n- 五路端侧执行与默认安全门禁：一句话分流后台屏、内置浏览器、Linux 沙箱（64 位 arm64-v8a）、手机数据与语音电话；付款与外呼默认暂停确认，短信验证码、剪贴板读取与通话摘要默认关闭按需开启。\n- 离线神经语音、进化中心与 15 语界面：内置 Sherpa-ONNX 离线音色与本地任务进化中心，启用独立包名 ai.openask.app 与统一签名证书，后续覆盖升级保留本地记忆与配置。\n- 国内外三通道分发与版本公告同步：客户端预设置顶 EdgeOne 国内加速镜像，官网 openask.ai 启用国内外三通道直链架构并自动同步双语版本公告。\n\n### English\n- Isolated background screen & Ask this screen capsule (synced with v0.1.67): Operates Android apps on a dedicated virtual display without interrupting your main screen, with a floating capsule to ask about what is on screen.\n- Five-path on-device router & default-off sensitive gates: Routes tasks across background screen, built-in browser, Linux sandbox (64-bit arm64-v8a), phone data, and voice calls; payments and dialing ask first, while SMS OTP, clipboard access, and post-call summaries stay off until opted in.\n- Offline neural voice, Evolution Center & 15-locale UI: Ships Sherpa-ONNX offline TTS packs and on-device workflow evolution under standalone package ai.openask.app with unified signing for seamless in-place upgrades.\n- Three-channel mirror delivery & live release feed: Places EdgeOne first in client update mirrors and pairs openask.ai with automated JSON sync for domestic/global downloads and bilingual release notes.\n\n### 安装包校验 / Checksums\n- Package: `ai.openask.app` (`versionCode = 72`, `minSdk = 29` / Android 10+)\n- Signing Cert SHA-256: `11179c2388da43651208d883d56d51e0aa6ea47cda4ea54da03e7ec5823ee1f3`\n- `OpenAsk-v0.1.67-oa.1-arm64.apk`（推荐 arm64-v8a，151.2 MB / `158568610` bytes）：SHA-256 `b0dc8d902919e2341848087b1742ef203511ac7f7b93c4249fdb0115cfbe138f`\n- `OpenAsk-v0.1.67-oa.1.apk`（通用版 Universal，163.2 MB / `171168429` bytes）：SHA-256 `25b79498a6d6533246bc51dba8f7e12b3354d95be50607c28c5bb7e1fc9b0a00`\n- Note: 首次由旧版 `debug` 测试包升级为正式签名版需先卸载旧包；后续所有正式版共用统一签名证书，可直接覆盖安装并保留本地记忆与配置。",
   "assets": {
     "arm64": {
-      "name": "",
-      "size": 0,
-      "sha256": "",
-      "url": ""
+      "name": "OpenAsk-v0.1.67-oa.1-arm64.apk",
+      "size": 158568610,
+      "sha256": "b0dc8d902919e2341848087b1742ef203511ac7f7b93c4249fdb0115cfbe138f",
+      "url": "https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk"
     }
   }
 }

@@ -5,10 +5,10 @@
   "latest": {
     "version": "0.1.67-oa.1",
     "tag": "v0.1.67-oa.1",
-    "date": "2026-12-18",
-    "size": "",
-    "sha256": "",
-    "apkUrl": "",
+    "date": "2026-12-19",
+    "size": "151.2 MB",
+    "sha256": "b0dc8d902919e2341848087b1742ef203511ac7f7b93c4249fdb0115cfbe138f",
+    "apkUrl": "https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk",
     "channels": {
       "cnPrimary": "",
       "cnBackup": "",

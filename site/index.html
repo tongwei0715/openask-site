@@ -12,7 +12,8 @@
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261218b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap"></noscript>
     <link rel="stylesheet" href="./tokens.css?v=20261218b">
     <link rel="stylesheet" href="./base.css?v=20261218b">
     <link rel="stylesheet" href="./styles.css?v=20261218b">
@@ -58,7 +59,7 @@
             <span class="lang-sep" aria-hidden="true">/</span>
             <span data-lang-label="en" data-lang-active="false">EN</span>
           </button>
-          <a class="btn btn-primary btn-sm" href="#download" data-apk-download data-i18n="navDownload">获取客户端</a>
+          <a class="btn btn-primary btn-sm" href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-apk-download data-i18n="navDownload">获取客户端</a>
           <button class="menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="打开菜单" data-i18n-aria="menuOpenAria">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
@@ -73,7 +74,7 @@
       <a href="#privacy" data-i18n="navPrivacy">隐私与安全</a>
       <a href="#changelog" data-i18n="navChangelog">版本公告</a>
       <div class="mobile-drawer-actions">
-        <a class="btn btn-primary" href="#download" data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
+        <a class="btn btn-primary" href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
       </div>
     </div>
 
@@ -95,7 +96,7 @@
 把事办完。</h1>
             <p class="lead hero-lead" data-i18n="heroLead">住在你手机里的端侧 AI 助手。在后台屏替你操作 App、上网查资料、处理文件与接打电话，你的手机照常用。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#download" data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
+              <a class="btn btn-primary" href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-apk-download data-i18n="heroCtaPrimary">获取 Android 安装包</a>
               <a class="btn btn-quiet" href="#capabilities" data-i18n="heroCtaSecondary">看看它能做什么</a>
             </div>
           </div>
@@ -397,9 +398,9 @@
               <div class="release-meta-left">
                 <span class="release-version-badge tabular" id="changelog-latest-version">v0.1.67-oa.1</span>
                 <span class="release-latest-pill" data-i18n="changelogLatestPill">最新一期</span>
-                <time class="release-date tabular" id="changelog-latest-date" datetime="2026-12-18">2026-12-18</time>
+                <time class="release-date tabular" id="changelog-latest-date" datetime="2026-12-19">2026-12-19</time>
               </div>
-              <span class="release-status-badge tabular" id="changelog-latest-status" data-ready="false">首发打包中</span>
+              <span class="release-status-badge tabular" id="changelog-latest-status" data-ready="true">151.2 MB · 可直链下载</span>
             </div>
 
             <ul class="release-highlights" id="changelog-highlights-list">
@@ -453,20 +454,20 @@
             <div class="closing-scrim" aria-hidden="true"></div>
 
             <div class="closing-content">
-              <p class="closing-status-pill tabular" id="download-status-pill" data-ready="false" data-i18n="dlStatusPending">首发签名安装包准备中 · 上传后自动开启直下</p>
+              <p class="closing-status-pill tabular" id="download-status-pill" data-ready="true" data-i18n="dlStatusPending">v0.1.67-oa.1 正式版已就绪 · 三通道支持一键直下 · 151.2 MB</p>
               <h2 id="download-title" data-i18n="closingTitle">把一句话，
 交给手机里的 OpenAsk。</h2>
-              <p class="lead" id="download-lead" data-i18n="closingLeadPending">选择适合当前网络的下载通道获取 Android 安装包。发版资产同步后，三条通道将自动切换为一键直链下载。</p>
+              <p class="lead" id="download-lead" data-i18n="closingLeadPending">选择适合当前网络的下载通道，一键获取最新 Android 安装包。</p>
 
               <div class="closing-channels" role="group" aria-label="Android 安装包三通道下载" data-i18n-aria="dlChannelsAria">
-                <a class="btn btn-light" id="dl-cn-primary" href="#changelog" aria-describedby="download-status-pill">
+                <a class="btn btn-light" id="dl-cn-primary" href="https://edgeone.gh-proxy.org/https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-channel-state="active" aria-describedby="download-status-pill">
                   <span data-i18n="dlCnPrimary">国内极速下载</span>
-                  <span class="dl-btn-tag tabular" id="dl-primary-meta">v0.1.67-oa.1</span>
+                  <span class="dl-btn-tag tabular" id="dl-primary-meta">v0.1.67-oa.1 · 151.2 MB</span>
                 </a>
-                <a class="btn btn-ghost-dark" id="dl-cn-backup" href="#changelog" aria-describedby="download-status-pill">
+                <a class="btn btn-ghost-dark" id="dl-cn-backup" href="https://gh-proxy.com/https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-channel-state="active" aria-describedby="download-status-pill">
                   <span data-i18n="dlCnBackup">国内备用镜像</span>
                 </a>
-                <a class="btn btn-ghost-dark" id="dl-global" href="https://github.com/tongwei0715/OpenAsk/releases" target="_blank" rel="noopener noreferrer">
+                <a class="btn btn-ghost-dark" id="dl-global" href="https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk" download data-channel-state="active">
                   <span data-i18n="dlGlobal">海外 · GitHub 官方源</span>
                 </a>
               </div>
@@ -477,7 +478,7 @@
                   <span data-i18n="closingReqNote">系统要求：Android 10+ · 64 位 arm64-v8a（后台屏操作 App 需 Android 12+，推荐 14+）· ai.openask.app</span>
                   <a class="nowrap" href="https://github.com/tongwei0715/OpenAsk" target="_blank" rel="noopener noreferrer" data-i18n="closingCtaSecondary">查看项目仓库</a>
                 </div>
-                <p class="closing-sha256 tabular" id="download-sha256" hidden></p>
+                <p class="closing-sha256 tabular" id="download-sha256">SHA-256: b0dc8d902919e2341848087b1742ef203511ac7f7b93c4249fdb0115cfbe138f</p>
               </div>
             </div>
           </div>
@@ -556,10 +557,10 @@
         "latest": {
           "version": "0.1.67-oa.1",
           "tag": "v0.1.67-oa.1",
-          "date": "2026-12-18",
-          "size": "",
-          "sha256": "",
-          "apkUrl": "",
+          "date": "2026-12-19",
+          "size": "151.2 MB",
+          "sha256": "b0dc8d902919e2341848087b1742ef203511ac7f7b93c4249fdb0115cfbe138f",
+          "apkUrl": "https://github.com/tongwei0715/OpenAsk/releases/download/v0.1.67-oa.1/OpenAsk-v0.1.67-oa.1-arm64.apk",
           "channels": {
             "cnPrimary": "",
             "cnBackup": "",
@@ -1200,11 +1201,13 @@
         if (btnCnPrimary) {
           if (channels.hasDirect && channels.cnPrimary) {
             btnCnPrimary.setAttribute("href", channels.cnPrimary);
-            btnCnPrimary.setAttribute("target", "_blank");
-            btnCnPrimary.setAttribute("rel", "noopener noreferrer");
+            btnCnPrimary.setAttribute("download", "");
+            btnCnPrimary.removeAttribute("target");
+            btnCnPrimary.removeAttribute("rel");
             btnCnPrimary.setAttribute("data-channel-state", "active");
           } else {
             btnCnPrimary.setAttribute("href", "#changelog");
+            btnCnPrimary.removeAttribute("download");
             btnCnPrimary.removeAttribute("target");
             btnCnPrimary.removeAttribute("rel");
             btnCnPrimary.setAttribute("data-channel-state", "pending");
@@ -1214,11 +1217,13 @@
         if (btnCnBackup) {
           if (channels.hasDirect && channels.cnBackup) {
             btnCnBackup.setAttribute("href", channels.cnBackup);
-            btnCnBackup.setAttribute("target", "_blank");
-            btnCnBackup.setAttribute("rel", "noopener noreferrer");
+            btnCnBackup.setAttribute("download", "");
+            btnCnBackup.removeAttribute("target");
+            btnCnBackup.removeAttribute("rel");
             btnCnBackup.setAttribute("data-channel-state", "active");
           } else {
             btnCnBackup.setAttribute("href", "#changelog");
+            btnCnBackup.removeAttribute("download");
             btnCnBackup.removeAttribute("target");
             btnCnBackup.removeAttribute("rel");
             btnCnBackup.setAttribute("data-channel-state", "pending");
@@ -1226,11 +1231,19 @@
         }
 
         if (btnGlobal) {
-          const targetGlobal = (channels.hasDirect && channels.global) ? channels.global : channels.releasesPageUrl;
+          const directGlobal = Boolean(channels.hasDirect && channels.global);
+          const targetGlobal = directGlobal ? channels.global : channels.releasesPageUrl;
           btnGlobal.setAttribute("href", targetGlobal);
-          btnGlobal.setAttribute("target", "_blank");
-          btnGlobal.setAttribute("rel", "noopener noreferrer");
-          btnGlobal.setAttribute("data-channel-state", channels.hasDirect && channels.global ? "active" : "releases");
+          if (directGlobal) {
+            btnGlobal.setAttribute("download", "");
+            btnGlobal.removeAttribute("target");
+            btnGlobal.removeAttribute("rel");
+          } else {
+            btnGlobal.removeAttribute("download");
+            btnGlobal.setAttribute("target", "_blank");
+            btnGlobal.setAttribute("rel", "noopener noreferrer");
+          }
+          btnGlobal.setAttribute("data-channel-state", directGlobal ? "active" : "releases");
         }
 
         if (shaNode) {
@@ -1251,10 +1264,12 @@
         document.querySelectorAll("[data-apk-download]").forEach((el) => {
           if (channels.hasDirect && preferredHeroUrl) {
             el.setAttribute("href", preferredHeroUrl);
-            el.setAttribute("target", "_blank");
-            el.setAttribute("rel", "noopener noreferrer");
+            el.setAttribute("download", "");
+            el.removeAttribute("target");
+            el.removeAttribute("rel");
           } else {
             el.setAttribute("href", "#download");
+            el.removeAttribute("download");
             el.removeAttribute("target");
             el.removeAttribute("rel");
           }

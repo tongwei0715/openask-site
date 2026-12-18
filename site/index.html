@@ -6,17 +6,17 @@
     <title>OpenAsk — 住在你手机里的端侧 AI 助手</title>
     <meta name="description" content="OpenAsk 是住在你手机里的端侧 AI 助手：说一句，在后台屏替你操作 App、上网查资料、沙箱处理文件与接打电话，你的手机照常用。">
     <meta name="theme-color" content="#F3F6FB">
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261218b">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261218b">
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=20261218b">
-    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261218b">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=20261219a">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=20261219a">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png?v=20261219a">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261219a">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+SC:wght@500;600&display=swap"></noscript>
-    <link rel="stylesheet" href="./tokens.css?v=20261218b">
-    <link rel="stylesheet" href="./base.css?v=20261218b">
-    <link rel="stylesheet" href="./styles.css?v=20261218b">
+    <link rel="stylesheet" href="./tokens.css?v=20261219a">
+    <link rel="stylesheet" href="./base.css?v=20261219a">
+    <link rel="stylesheet" href="./styles.css?v=20261219a">
     <script>
       document.documentElement.classList.add("js");
       (function () {
@@ -82,7 +82,7 @@
       <!-- M1: H5 Hero — Porcelain Opal 3-Layer Parallax + Twin-Phone Stage -->
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-bg-layer" data-parallax="-0.08" aria-hidden="true">
-          <img src="./assets/art/hero-w33-bg.webp?v=20261218b" alt="" fetchpriority="high">
+          <img src="./assets/art/hero-w33-bg.webp?v=20261219a" alt="" fetchpriority="high">
         </div>
 
         <div class="container hero-inner">
@@ -102,43 +102,11 @@
           </div>
 
           <div class="hero-stage" aria-label="OpenAsk 双机真实运行预览" data-i18n-aria="heroStageAria">
-            <!-- Left Device: Real OpenAsk stage wrapping 16:9 product-hero.webp -->
+            <!-- Left Device: Real full-bleed portrait product-hero.webp -->
             <div class="phone-frame">
               <span class="phone-camera" aria-hidden="true"></span>
-              <div class="phone-screen phone-screen-app">
-                <div class="app-topbar">
-                  <span class="app-topbar-brand">
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <g fill="none" stroke="#1B3FE4" stroke-width="9" stroke-linecap="round">
-                        <path d="M 15.44 46.54 A 38.02 38.02 0 0 1 53.46 84.56"/>
-                        <path d="M 15.44 63.44 A 21.12 21.12 0 0 1 36.56 84.56"/>
-                        <path d="M 84.56 53.46 A 38.02 38.02 0 0 1 46.54 15.44"/>
-                        <path d="M 84.56 36.56 A 21.12 21.12 0 0 1 63.44 15.44"/>
-                      </g>
-                    </svg>
-                    <span>OpenAsk</span>
-                  </span>
-                  <span class="app-topbar-badge" data-i18n="phoneBadge">后台屏运行中</span>
-                </div>
-
-                <div class="app-stage-media">
-                  <img src="./assets/product-hero.webp?v=20261218b" alt="OpenAsk 后台任务完成并带回对话的实机录屏" data-i18n-alt="altHeroLeft" fetchpriority="high">
-                </div>
-
-                <div class="app-task-list">
-                  <div class="app-task-card">
-                    <div class="app-task-head">
-                      <span class="app-task-title" data-i18n="phoneTaskTitle">独立后台屏</span>
-                      <span class="app-task-state" data-i18n="phoneTaskState">不占主屏</span>
-                    </div>
-                    <p class="app-task-desc" data-i18n="phoneTaskDesc">你在前台看视频或回消息，助手在另一块屏完成点击与整理。</p>
-                    <div class="app-progress-track" aria-hidden="true">
-                      <div class="app-progress-fill"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="app-reply-chip" data-i18n="phoneReplyChip">每一步操作记录留在手机本机，随时可回看。</div>
+              <div class="phone-screen phone-screen-full">
+                <img src="./assets/product-hero.webp?v=20261219a" alt="OpenAsk 主对话工作台实机界面，展示品牌标识、常用示例指令卡片与底部语音文字输入栏" data-i18n-alt="altHeroLeft" fetchpriority="high">
               </div>
             </div>
 
@@ -146,7 +114,7 @@
             <div class="phone-frame">
               <span class="phone-camera" aria-hidden="true"></span>
               <div class="phone-screen phone-screen-full">
-                <img src="./assets/product-capsule-reply.webp?v=20261218b" alt="悬浮胶囊「问这一屏」给出回复建议的实机录屏" data-i18n-alt="altHeroRight" fetchpriority="high">
+                <img src="./assets/product-capsule-reply.webp?v=20261219a" alt="OpenAsk 侧边功能抽屉实机界面，展示新对话、浏览器、常用任务、定时任务、文件与 AI 电话等全部模块" data-i18n-alt="altHeroRight" fetchpriority="high">
               </div>
             </div>
           </div>
@@ -154,7 +122,7 @@
 
         <!-- Layer 3: True-Alpha Frosted Milky-Opal Foreground Occlusion -->
         <div class="hero-fg-layer" data-parallax="0.16" aria-hidden="true">
-          <img src="./assets/art/hero-w33-fg.webp?v=20261218b" alt="">
+          <img src="./assets/art/hero-w33-fg.webp?v=20261219a" alt="">
         </div>
       </section>
 
@@ -201,20 +169,20 @@
             </div>
 
             <div class="cap-stage reveal">
-              <img class="cap-stage-bg" src="./assets/art/art-m2-opal.webp?v=20261218b" alt="">
+              <img class="cap-stage-bg" src="./assets/art/art-m2-opal.webp?v=20261219a" alt="">
               <div class="cap-stage-device">
                 <div class="cap-stage-screen">
                   <div class="cap-panel is-active" role="tabpanel" aria-labelledby="tab-apps" id="panel-apps" data-panel="apps" aria-hidden="false">
-                    <img src="./assets/product-capsule.webp?v=20261218b" alt="悬浮胶囊调出后台任务操作第三方 App" data-i18n-alt="altCapApps" loading="lazy">
+                    <img src="./assets/product-capsule.webp?v=20261219a" alt="OpenAsk 手机操作设置实机界面，展示无线调试连接、应用访问控制、操作节奏与锁屏隐藏虚拟屏开关" data-i18n-alt="altCapApps" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-web" id="panel-web" data-panel="web" aria-hidden="true" inert>
-                    <img src="./assets/product-web.webp?v=20261218b" alt="内置浏览器读取多页信息并整理成对比表格" data-i18n-alt="altCapWeb" loading="lazy">
+                    <img src="./assets/product-web.webp?v=20261219a" alt="OpenAsk 内置浏览器实机界面，展示旗舰手机对比检索结果与底部「问问 OpenAsk」网页交互栏" data-i18n-alt="altCapWeb" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-files" id="panel-files" data-panel="files" aria-hidden="true" inert>
-                    <img src="./assets/product-files.webp?v=20261218b" alt="Linux 沙箱分析账单文件并生成支出图表" data-i18n-alt="altCapFiles" loading="lazy">
+                    <img src="./assets/product-files.webp?v=20261219a" alt="OpenAsk 本机 Linux 运行环境实机界面，展示脚本联网开关、234.3 MB 端侧沙箱空间与技能管理" data-i18n-alt="altCapFiles" loading="lazy">
                   </div>
                   <div class="cap-panel" role="tabpanel" aria-labelledby="tab-calls" id="panel-calls" data-panel="calls" aria-hidden="true" inert>
-                    <img src="./assets/product-calls.webp?v=20261218b" alt="AI 接打电话设置与按需开启通话摘要" data-i18n-alt="altCapCalls" loading="lazy">
+                    <img src="./assets/product-calls.webp?v=20261219a" alt="OpenAsk AI 电话实机界面，展示接听、拨打与记录标签、自动接听规则、定制开场白与默认不录音隐私说明" data-i18n-alt="altCapCalls" loading="lazy">
                   </div>
                 </div>
               </div>
@@ -225,7 +193,7 @@
 
       <!-- M3: M13 Full-Bleed 100vw Nocturnal Statement & 5-Path Engine Band -->
       <section class="section-engine" id="engine" aria-labelledby="engine-title">
-        <img class="engine-bg" src="./assets/art/m3-engine-bg.webp?v=20261218b" alt="">
+        <img class="engine-bg" src="./assets/art/m3-engine-bg.webp?v=20261219a" alt="">
         <div class="engine-scrim" aria-hidden="true"></div>
 
         <div class="container">
@@ -328,7 +296,7 @@
               <h2 id="privacy-title" data-i18n="privacyTitle">知道你的数据去了哪里。</h2>
               <p class="lead" data-i18n="privacyLead">OpenAsk 没有自有服务器。你的话和屏幕内容只发给你配置的模型服务商，记忆与记录全部存在本机且随时可删。</p>
               <div class="faq-prism-card">
-                <img src="./assets/art/art-m4-prism.webp?v=20261218b" alt="瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物" data-i18n-alt="altPrism">
+                <img src="./assets/art/art-m4-prism.webp?v=20261219a" alt="瓷白台面上折射钴蓝焦散光影的乳白蛋白石方碑静物" data-i18n-alt="altPrism">
               </div>
             </div>
 
@@ -450,7 +418,7 @@
       <section class="section-closing" id="download" aria-labelledby="download-title">
         <div class="container">
           <div class="closing-card reveal">
-            <img class="closing-bg" src="./assets/art/m5-closing-bg.webp?v=20261218b" alt="">
+            <img class="closing-bg" src="./assets/art/m5-closing-bg.webp?v=20261219a" alt="">
             <div class="closing-scrim" aria-hidden="true"></div>
 
             <div class="closing-content">
@@ -640,13 +608,8 @@
           heroCtaPrimary: "获取 Android 安装包",
           heroCtaSecondary: "看看它能做什么",
           heroStageAria: "OpenAsk 双机真实运行预览",
-          phoneBadge: "后台屏运行中",
-          phoneTaskTitle: "独立后台屏",
-          phoneTaskState: "不占主屏",
-          phoneTaskDesc: "你在前台看视频或回消息，助手在另一块屏完成点击与整理。",
-          phoneReplyChip: "每一步操作记录留在手机本机，随时可回看。",
-          altHeroLeft: "OpenAsk 后台任务完成并带回对话的实机录屏",
-          altHeroRight: "悬浮胶囊「问这一屏」给出回复建议的实机录屏",
+          altHeroLeft: "OpenAsk 主对话工作台实机界面，展示品牌标识、常用示例指令卡片与底部语音文字输入栏",
+          altHeroRight: "OpenAsk 侧边功能抽屉实机界面，展示新对话、浏览器、常用任务、定时任务、文件与 AI 电话等全部模块",
           capTabsAria: "核心能力切换",
           tabApps: "操作任何 App",
           tabWeb: "上网查资料",
@@ -660,10 +623,10 @@
           fact3Desc: "每一步点击、输入与网页步骤都可随时回溯核对。",
           fact4Title: "随时「问这一屏」",
           fact4Desc: "在任意应用点一下悬浮胶囊，把眼前画面发给助手。",
-          altCapApps: "悬浮胶囊调出后台任务操作第三方 App",
-          altCapWeb: "内置浏览器读取多页信息并整理成对比表格",
-          altCapFiles: "Linux 沙箱分析账单文件并生成支出图表",
-          altCapCalls: "AI 接打电话设置与按需开启通话摘要",
+          altCapApps: "OpenAsk 手机操作设置实机界面，展示无线调试连接、应用访问控制、操作节奏与锁屏隐藏虚拟屏开关",
+          altCapWeb: "OpenAsk 内置浏览器实机界面，展示旗舰手机对比检索结果与底部「问问 OpenAsk」网页交互栏",
+          altCapFiles: "OpenAsk 本机 Linux 运行环境实机界面，展示脚本联网开关、234.3 MB 端侧沙箱空间与技能管理",
+          altCapCalls: "OpenAsk AI 电话实机界面，展示接听、拨打与记录标签、自动接听规则、定制开场白与默认不录音隐私说明",
           engineTitle: "五路执行，\n关键一步停下来问你。",
           engineLead: "你的一句话进入 OpenAsk 后，会自动分流到合适的端侧通道。遇到花钱付款、拨打电话与不可逆操作，默认停下来等你确认。",
           engineCta: "查看隐私与权限边界",
@@ -776,13 +739,8 @@
           heroCtaPrimary: "Get Android APK",
           heroCtaSecondary: "Explore capabilities",
           heroStageAria: "OpenAsk dual-phone live product preview",
-          phoneBadge: "Background",
-          phoneTaskTitle: "Virtual screen",
-          phoneTaskState: "Hands-free",
-          phoneTaskDesc: "Keep watching video or chatting while OpenAsk finishes taps on a background screen.",
-          phoneReplyChip: "Every step stays on your phone for review anytime.",
-          altHeroLeft: "Screen recording of OpenAsk finishing a background task and returning the result to chat",
-          altHeroRight: "Screen recording of the Ask this screen floating capsule suggesting a reply",
+          altHeroLeft: "OpenAsk main chat workbench on Android showing quick-start task cards and voice or text input",
+          altHeroRight: "OpenAsk side navigation drawer on Android listing built-in browser, routines, schedules, files, and AI phone calls",
           capTabsAria: "Product capabilities",
           tabApps: "Operate any app",
           tabWeb: "Browse the web",
@@ -796,10 +754,10 @@
           fact3Desc: "Inspect every tap, text entry, and web action after a task finishes.",
           fact4Title: "Ask this screen anytime",
           fact4Desc: "Tap the floating capsule in any app to ask about what is on your screen.",
-          altCapApps: "Floating capsule launching a background task inside another Android app",
-          altCapWeb: "Built-in browser reading product pages and summarizing them into a table",
-          altCapFiles: "Linux sandbox analyzing an expense CSV and generating a spending chart",
-          altCapCalls: "AI voice call settings and opt-in post-call summary screen",
+          altCapApps: "OpenAsk Phone Control screen showing wireless debugging pairing, app access, interaction pace, and background virtual screen controls",
+          altCapWeb: "OpenAsk built-in browser displaying live flagship smartphone comparison results with the bottom Ask OpenAsk prompt bar",
+          altCapFiles: "OpenAsk on-device Linux runtime sandbox screen showing script network controls, 234.3 MB local workspace, and skills storage",
+          altCapCalls: "OpenAsk AI Phone screen with answer, dial, and logs tabs, auto-answer rules, custom greeting, and default no-recording privacy note",
           engineTitle: "Five execution paths.\nEvery critical step asks first.",
           engineLead: "One sentence routes to the right on-device runtime with no per-app plugins. Payments, outgoing calls, and irreversible steps pause for your approval by default.",
           engineCta: "Read privacy boundaries",
